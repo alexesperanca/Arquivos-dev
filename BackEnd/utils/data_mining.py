@@ -1,6 +1,7 @@
-import json
+import json, requests
 from urllib.request import urlopen
 import urllib.parse
+from os import walk
 
 API_URL = None
 
@@ -14,7 +15,7 @@ def json_search(
     end_year: int = 0,
     search_level: int = 3,
     ret_max: int = 50,
-):
+) -> list:
     """JSON data search for the keyword, websites, and years passed on the API URL given.
 
     Args:
@@ -26,6 +27,9 @@ def json_search(
         end_year (int, optional): Final year. Defaults to 0.
         search_level (int, optional): Searching level. Defaults to 3.
         ret_max (int, optional): Number of searches retrieved. Defaults to 50.
+    
+    Returns:
+        list: List of file directories constructed.
     """
     # Assert defining
     assert search_level in [1, 2, 3], "Search level must be an integer between 1 and 3!"
@@ -39,11 +43,12 @@ def json_search(
     API_URL = api_url
 
     # Get list for the defined year
-    search_list = config_level_dict[str(search_level)]
+    search_list = config_level_dict[search_level]
 
     # Range year usage defining
     use_years = init_year != 0 and end_year != 0
 
+    list_files = []
     for website in search_list:
         for keyword in keywords:
             print("Searching for:", keyword)
@@ -52,16 +57,18 @@ def json_search(
 
             # If no year condition, normal search
             if not use_years:
-                response_api(keyword, website, ret_max, writing_dir)
+                file = response_api(keyword, website, ret_max, writing_dir)
+                list_files.append(file)
                 continue
 
             # If year searching passed, search for all individually
             year = init_year
             while year != end_year:
-                response_api(keyword, website, ret_max, writing_dir, year)
+                file = response_api(keyword, website, ret_max, writing_dir, year)
+                list_files.append(file)
                 year += 1
 
-    return
+    return list_files
 
 
 # FIXME: May have a library that does this automatically
@@ -82,7 +89,7 @@ def format_keyword(keyword: str) -> str:
 
 def response_api(
     keyword: str, website: str, ret_max: int, writing_dir: str, year: int = None
-):
+) -> str:
     """API response data obtainment and storage.
 
     Args:
@@ -91,10 +98,15 @@ def response_api(
         ret_max (int): Number of searches retrieved
         writing_dir (str): Directory to write the data.
         year (int, optional): Year to search the data from. Defaults to None.
+    
+    Returns:
+        str: File directory saved.
     """
     try:
         # Construct the general url
-        url = f"{API_URL}?q={keyword}&siteSearch={website}&maxItems={ret_max}"
+        url = f"{API_URL}?q={keyword}&maxItems={ret_max}"
+        if website:
+            url += "&siteSearch={website}"
 
         # Add to the url the passed year, if exists
         if year:
@@ -113,17 +125,21 @@ def response_api(
     data_json = json.loads(response.read().decode("utf-8"))
     final_data = json.dumps(data_json, indent=4)
 
-    # Get only the website name. 0 and 1 value is to avoid the "www" access
-    split_value = 1 if "www" in website else 0
-    website_def = website.split("//")[1].split(".")[split_value]
-
     # Save the JSON data in the directory defined
-    directory = (
-        f"{writing_dir}\\{keyword}_{year}_{website_def}.json"
-        if year
-        else f"{writing_dir}\\{keyword}_{website_def}.json"
-    )
+    directory = f"{writing_dir}\\{keyword}"
+
+    if year:
+        directory += f"_{year}"
+
+    if website:
+        # Get only the website name. 0 and 1 value is to avoid the "www" access
+        split_value = 1 if "www" in website else 0
+        website_def = website.split("//")[1].split(".")[split_value]
+        directory += f"_{website_def}"
+
+    directory += ".json"
     save_file_data(str(final_data), directory, "w")
+    return directory
 
 
 def save_file_data(data: dict, file_dir: str, write_type: str = "w"):
@@ -138,3 +154,22 @@ def save_file_data(data: dict, file_dir: str, write_type: str = "w"):
     file = open(file_dir, write_type)
     file.write(str(data))
     file.close()
+    
+
+def get_content(file: str) -> dict:
+    """Get dictionary of all the websites obtained through the 
+
+    Args:
+        file (str): File to retrieve all the websites and content from.
+
+    Returns:
+        dict: Dictionary with each website and text content.
+    """
+    dic = json.load(open(file))
+    data = dic["response_items"]
+    res = {}
+    for value in data:
+        content = requests.get(value["linkToExtractedText"])
+        text_content = str(content.content.decode("utf-8"))
+        res[(value["title"], value["linkToArchive"])] = text_content
+    return res
