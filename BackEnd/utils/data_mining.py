@@ -71,7 +71,7 @@ def json_search(
     return list_files
 
 
-# FIXME: May have a library that does this automatically
+# FIXME: Possibly exists a library that does this automatically
 def format_keyword(keyword: str) -> str:
     """Format the keyword for correct url search.
 
