@@ -1,3 +1,4 @@
+from os import walk
 import yaml
 from utils import data_mining, correlation
 
@@ -33,24 +34,29 @@ def run_correlation(nutrient_type_search: str, *args):
     pt_keywords = [f"{region} {pt_keyword} {nutrient}" for region in regions for nutrient in nutrients_pt]
     en_keywords = [f"{region} {en_keyword} {nutrient}" for region in regions for nutrient in nutrients_en]
     keywords = pt_keywords + en_keywords
-    
+
+    # FIXME: REMOVE THIS
+    path = r"C:\Users\alexa\Desktop\FACULDADE\Arquivos-dev\BackEnd\data\json_files"
+    filenames = next(walk(path), (None, None, []))[2]
+    files = [f"{path}\{file}" for file in filenames]
+
     # Get JSON data
-    files = data_mining.json_search(
-        keywords,
-        search_levels,
-        api_url,
-        directory,
-        init_year,
-        end_year,
-        search_level,
-        ret_max,
-    )
+    # files = data_mining.json_search(
+    #     keywords,
+    #     search_levels,
+    #     api_url,
+    #     directory,
+    #     init_year,
+    #     end_year,
+    #     search_level,
+    #     ret_max,
+    # )
 
     # Group the nutrients
     nutrients = list(zip(nutrients_pt, nutrients_en))
     
     data = correlation.nutrient_region_correlation(
-        files, regions, nutrients, init_year, end_year
+        files, regions, nutrients, data_mining.get_number_searches, init_year, end_year
     )
     return data
 

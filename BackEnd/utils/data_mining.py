@@ -154,7 +154,7 @@ def save_file_data(data: dict, file_dir: str, write_type: str = "w"):
     file = open(file_dir, write_type)
     file.write(str(data))
     file.close()
-    
+
 
 def get_content(file: str) -> dict:
     """Get dictionary of all the websites obtained through the 
@@ -173,3 +173,16 @@ def get_content(file: str) -> dict:
         text_content = str(content.content.decode("utf-8"))
         res[(value["title"], value["linkToArchive"])] = text_content
     return res
+
+
+def get_number_searches(file: str) -> int:
+    """Get the number of searches of the given file.
+
+    Args:
+        file (str): File to retrieve all the websites and content from.
+
+    Returns:
+        int: Number of searches of the given file.
+    """
+    dic = json.load(open(file))
+    return dic["estimated_nr_results"]
