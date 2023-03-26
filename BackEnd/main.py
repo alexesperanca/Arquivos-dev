@@ -1,64 +1,8 @@
-from os import walk
 import yaml
-from utils import data_mining, correlation
+from utils import data_mining, correlation, manage_files, diseases, search_levels
 
 
-def run_correlation(nutrient_type_search: str, *args):
-    assert nutrient_type_search in [
-        "E",
-        "D",
-        None,
-    ], "Nutrient Type of Search must be 'E', 'D' or None, representing Excess, Deficiency or Nothing."
-
-    (
-        api_url,
-        ret_max,
-        search_levels,
-        directory,
-        search_level,
-        regions,
-        nutrients_pt,
-        nutrients_en,
-        init_year,
-        end_year,
-    ) = args
-
-    # Create the keywords by the construction of the nutrient with every city
-    if nutrient_type_search == "E":
-        pt_keyword, en_keyword = ("excesso", "excess")
-    elif nutrient_type_search == "D":
-        pt_keyword, en_keyword = ("deficiência", "deficiency")
-    else:
-        pt_keyword, en_keyword = None
-
-    pt_keywords = [f"{region} {pt_keyword} {nutrient}" for region in regions for nutrient in nutrients_pt]
-    en_keywords = [f"{region} {en_keyword} {nutrient}" for region in regions for nutrient in nutrients_en]
-    keywords = pt_keywords + en_keywords
-
-    # FIXME: REMOVE THIS
-    path = r"C:\Users\alexa\Desktop\FACULDADE\Arquivos-dev\BackEnd\data\json_files"
-    filenames = next(walk(path), (None, None, []))[2]
-    files = [f"{path}\{file}" for file in filenames]
-
-    # Get JSON data
-    # files = data_mining.json_search(
-    #     keywords,
-    #     search_levels,
-    #     api_url,
-    #     directory,
-    #     init_year,
-    #     end_year,
-    #     search_level,
-    #     ret_max,
-    # )
-
-    # Group the nutrients
-    nutrients = list(zip(nutrients_pt, nutrients_en))
-    
-    data = correlation.nutrient_region_correlation(
-        files, regions, nutrients, data_mining.get_number_searches, init_year, end_year
-    )
-    return data
+FUNC_JSON_SEARCH = data_mining.json_search
 
 
 def main():
@@ -72,12 +16,14 @@ def main():
         ret_max,
         keywords,
         years,
-        search_levels,
+        search_levels_dict,
         directory,
         search_level,
         regions,
         nutrients_pt,
         nutrients_en,
+        diseases_pt,
+        diseases_en,
     ) = (
         config["api_url"],
         config["ret_max"],
@@ -89,25 +35,65 @@ def main():
         search_config["regions"],
         search_config["nutrients_pt"],
         search_config["nutrients_en"],
+        search_config["diseases_pt"],
+        search_config["diseases_en"],
     )
 
     # Year split
     init_year, end_year = (years[0], years[1])
 
+    # FIXME: Uncomment if wanting to obtain the correlation values
     # Get the correlation content
-    run_correlation(
-        "E",
+    # correlation_data = correlation.run_correlation(
+    #     "D",
+    #     api_url,
+    #     ret_max,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     regions,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     init_year,
+    #     end_year,
+    #     FUNC_JSON_SEARCH,
+    #     data_mining.get_number_searches
+    # )
+
+    # manage_files.save_dict_to_json(correlation_data, "correlation_values")
+
+    # Get the diseases content
+    # diseases_data = diseases.search_diseases(
+    #     api_url,
+    #     ret_max,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     diseases_pt,
+    #     diseases_en,
+    #     FUNC_JSON_SEARCH,
+    #     data_mining.get_content,
+    # )
+    
+    # manage_files.save_dict_to_json(diseases_data, "diseases_values")
+
+    # Get the search levels difference
+    search_levels_data = search_levels.run_search_by_levels(
         api_url,
         ret_max,
-        search_levels,
+        search_levels_dict,
         directory,
-        search_level,
-        regions,
         nutrients_pt,
         nutrients_en,
         init_year,
         end_year,
+        FUNC_JSON_SEARCH,
+        data_mining.get_number_searches
     )
+    
+    manage_files.save_dict_to_json(search_levels_data, "search_level_values")
 
 
 if __name__ == "__main__":

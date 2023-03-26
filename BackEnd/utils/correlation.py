@@ -1,5 +1,81 @@
 from typing import Callable
+from os import walk
 import pprint
+
+
+def run_correlation(nutrient_type_search: str, *args) -> dict:
+    """Correlation main method to obtain the values of each nutrient, region, and year.
+
+    Args:
+        nutrient_type_search (str): Nutrient type of analysis to search.
+
+    Returns:
+        dict: Correlation values between all the nutrients.
+    """
+    assert nutrient_type_search in [
+        "E",
+        "D",
+        None,
+    ], "Nutrient Type of Search must be 'E', 'D' or None, representing Excess, Deficiency or Nothing."
+
+    (
+        api_url,
+        ret_max,
+        search_levels,
+        directory,
+        search_level,
+        regions,
+        nutrients_pt,
+        nutrients_en,
+        init_year,
+        end_year,
+        json_search_func,
+        get_number_searches_func,
+    ) = args
+
+    # Create the keywords by the construction of the nutrient with every city
+    if nutrient_type_search == "E":
+        pt_keyword, en_keyword = ("excesso", "excess")
+    elif nutrient_type_search == "D":
+        pt_keyword, en_keyword = ("deficiência", "deficiency")
+    else:
+        pt_keyword, en_keyword = None
+
+    pt_keywords = [
+        f"{region} {pt_keyword} {nutrient}"
+        for region in regions
+        for nutrient in nutrients_pt
+    ]
+    en_keywords = [
+        f"{region} {en_keyword} {nutrient}"
+        for region in regions
+        for nutrient in nutrients_en
+    ]
+    keywords = pt_keywords + en_keywords
+
+    # # FIXME: REMOVE THIS
+    # path = r"C:\Users\alexa\Desktop\FACULDADE\Arquivos-dev\BackEnd\data\json_files\correlation"
+    # filenames = next(walk(path), (None, None, []))[2]
+    # files = [f"{path}\{file}" for file in filenames]
+
+    # Get JSON data
+    files = json_search_func(
+        keywords,
+        search_levels,
+        api_url,
+        directory + "/correlation",
+        init_year,
+        end_year,
+        search_level,
+        ret_max,
+    )
+
+    # Group the nutrients
+    nutrients = list(zip(nutrients_pt, nutrients_en))
+
+    return nutrient_region_correlation(
+        files, regions, nutrients, get_number_searches_func, init_year, end_year
+    )
 
 
 def nutrient_region_correlation(

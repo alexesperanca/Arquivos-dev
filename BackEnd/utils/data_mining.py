@@ -36,7 +36,7 @@ def json_search(
     assert (
         type(init_year) == int and type(end_year) == int
     ), "Initial and final year passed must be Integers!"
-    assert end_year > init_year, "Final year must be greater than the initial year!"
+    assert end_year >= init_year, "Final year must be greater or equal than the initial year!"
 
     # Attribute the url to the global variable to avoid unnecessary parameter passing
     global API_URL
@@ -63,7 +63,8 @@ def json_search(
 
             # If year searching passed, search for all individually
             year = init_year
-            while year != end_year:
+            while year != end_year + 1:
+                print("\tYear:", year)
                 file = response_api(keyword, website, ret_max, writing_dir, year)
                 list_files.append(file)
                 year += 1

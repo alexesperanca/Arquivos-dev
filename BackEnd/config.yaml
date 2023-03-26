@@ -3,14 +3,16 @@ ret_max: 100
 search:
   keywords: ["excesso nutriente", "deficiência nutriente", "carência nutriente"]
   years:
-    - 2021
+    - 2018
     - 2021
   levels:
     1: ["https://revistas.rcaap.pt/"]
     2: ["https://revistas.rcaap.pt/", "https://expresso.pt/", "http://www.publico.pt", "https://www.jn.pt/", "https://www.dn.pt/", "https://www.cmjornal.pt/"]
     3: [""]
   directory: "./data/json_files"
-  search_level: 3
+  search_level: 1
   regions : ["Évora", "Aveiro", "Açores", "Beja", "Braga", "Bragança", "Castelo Branco", "Coimbra", "Faro", "Guarda", "Leiria", "Lisboa", "Madeira", "Portalegre", "Porto", "Santarém", "Setúbal", "Viana do Castelo", "Vila Real", "Viseu"]
   nutrients_pt: ["cálcio", "magnésio", "ferro", "zinco", "iodo", "vitamina b12", "vitamina d", "vitamina a",  "vitamina c"]
   nutrients_en: ["calcium", "magnesium", "iron", "zinc", "iodine", "vitamin b12", "vitamin d", "vitamin a", "vitamin c"]
+  diseases_pt : ["xeroftalmia", "raquitismo", "beribéri", "pelagra", "escorbuto", "anemia ferropriva", "bócio"]
+  diseases_en : ["xerophthalmia", "rickets", "beriberi", "pellagra", "scurvy", "iron deficiency anemia", "goitre"]
