@@ -69,7 +69,7 @@ def get_nut_occurrences(
     Args:
         files (list): File searches obtained.
         nutrients (list): Nutrients searched.
-        get_content_func (Callable): Function to obtain the content from the file.
+        get_content_func (Callable): Function to obtain the content from each website in the files.
 
     Returns:
         dict: Values of relevance of each nutrient in the given diseases.
@@ -93,7 +93,7 @@ def get_nut_occurrences(
                 sites_appearances += 1
 
             # Method used to calculate the final value
-            value += (occurrences / len(websites)) * sites_appearances
+            value += (occurrences / len(websites) + 1) * sites_appearances
         res[nutrient_lg[0]] = value
     pprint.pprint(res)
     return res
