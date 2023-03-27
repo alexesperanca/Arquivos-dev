@@ -96,9 +96,10 @@ def get_mentions_searches(
         # Iterate through all the websites and issues
         for _, text in websites.items():
             for issue in issues:
-                # Construct the regex expression and search in the text the incidence
-                regex_exp = "{issue[0]}|{issue[1]}"
-                n_matches = re.findall(regex_exp, text.lower())
+                # Construct the regex expression and search in the text the incidence. Division of the regex due to issue with adding both words.
+                n_pt_matches = re.findall(issue[0], text.lower())
+                n_en_matches = re.findall(issue[1], text.lower())
+                n_matches = n_pt_matches + n_en_matches
 
                 if not n_matches:
                     continue

@@ -16,5 +16,5 @@ search:
   nutrients_en: ["calcium", "magnesium", "iron", "zinc", "iodine", "vitamin b12", "vitamin d", "vitamin a", "vitamin c"]
   diseases_pt: ["xeroftalmia", "raquitismo", "beribéri", "pelagra", "escorbuto", "anemia ferropriva", "bócio"]
   diseases_en: ["xerophthalmia", "rickets", "beriberi", "pellagra", "scurvy", "iron deficiency anemia", "goitre"]
-  issues_pt: ["guerra", "fome", "falta de alimento", "terrorismo", "desnutrição", "pobreza", "desigualdade", "alterações climáticas", "aquecimento global", "crise financeira", "crise energética", "inflação", "combustíveis", "com"]
-  issues_en: ["war", "hunger", "food shortage", "terrorism", "malnutrition", "poverty", "inequality", "climate change", "global warming", "financial crisis", "energy crisis" , "inflation", "fuels", "with"]
+  issues_pt: ["guerra", "fome", "falta de alimento", "terrorismo", "desnutrição", "pobreza", "desigualdade", "alterações climáticas", "aquecimento global", "crise financeira", "crise energética", "inflação", "combustíveis"]
+  issues_en: ["war", "hunger", "food shortage", "terrorism", "malnutrition", "poverty", "inequality", "climate change", "global warming", "financial crisis", "energy crisis" , "inflation", "fuels"]
