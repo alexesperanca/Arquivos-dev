@@ -1,4 +1,4 @@
-import json, requests
+import json, requests, time
 from urllib.request import urlopen
 import urllib.parse
 from os import walk
@@ -171,6 +171,7 @@ def get_content(file: str) -> dict:
     res = {}
     for value in data:
         content = requests.get(value["linkToExtractedText"])
+        time.sleep(0.2)
         text_content = str(content.content.decode("utf-8"))
         res[(value["title"], value["linkToArchive"])] = text_content
     return res
