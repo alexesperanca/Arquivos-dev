@@ -1,6 +1,6 @@
 from typing import Callable
 from os import walk
-import pprint
+import pprint, os
 
 
 def run_correlation(nutrient_type_search: str, *args) -> dict:
@@ -58,6 +58,13 @@ def run_correlation(nutrient_type_search: str, *args) -> dict:
     # filenames = next(walk(path), (None, None, []))[2]
     # files = [f"{path}\{file}" for file in filenames]
 
+    # Get the correct directory
+    directory = (
+        f"{directory}/correlation/{pt_keyword}"
+        if pt_keyword
+        else f"{directory}/correlation/any"
+    )
+
     # Get JSON data
     files = json_search_func(
         keywords,
@@ -105,7 +112,7 @@ def nutrient_region_correlation(
         region_dict = {}
         for region in regions:
             # Define parameter year for while cycle
-            year = init_year if init_year else None
+            year = init_year if init_year and final_year else None
             if year:
                 year_dict = {}
 

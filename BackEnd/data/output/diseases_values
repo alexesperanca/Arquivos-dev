@@ -1,79 +1,50 @@
 {
     "xeroftalmia": {
-        "cálcio": 2.3200000000000003,
-        "magnésio": 0.0,
-        "ferro": 36.85999999999999,
-        "zinco": 3.5,
-        "iodo": 0.0,
-        "vitamina b12": 3.6399999999999997,
-        "vitamina d": 0.12,
-        "vitamina a": 357.19,
-        "vitamina c": 0.0
+        "2020": {
+            "cálcio": 33.84615384615385,
+            "magnésio": 19.5,
+            "ferro": 926.6854838709678,
+            "zinco": 137.8436724565757,
+            "iodo": 92.26612903225806,
+            "vitamina b12": 23.397022332506204,
+            "vitamina d": 147.79156327543424,
+            "vitamina a": 1225.0024813895784,
+            "vitamina c": 69.04590570719603
+        },
+        "2021": {
+            "cálcio": 0.0,
+            "magnésio": 0.0,
+            "ferro": 251.5,
+            "zinco": 0.0,
+            "iodo": 0.0,
+            "vitamina b12": 1.75,
+            "vitamina d": 32.0,
+            "vitamina a": 68.0,
+            "vitamina c": 6.5
+        }
     },
     "raquitismo": {
-        "cálcio": 88.80000000000001,
-        "magnésio": 0.0,
-        "ferro": 150.48,
-        "zinco": 0.24,
-        "iodo": 1.9200000000000004,
-        "vitamina b12": 2.52,
-        "vitamina d": 450.3,
-        "vitamina a": 17.25,
-        "vitamina c": 4.06
-    },
-    "beribéri": {
-        "cálcio": 5.4,
-        "magnésio": 0.1,
-        "ferro": 217.37,
-        "zinco": 2.39,
-        "iodo": 0.0,
-        "vitamina b12": 0.7000000000000001,
-        "vitamina d": 17.0,
-        "vitamina a": 5.39,
-        "vitamina c": 0.0
-    },
-    "pelagra": {
-        "cálcio": 11.88,
-        "magnésio": 0.0,
-        "ferro": 312.72,
-        "zinco": 6.08,
-        "iodo": 2.08,
-        "vitamina b12": 34.2,
-        "vitamina d": 9.6,
-        "vitamina a": 63.73,
-        "vitamina c": 0.54
-    },
-    "escorbuto": {
-        "cálcio": 8.03,
-        "magnésio": 0.1,
-        "ferro": 219.45000000000002,
-        "zinco": 0.14,
-        "iodo": 3.89,
-        "vitamina b12": 0.48,
-        "vitamina d": 26.88,
-        "vitamina a": 1.8,
-        "vitamina c": 212.94
-    },
-    "anemia ferropriva": {
-        "cálcio": 15.5,
-        "magnésio": 15.12,
-        "ferro": 3406.84,
-        "zinco": 47.400000000000006,
-        "iodo": 3.2800000000000002,
-        "vitamina b12": 11.56,
-        "vitamina d": 52.160000000000004,
-        "vitamina a": 0.0,
-        "vitamina c": 45.61
-    },
-    "bócio": {
-        "cálcio": 0.12,
-        "magnésio": 0.09,
-        "ferro": 51.190000000000005,
-        "zinco": 0.0,
-        "iodo": 116.56,
-        "vitamina b12": 0.0,
-        "vitamina d": 0.16,
-        "vitamina a": 0.25,
-        "vitamina c": 0.06
+        "2020": {
+            "cálcio": 231.2,
+            "magnésio": 6.42,
+            "ferro": 139.56,
+            "zinco": 24.82,
+            "iodo": 33.96,
+            "vitamina b12": 18.46,
+            "vitamina d": 2691.32,
+            "vitamina a": 59.31,
+            "vitamina c": 44.78000000000001
+        },
+        "2021": {
+            "cálcio": 385.61538461538464,
+            "magnésio": 1.1538461538461537,
+            "ferro": 17.24175824175824,
+            "zinco": 3.9340659340659343,
+            "iodo": 5.142857142857142,
+            "vitamina b12": 1.2142857142857142,
+            "vitamina d": 1013.7967032967033,
+            "vitamina a": 11.65934065934066,
+            "vitamina c": 1.5
+        }
     }
 }

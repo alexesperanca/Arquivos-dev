@@ -1,7 +1,7 @@
-import json, requests, time
+import json, requests, time, glob, os
 from urllib.request import urlopen
 import urllib.parse
-from os import walk
+
 
 API_URL = None
 
@@ -27,7 +27,7 @@ def json_search(
         end_year (int, optional): Final year. Defaults to 0.
         search_level (int, optional): Searching level. Defaults to 3.
         ret_max (int, optional): Number of searches retrieved. Defaults to 50.
-    
+
     Returns:
         list: List of file directories constructed.
     """
@@ -36,7 +36,9 @@ def json_search(
     assert (
         type(init_year) == int and type(end_year) == int
     ), "Initial and final year passed must be Integers!"
-    assert end_year >= init_year, "Final year must be greater or equal than the initial year!"
+    assert (
+        end_year >= init_year
+    ), "Final year must be greater or equal than the initial year!"
 
     # Attribute the url to the global variable to avoid unnecessary parameter passing
     global API_URL
@@ -47,6 +49,9 @@ def json_search(
 
     # Range year usage defining
     use_years = init_year != 0 and end_year != 0
+    
+    # Clear the data from the directory
+    clean_directory_files(writing_dir)
 
     list_files = []
     for website in search_list:
@@ -99,7 +104,7 @@ def response_api(
         ret_max (int): Number of searches retrieved
         writing_dir (str): Directory to write the data.
         year (int, optional): Year to search the data from. Defaults to None.
-    
+
     Returns:
         str: File directory saved.
     """
@@ -158,7 +163,7 @@ def save_file_data(data: dict, file_dir: str, write_type: str = "w"):
 
 
 def get_content(file: str) -> dict:
-    """Get dictionary of all the websites obtained through the 
+    """Get dictionary of all the websites obtained through the
 
     Args:
         file (str): File to retrieve all the websites and content from.
@@ -188,3 +193,14 @@ def get_number_searches(file: str) -> int:
     """
     dic = json.load(open(file))
     return dic["estimated_nr_results"]
+
+
+def clean_directory_files(directory: str):
+    """Method to clear the directory where the data is being written.
+
+    Args:
+        directory (str): Directory to alter.
+    """
+    files = glob.glob(f"{directory}/*.json")
+    for f in files:
+        os.remove(f)

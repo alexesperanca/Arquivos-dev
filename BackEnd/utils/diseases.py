@@ -19,6 +19,8 @@ def search_diseases(*args) -> dict:
         nutrients_en,
         diseases_pt,
         diseases_en,
+        init_year,
+        end_year,
         json_search_func,
         get_content_func,
     ) = args
@@ -36,6 +38,8 @@ def search_diseases(*args) -> dict:
         search_levels,
         api_url,
         directory + "/diseases",
+        init_year,
+        end_year,
         search_level=search_level,
         ret_max=ret_max,
     )
@@ -46,18 +50,47 @@ def search_diseases(*args) -> dict:
 
     res = {}
     for disease in diseases:
-        # Get the files for the diseases
-        disease_files = list(
-            filter(
-                lambda file: any(disease_lg in file for disease_lg in disease), files
+        # Define parameter year for while cycle
+        year = init_year if init_year and end_year else None
+        if year:
+            year = init_year
+            year_dict = {}
+            while year <= end_year:
+                # Get the files for the diseases
+                disease_files = list(
+                    filter(lambda file: valid_file(file, disease, str(year)), files)
+                )
+                print(year, "-", disease[0])
+                year_dict[year] = get_nut_occurrences(
+                    disease_files, nutrients, get_content_func
+                )
+                year += 1
+            res[disease[0]] = year_dict
+        else:
+            # Get the files for the diseases
+            disease_files = list(filter(lambda file: valid_file(file, disease), files))
+            print(disease[0])
+            res[disease[0]] = get_nut_occurrences(
+                disease_files, nutrients, get_content_func
             )
-        )
-        print(disease[0])
-        res[disease[0]] = get_nut_occurrences(
-            disease_files, nutrients, get_content_func
-        )
     pprint.pprint(res)
     return res
+
+
+def valid_file(file: str, disease: tuple, year: str = None) -> bool:
+    """Method to validate if a file is valid.
+
+    Args:
+        file (str): File to validate.
+        disease (tuple): Disease in analysis.
+        year (int): Year in analysis. Defaults to None.
+
+    Returns:
+        bool: If the file is valid or not.
+    """
+    if year:
+        return any(disease_lg in file and year in file for disease_lg in disease)
+    return any(disease_lg in file for disease_lg in disease)
 
 
 def get_nut_occurrences(

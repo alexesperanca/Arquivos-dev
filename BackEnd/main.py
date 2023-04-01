@@ -74,21 +74,23 @@ def main():
     # manage_files.save_dict_to_json(correlation_data, "correlation_values")
 
     # Get the diseases content
-    # diseases_data = diseases.search_diseases(
-    #     api_url,
-    #     ret_max,
-    #     search_levels_dict,
-    #     directory,
-    #     search_level,
-    #     nutrients_pt,
-    #     nutrients_en,
-    #     diseases_pt,
-    #     diseases_en,
-    #     FUNC_JSON_SEARCH,
-    #     data_mining.get_content,
-    # )
+    diseases_data = diseases.search_diseases(
+        api_url,
+        ret_max,
+        search_levels_dict,
+        directory,
+        search_level,
+        nutrients_pt,
+        nutrients_en,
+        diseases_pt,
+        diseases_en,
+        init_year,
+        end_year,
+        FUNC_JSON_SEARCH,
+        data_mining.get_content,
+    )
 
-    # manage_files.save_dict_to_json(diseases_data, "diseases_values")
+    manage_files.save_dict_to_json(diseases_data, "diseases_values")
 
     # Get the search levels difference
     # search_levels_data = search_levels.run_search_by_levels(
@@ -107,29 +109,12 @@ def main():
     # manage_files.save_dict_to_json(search_levels_data, "search_level_values")
 
     # Get the search of local and worldwide issues
-    # issues_data = issues.run_issues(
-    #     api_url,
-    #     ret_max,
-    #     search_levels_dict,
-    #     directory,
-    #     search_level,
-    #     issues_pt,
-    #     issues_en,
-    #     FUNC_JSON_SEARCH,
-    #     data_mining.get_content,
-    # )
-
-    # manage_files.save_dict_to_json(issues_data, "issues_values")
-
-    # Get the search of local and worldwide issues
-    nutritional_issues_data = nutritional_issues.run_nutritional_issues(
+    issues_data = issues.run_issues(
         api_url,
         ret_max,
         search_levels_dict,
         directory,
         search_level,
-        nutrients_pt,
-        nutrients_en,
         issues_pt,
         issues_en,
         init_year,
@@ -138,7 +123,26 @@ def main():
         data_mining.get_content,
     )
 
-    manage_files.save_dict_to_json(nutritional_issues_data, "nutritional_issues_values")
+    manage_files.save_dict_to_json(issues_data, "issues_values")
+
+    # Get the search of local and worldwide issues
+    # nutritional_issues_data = nutritional_issues.run_nutritional_issues(
+    #     api_url,
+    #     ret_max,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     issues_pt,
+    #     issues_en,
+    #     init_year,
+    #     end_year,
+    #     FUNC_JSON_SEARCH,
+    #     data_mining.get_content,
+    # )
+
+    # manage_files.save_dict_to_json(nutritional_issues_data, "nutritional_issues_values")
 
 
 if __name__ == "__main__":
