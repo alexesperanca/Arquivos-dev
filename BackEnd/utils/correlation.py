@@ -39,7 +39,7 @@ def run_correlation(nutrient_type_search: str, *args) -> dict:
     elif nutrient_type_search == "D":
         pt_keyword, en_keyword = ("deficiência", "deficiency")
     else:
-        pt_keyword, en_keyword = None
+        pt_keyword, en_keyword = ("", "")
 
     pt_keywords = [
         f"{region} {pt_keyword} {nutrient}"
@@ -53,11 +53,6 @@ def run_correlation(nutrient_type_search: str, *args) -> dict:
     ]
     keywords = pt_keywords + en_keywords
 
-    # # FIXME: REMOVE THIS
-    # path = r"C:\Users\alexa\Desktop\FACULDADE\Arquivos-dev\BackEnd\data\json_files\correlation"
-    # filenames = next(walk(path), (None, None, []))[2]
-    # files = [f"{path}\{file}" for file in filenames]
-
     # Get the correct directory
     directory = (
         f"{directory}/correlation/{pt_keyword}"
@@ -70,9 +65,9 @@ def run_correlation(nutrient_type_search: str, *args) -> dict:
         keywords,
         search_levels,
         api_url,
-        directory + "/correlation",
-        init_year,
-        end_year,
+        directory,
+        init_year if init_year else 0,
+        end_year if end_year else 0,
         search_level,
         ret_max,
     )
@@ -107,7 +102,6 @@ def nutrient_region_correlation(
         dict: Correlation values between all the nutrients.
     """
     res = {}
-
     for nutrient in nutrients:
         region_dict = {}
         for region in regions:
@@ -126,12 +120,12 @@ def nutrient_region_correlation(
                     n_region_year = get_value_searches(
                         files, [str(year), region], get_number_searches
                     )
-
                     # Calculate the number of relative searches associated with the size of the region data
                     value = (
                         0
                         if not n_nut_region_year
-                        else (n_nut_region_year / n_region_year) * 100
+                        else (n_nut_region_year / (n_nut_region_year + n_region_year))
+                        * n_region_year
                     )
                     year_dict[year] = value
                     year += 1
@@ -148,7 +142,9 @@ def nutrient_region_correlation(
 
                 # Calculate the number of relative searches associated with the size of the region data
                 value = (
-                    0 if not n_nutrient_region else (n_nutrient_region / n_region) * 100
+                    0
+                    if not n_nutrient_region
+                    else (n_nutrient_region / (n_nutrient_region + n_region)) * n_region
                 )
                 region_dict[region] = value
             res[nutrient[0]] = region_dict

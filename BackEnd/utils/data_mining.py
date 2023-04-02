@@ -62,6 +62,7 @@ def json_search(
 
             # If no year condition, normal search
             if not use_years:
+                time.sleep(0.2)
                 file = response_api(keyword, website, ret_max, writing_dir)
                 list_files.append(file)
                 continue
@@ -70,6 +71,7 @@ def json_search(
             year = init_year
             while year != end_year + 1:
                 print("\tYear:", year)
+                time.sleep(0.2)
                 file = response_api(keyword, website, ret_max, writing_dir, year)
                 list_files.append(file)
                 year += 1

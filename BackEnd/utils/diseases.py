@@ -27,19 +27,14 @@ def search_diseases(*args) -> dict:
 
     keywords = diseases_pt + diseases_en
 
-    # # FIXME: REMOVE THIS
-    # path = r"C:\Users\alexa\Desktop\FACULDADE\Arquivos-dev\BackEnd\data\json_files\diseases"
-    # filenames = next(walk(path), (None, None, []))[2]
-    # files = [f"{path}\{file}" for file in filenames]
-
     # Get JSON data
     files = json_search_func(
         keywords,
         search_levels,
         api_url,
         directory + "/diseases",
-        init_year,
-        end_year,
+        init_year if init_year else 0,
+        end_year if end_year else 0,
         search_level=search_level,
         ret_max=ret_max,
     )

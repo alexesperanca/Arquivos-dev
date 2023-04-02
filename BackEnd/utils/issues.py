@@ -17,6 +17,18 @@ MONTHS = [
     "october",
     "november",
     "december",
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
 ]
 
 
@@ -41,15 +53,17 @@ def run_issues(*args) -> dict:
     ) = args
 
     # Group the issues
-    issues = list(zip(issues_pt, issues_en))
+    issues = []
+    for idx, issue in enumerate(issues_pt):
+        issues.append(issue)
+        issues.append(issues_en[idx])
 
     # Get the correct subdirectory
     directory = directory + "/issues"
 
     res = {}
     for issue in issues:
-        issue_pt = issue[0]
-        subdirectory = directory + f"/{issue_pt}"
+        subdirectory = directory + f"/{issue}"
 
         # Create folder to write the content
         if not os.path.exists(subdirectory):
@@ -58,29 +72,32 @@ def run_issues(*args) -> dict:
         # Define parameter year for while cycle
         year = init_year if init_year and end_year else None
         if year:
+            # Get JSON data
+            files = json_search_func(
+                [issue],
+                search_levels,
+                api_url,
+                subdirectory,
+                init_year,
+                end_year,
+                search_level=level,
+                ret_max=ret_max,
+            )
+
             year = init_year
             year_dict = {}
             while year <= end_year:
-                # Get JSON data
-                files = json_search_func(
-                    issue,
-                    search_levels,
-                    api_url,
-                    subdirectory,
-                    init_year,
-                    end_year,
-                    search_level=level,
-                    ret_max=ret_max,
-                )
+                # Get the files for the diseases
+                search_files = list(filter(lambda file: str(year) in file, files))
 
                 # Get the most recurrent words in the obtained files for each issue
-                year_dict[year] = get_recurrent_words(files, get_content_func)
+                year_dict[year] = get_recurrent_words(search_files, get_content_func)
                 year += 1
-            res[issue_pt] = year_dict
+            res[issue] = year_dict
         else:
             # Get JSON data
             files = json_search_func(
-                issue,
+                [issue],
                 search_levels,
                 api_url,
                 subdirectory,
@@ -89,7 +106,7 @@ def run_issues(*args) -> dict:
             )
 
             # Get the most recurrent words in the obtained files for each issue
-            res[issue_pt] = get_recurrent_words(files, get_content_func)
+            res[issue] = get_recurrent_words(files, get_content_func)
 
     pprint.pprint(res)
     return res

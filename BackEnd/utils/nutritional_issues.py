@@ -2,12 +2,13 @@ import os, pprint, re
 from typing import Callable
 
 
-def run_nutritional_issues(*args) -> dict:
+def run_nutritional_issues(*args, main_search: str = "nutrients") -> dict:
     """Main method to verify the year correlation in the mention of each issue with nutritional problems.
 
     Returns:
         dict: Year correlation of each nutrient number of mentions to relevant issues.
     """
+    assert main_search in ["nutrients", "issues"], "Main Search must be through nutrients or issues."
     (
         api_url,
         ret_max,
@@ -31,15 +32,23 @@ def run_nutritional_issues(*args) -> dict:
     nutrients = list(zip(nutrients_pt, nutrients_en))
     issues = list(zip(issues_pt, issues_en))
 
+    # Get the data to search in the API
+    data_query = nutrients if main_search == "nutrients" else issues
+    
     res = {}
-    for nutrient in nutrients:
+    for query in data_query:
         # Create folder to write the content
-        subdirectory = directory + f"/{nutrient[0]}"
+        subdirectory = directory + f"/{query[0]}"
         if not os.path.exists(subdirectory):
             os.makedirs(subdirectory)
 
         # Get the correct keywords
-        keywords = ["problemas " + nutrient[0], nutrient[1] + " problems"]
+        if main_search == "nutrients":
+            keywords = ["problemas " + query[0], query[1] + " problems"]
+            mentions = issues
+        else:
+            keywords = query
+            mentions = nutrients
 
         # Get JSON data
         files = json_search_func(
@@ -60,42 +69,42 @@ def run_nutritional_issues(*args) -> dict:
             year_searches = list(filter(lambda file: str(year) in file, files))
 
             # Get the number of mentions of each issue and the number of websites analyzed
-            values = get_mentions_searches(year_searches, issues, get_content_func)
+            values = get_mentions_searches(year_searches, mentions, get_content_func)
 
             year_dict[year] = values
             year += 1
         pprint.pprint(year_dict)
-        res[nutrient[0]] = year_dict
+        res[query[0]] = year_dict
     pprint.pprint(res)
     return res
 
 
 def get_mentions_searches(
-    files: list, issues: list, get_content_func: Callable
+    files: list, mentions: list, get_content_func: Callable
 ) -> dict:
-    """Method to obtain from certain files the relative value of matches for the issues given.
+    """Method to obtain from certain files the relative value of matches for the mentions given.
 
     Args:
-        files (list): Files with websites to search for the issues.
-        issues (list): Issues to obtain the number of matches.
+        files (list): Files with websites to search for the mentions.
+        mentions (list): Words mentions to obtain the number of matches.
         get_content_func (Callable): Function to obtain the content from a website.
 
     Returns:
-        dict: Issues relative matches.
+        dict: mentions relative matches.
     """
     # Initialize the important variables
     n_websites = 0
-    issues_matches = {issue[0]: 0 for issue in issues}
-    issues_sites = {issue[0]: 0 for issue in issues}
+    mentions_matches = {issue[0]: 0 for issue in mentions}
+    mentions_sites = {issue[0]: 0 for issue in mentions}
 
     for file in files:
         # Get the websites and the content
         websites = get_content_func(file)
         n_websites += len(websites) + 1
 
-        # Iterate through all the websites and issues
+        # Iterate through all the websites and mentions
         for _, text in websites.items():
-            for issue in issues:
+            for issue in mentions:
                 # Construct the regex expression and search in the text the incidence. Division of the regex due to issue with adding both words.
                 n_pt_matches = re.findall(issue[0], text.lower())
                 n_en_matches = re.findall(issue[1], text.lower())
@@ -104,13 +113,13 @@ def get_mentions_searches(
                 if not n_matches:
                     continue
 
-                issues_matches[issue[0]] += len(n_matches) + 1
-                issues_sites[issue[0]] += 1
+                mentions_matches[issue[0]] += len(n_matches) + 1
+                mentions_sites[issue[0]] += 1
 
     # Modify the matches to its relative values
     return dict(
         map(
-            lambda item: (item[0], (item[1] / n_websites) * issues_sites[item[0]]),
-            issues_matches.items(),
+            lambda item: (item[0], (item[1] / n_websites) * mentions_sites[item[0]]),
+            mentions_matches.items(),
         )
     )

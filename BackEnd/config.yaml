@@ -1,10 +1,9 @@
 api_url: "http://arquivo.pt/textsearch"
 ret_max: 100
 search:
-  keywords: ["excesso nutriente", "deficiência nutriente", "carência nutriente"]
   years:
-    - 2020
-    - 2021
+    - 2000
+    - 2022
   levels:
     1: ["https://revistas.rcaap.pt/"]
     2: ["https://revistas.rcaap.pt/", "https://expresso.pt/", "http://www.publico.pt", "https://www.jn.pt/", "https://www.dn.pt/", "https://www.cmjornal.pt/"]
@@ -14,11 +13,7 @@ search:
   regions : ["Évora", "Aveiro", "Açores", "Beja", "Braga", "Bragança", "Castelo Branco", "Coimbra", "Faro", "Guarda", "Leiria", "Lisboa", "Madeira", "Portalegre", "Porto", "Santarém", "Setúbal", "Viana do Castelo", "Vila Real", "Viseu"]
   nutrients_pt: ["cálcio", "magnésio", "ferro", "zinco", "iodo", "vitamina b12", "vitamina d", "vitamina a",  "vitamina c"]
   nutrients_en: ["calcium", "magnesium", "iron", "zinc", "iodine", "vitamin b12", "vitamin d", "vitamin a", "vitamin c"]
-  diseases_pt: ["xeroftalmia", "raquitismo"]
-  diseases_en: ["xerophthalmia", "rickets"]
-  # diseases_pt: ["xeroftalmia", "raquitismo", "beribéri", "pelagra", "escorbuto", "anemia ferropriva", "bócio"]
-  # diseases_en: ["xerophthalmia", "rickets", "beriberi", "pellagra", "scurvy", "iron deficiency anemia", "goitre"]
-  issues_pt: ["guerra", "fome"]
-  issues_en: ["war", "hunger"]
-  # issues_pt: ["guerra", "fome", "falta de alimento", "terrorismo", "desnutrição", "pobreza", "desigualdade", "alterações climáticas", "aquecimento global", "crise financeira", "crise energética", "inflação", "combustíveis"]
-  # issues_en: ["war", "hunger", "food shortage", "terrorism", "malnutrition", "poverty", "inequality", "climate change", "global warming", "financial crisis", "energy crisis" , "inflation", "fuels"]
+  diseases_pt: ["xeroftalmia", "raquitismo", "beribéri", "pelagra", "escorbuto", "anemia ferropriva", "bócio"]
+  diseases_en: ["xerophthalmia", "rickets", "beriberi", "pellagra", "scurvy", "iron deficiency anemia", "goitre"]
+  issues_pt: ["guerra", "fome", "falta de alimento", "terrorismo", "desnutrição", "pobreza", "desigualdade", "alterações climáticas", "aquecimento global", "crise financeira", "crise energética", "inflação", "combustíveis"]
+  issues_en: ["war", "hunger", "food shortage", "terrorism", "malnutrition", "poverty", "inequality", "climate change", "global warming", "financial crisis", "energy crisis" , "inflation", "fuels"]
