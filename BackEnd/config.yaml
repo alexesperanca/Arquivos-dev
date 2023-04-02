@@ -9,7 +9,7 @@ search:
     2: ["https://revistas.rcaap.pt/", "https://expresso.pt/", "http://www.publico.pt", "https://www.jn.pt/", "https://www.dn.pt/", "https://www.cmjornal.pt/"]
     3: [""]
   directory: "./data/json_files"
-  search_level: 1
+  search_level: 2
   regions : ["Évora", "Aveiro", "Açores", "Beja", "Braga", "Bragança", "Castelo Branco", "Coimbra", "Faro", "Guarda", "Leiria", "Lisboa", "Madeira", "Portalegre", "Porto", "Santarém", "Setúbal", "Viana do Castelo", "Vila Real", "Viseu"]
   nutrients_pt: ["cálcio", "magnésio", "ferro", "zinco", "iodo", "vitamina b12", "vitamina d", "vitamina a",  "vitamina c"]
   nutrients_en: ["calcium", "magnesium", "iron", "zinc", "iodine", "vitamin b12", "vitamin d", "vitamin a", "vitamin c"]
