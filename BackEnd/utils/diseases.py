@@ -121,7 +121,7 @@ def get_nut_occurrences(
                 sites_appearances += 1
 
             # Method used to calculate the final value
-            value += (occurrences / len(websites) + 1) * sites_appearances
+            value += 0 if not len(websites) else (occurrences / len(websites) + 1) * sites_appearances
         res[nutrient_lg[0]] = value
     pprint.pprint(res)
     return res

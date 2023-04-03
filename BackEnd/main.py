@@ -53,80 +53,80 @@ def main():
     init_year, end_year = (years[0], years[1])
 
     # Get the correlation content
-    correlation_data = correlation.run_correlation(
-        "D",
-        api_url,
-        ret_max,
-        search_levels_dict,
-        directory,
-        search_level,
-        regions,
-        nutrients_pt,
-        nutrients_en,
-        init_year,
-        end_year,
-        FUNC_JSON_SEARCH,
-        data_mining.get_number_searches
-    )
+    # correlation_data = correlation.run_correlation(
+    #     "D",
+    #     api_url,
+    #     ret_max,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     regions,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     init_year,
+    #     end_year,
+    #     FUNC_JSON_SEARCH,
+    #     data_mining.get_number_searches
+    # )
 
-    manage_files.save_dict_to_json(correlation_data, "./correlation/deficiency_correlation_values")
+    # manage_files.save_dict_to_json(correlation_data, "./correlation/deficiency_correlation_values")
+
+    # # Get the correlation content
+    # correlation_data = correlation.run_correlation(
+    #     "E",
+    #     api_url,
+    #     ret_max,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     regions,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     init_year,
+    #     end_year,
+    #     FUNC_JSON_SEARCH,
+    #     data_mining.get_number_searches
+    # )
+
+    # manage_files.save_dict_to_json(correlation_data, "./correlation/excess_correlation_values")
+
+    # # Get the correlation content
+    # correlation_data = correlation.run_correlation(
+    #     None,
+    #     api_url,
+    #     ret_max,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     regions,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     init_year,
+    #     end_year,
+    #     FUNC_JSON_SEARCH,
+    #     data_mining.get_number_searches
+    # )
+
+    # manage_files.save_dict_to_json(correlation_data, "./correlation/any_correlation_values")
 
     # Get the correlation content
-    correlation_data = correlation.run_correlation(
-        "E",
-        api_url,
-        ret_max,
-        search_levels_dict,
-        directory,
-        search_level,
-        regions,
-        nutrients_pt,
-        nutrients_en,
-        init_year,
-        end_year,
-        FUNC_JSON_SEARCH,
-        data_mining.get_number_searches
-    )
+    # correlation_data = correlation.run_correlation(
+    #     None,
+    #     api_url,
+    #     ret_max,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     regions,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     None,
+    #     None,
+    #     FUNC_JSON_SEARCH,
+    #     data_mining.get_number_searches
+    # )
 
-    manage_files.save_dict_to_json(correlation_data, "./correlation/excess_correlation_values")
-
-    # Get the correlation content
-    correlation_data = correlation.run_correlation(
-        None,
-        api_url,
-        ret_max,
-        search_levels_dict,
-        directory,
-        search_level,
-        regions,
-        nutrients_pt,
-        nutrients_en,
-        init_year,
-        end_year,
-        FUNC_JSON_SEARCH,
-        data_mining.get_number_searches
-    )
-
-    manage_files.save_dict_to_json(correlation_data, "./correlation/any_correlation_values")
-
-    # Get the correlation content
-    correlation_data = correlation.run_correlation(
-        None,
-        api_url,
-        ret_max,
-        search_levels_dict,
-        directory,
-        search_level,
-        regions,
-        nutrients_pt,
-        nutrients_en,
-        None,
-        None,
-        FUNC_JSON_SEARCH,
-        data_mining.get_number_searches
-    )
-
-    manage_files.save_dict_to_json(correlation_data, "./correlation/correlation_values")
+    # manage_files.save_dict_to_json(correlation_data, "./correlation/correlation_values") #TODO: DONE
 
     # Get the diseases content
     diseases_data = diseases.search_diseases(
