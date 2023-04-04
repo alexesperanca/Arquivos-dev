@@ -1,0 +1,79 @@
+{
+  "anemia ferropriva": {
+    "cálcio": 85.5,
+    "ferro": 8890.0,
+    "iodo": 26.3,
+    "magnésio": 56.519999999999996,
+    "vitamina a": 44.980000000000004,
+    "vitamina b12": 77.21000000000001,
+    "vitamina c": 123.47999999999999,
+    "vitamina d": 79.16000000000001,
+    "zinco": 99.00000000000001
+  },
+  "beribéri": {
+    "cálcio": 74.85,
+    "ferro": 147.14,
+    "iodo": 28.439999999999998,
+    "magnésio": 16.060000000000002,
+    "vitamina a": 75.16,
+    "vitamina b12": 69.03,
+    "vitamina c": 84.39,
+    "vitamina d": 87.46000000000001,
+    "zinco": 7.67
+  },
+  "bócio": {
+    "cálcio": 31.439999999999998,
+    "ferro": 86.24000000000001,
+    "iodo": 400.05,
+    "magnésio": 7.41,
+    "vitamina a": 13.200000000000001,
+    "vitamina b12": 8.0,
+    "vitamina c": 8.47,
+    "vitamina d": 6.6,
+    "zinco": 10.08
+  },
+  "escorbuto": {
+    "cálcio": 39.35,
+    "ferro": 306.45000000000005,
+    "iodo": 24.11,
+    "magnésio": 19.259999999999998,
+    "vitamina a": 34.9,
+    "vitamina b12": 12.52,
+    "vitamina c": 289.34000000000003,
+    "vitamina d": 64.28,
+    "zinco": 13.260000000000002
+  },
+  "pelagra": {
+    "cálcio": 146.12,
+    "ferro": 401.24,
+    "iodo": 25.96,
+    "magnésio": 44.470000000000006,
+    "vitamina a": 125.87,
+    "vitamina b12": 94.30000000000001,
+    "vitamina c": 158.54,
+    "vitamina d": 161.36999999999998,
+    "zinco": 42.4
+  },
+  "raquitismo": {
+    "cálcio": 313.92,
+    "ferro": 256.96,
+    "iodo": 50.760000000000005,
+    "magnésio": 37.99,
+    "vitamina a": 45.34,
+    "vitamina b12": 16.87,
+    "vitamina c": 33.3,
+    "vitamina d": 688.94,
+    "zinco": 16.560000000000002
+  },
+  "xeroftalmia": {
+    "cálcio": 60.160000000000004,
+    "ferro": 119.5,
+    "iodo": 24.28,
+    "magnésio": 19.28,
+    "vitamina a": 434.19,
+    "vitamina b12": 20.64,
+    "vitamina c": 93.82000000000001,
+    "vitamina d": 54.660000000000004,
+    "zinco": 29.099999999999998
+  }
+}
