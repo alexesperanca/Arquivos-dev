@@ -121,13 +121,13 @@ def response_api(
             url += f"&from={year}&to={year + 1}"
 
         # Get the response
-        response = urlopen(url.replace(" ", "%20"))
+        response = urlopen(url)
     except:
         # Format keyword and url in case of error
         query = "%s" % (urllib.parse.quote(keyword),)
         url_divided = url.split(keyword)
         new_url = url_divided[0] + query + url_divided[1]
-        response = urlopen(new_url.replace(" ", "%20"))
+        response = urlopen(new_url)
 
     # Read Response Data to dictionary
     data_json = json.loads(response.read().decode("utf-8"))
