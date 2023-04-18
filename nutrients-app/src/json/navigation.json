@@ -1,42 +1,52 @@
 [
     {
         "label": "Nutrients",
+        "key": "nutrients",
         "route": false,
         "children": [
             {
                 "label": "Cálcio",
+                "key": "calcio",
                 "route": true
             },
             {
                 "label": "Magnésio",
+                "key": "magnesio",
                 "route": true
             },
             {
                 "label": "Ferro",
+                "key": "ferro",
                 "route": true
             },
             {
                 "label": "Zinco",
+                "key": "zinco",
                 "route": true
             },
             {
                 "label": "Iodo",
+                "key": "iodo",
                 "route": true
             },
             {
                 "label": "Vitamina B12",
+                "key": "vitamina-b12",
                 "route": true
             },
             {
                 "label": "Vitamina D",
+                "key": "vitamina-d",
                 "route": true
             },
             {
                 "label": "Vitamina A",
+                "key": "vitamina-a",
                 "route": true
             },
             {
                 "label": "Vitamina C",
+                "key": "vitamina-c",
                 "route": true
             }
         ]
