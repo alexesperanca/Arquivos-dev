@@ -15,7 +15,7 @@ const SideMenu = () => {
   const getItems = (items) => {
     return items.map((entry) => ({
       key: entry.key,
-      ...(entry.route ? { label: getLink(entry.route, entry.label) } : { label: entry.label }),
+      ...(entry.route ? { label: getLink(entry.key, entry.label) } : { label: entry.label }),
       ...(entry.children && { children: getItems(entry.children) }),
     }));
   };
