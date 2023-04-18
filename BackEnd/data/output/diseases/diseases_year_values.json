@@ -1783,5 +1783,260 @@
       "vitamina d": 0,
       "zinco": 0
     }
+  },
+  "cancro": {
+    "2000": {
+      "cálcio": 4.207792207792208,
+      "ferro": 53.16883116883117,
+      "iodo": 3.8181818181818183,
+      "magnésio": 0.0,
+      "vitamina a": 0.0,
+      "vitamina b12": 0.0,
+      "vitamina c": 0.0,
+      "vitamina d": 0.0,
+      "zinco": 0.0
+    },
+    "2001": {
+      "cálcio": 2.1555555555555554,
+      "ferro": 203.28333333333333,
+      "iodo": 5.111111111111111,
+      "magnésio": 2.1777777777777776,
+      "vitamina a": 0.0,
+      "vitamina b12": 0.0,
+      "vitamina c": 1.0222222222222221,
+      "vitamina d": 1.011111111111111,
+      "zinco": 3.1000000000000005
+    },
+    "2002": {
+      "cálcio": 1.0116279069767442,
+      "ferro": 275.3316596194503,
+      "iodo": 2.1136363636363638,
+      "magnésio": 2.0930232558139537,
+      "vitamina a": 2.116279069767442,
+      "vitamina b12": 0.0,
+      "vitamina c": 1.0116279069767442,
+      "vitamina d": 2.068974630021142,
+      "zinco": 7.116279069767441
+    },
+    "2003": {
+      "cálcio": 5.25,
+      "ferro": 66.22,
+      "iodo": 18.560000000000002,
+      "magnésio": 0.0,
+      "vitamina a": 2.08,
+      "vitamina b12": 0.0,
+      "vitamina c": 1.01,
+      "vitamina d": 4.08,
+      "zinco": 1.01
+    },
+    "2004": {
+      "cálcio": 5.25,
+      "ferro": 64.75,
+      "iodo": 16.96,
+      "magnésio": 1.01,
+      "vitamina a": 3.09,
+      "vitamina b12": 1.01,
+      "vitamina c": 2.04,
+      "vitamina d": 3.1500000000000004,
+      "zinco": 4.16
+    },
+    "2005": {
+      "cálcio": 4.12,
+      "ferro": 56.14,
+      "iodo": 8.920000000000002,
+      "magnésio": 0.0,
+      "vitamina a": 3.05,
+      "vitamina b12": 0.0,
+      "vitamina c": 2.04,
+      "vitamina d": 2.04,
+      "zinco": 2.04
+    },
+    "2006": {
+      "cálcio": 9.48,
+      "ferro": 83.33,
+      "iodo": 8.68,
+      "magnésio": 6.26,
+      "vitamina a": 2.02,
+      "vitamina b12": 0.0,
+      "vitamina c": 1.01,
+      "vitamina d": 8.860000000000001,
+      "zinco": 3.12
+    },
+    "2007": {
+      "cálcio": 4.08,
+      "ferro": 34.269999999999996,
+      "iodo": 2.04,
+      "magnésio": 4.109999999999999,
+      "vitamina a": 1.01,
+      "vitamina b12": 1.01,
+      "vitamina c": 1.01,
+      "vitamina d": 8.08,
+      "zinco": 3.09
+    },
+    "2008": {
+      "cálcio": 5.47,
+      "ferro": 73.58,
+      "iodo": 3.09,
+      "magnésio": 3.05,
+      "vitamina a": 2.12,
+      "vitamina b12": 0.0,
+      "vitamina c": 6.18,
+      "vitamina d": 4.52,
+      "zinco": 6.24
+    },
+    "2009": {
+      "cálcio": 3.0700000000000003,
+      "ferro": 114.24000000000002,
+      "iodo": 7.340000000000001,
+      "magnésio": 3.09,
+      "vitamina a": 1.02,
+      "vitamina b12": 2.04,
+      "vitamina c": 3.1100000000000003,
+      "vitamina d": 4.460000000000001,
+      "zinco": 6.2
+    },
+    "2010": {
+      "cálcio": 3.05,
+      "ferro": 44.04,
+      "iodo": 1.01,
+      "magnésio": 2.02,
+      "vitamina a": 2.04,
+      "vitamina b12": 1.01,
+      "vitamina c": 1.01,
+      "vitamina d": 4.1,
+      "zinco": 2.04
+    },
+    "2011": {
+      "cálcio": 7.49,
+      "ferro": 72.16,
+      "iodo": 3.25,
+      "magnésio": 5.25,
+      "vitamina a": 0.0,
+      "vitamina b12": 0.0,
+      "vitamina c": 3.09,
+      "vitamina d": 9.41,
+      "zinco": 4.52
+    },
+    "2012": {
+      "cálcio": 12.48,
+      "ferro": 129.35,
+      "iodo": 6.6,
+      "magnésio": 4.28,
+      "vitamina a": 2.04,
+      "vitamina b12": 0.0,
+      "vitamina c": 9.120000000000001,
+      "vitamina d": 12.13,
+      "zinco": 5.44
+    },
+    "2013": {
+      "cálcio": 13.740000000000002,
+      "ferro": 84.49,
+      "iodo": 5.37,
+      "magnésio": 1.02,
+      "vitamina a": 2.04,
+      "vitamina b12": 2.06,
+      "vitamina c": 5.17,
+      "vitamina d": 2.18,
+      "zinco": 5.29
+    },
+    "2014": {
+      "cálcio": 6.76,
+      "ferro": 80.75,
+      "iodo": 1.05,
+      "magnésio": 1.01,
+      "vitamina a": 2.48,
+      "vitamina b12": 1.01,
+      "vitamina c": 6.61,
+      "vitamina d": 4.300000000000001,
+      "zinco": 4.430000000000001
+    },
+    "2015": {
+      "cálcio": 3.4499999999999997,
+      "ferro": 237.56,
+      "iodo": 7.4399999999999995,
+      "magnésio": 2.04,
+      "vitamina a": 3.09,
+      "vitamina b12": 0.0,
+      "vitamina c": 4.16,
+      "vitamina d": 3.2700000000000005,
+      "zinco": 3.05
+    },
+    "2016": {
+      "cálcio": 2.0901010101010105,
+      "ferro": 54.6240404040404,
+      "iodo": 5.250101010101011,
+      "magnésio": 3.18,
+      "vitamina a": 2.20010101010101,
+      "vitamina b12": 1.02,
+      "vitamina c": 2.6301010101010105,
+      "vitamina d": 7.3,
+      "zinco": 4.1301010101010105
+    },
+    "2017": {
+      "cálcio": 14.79,
+      "ferro": 92.85000000000001,
+      "iodo": 6.720000000000001,
+      "magnésio": 5.33,
+      "vitamina a": 4.52,
+      "vitamina b12": 1.02,
+      "vitamina c": 13.93,
+      "vitamina d": 22.330000000000002,
+      "zinco": 4.28
+    },
+    "2018": {
+      "cálcio": 4.08,
+      "ferro": 51.85,
+      "iodo": 15.32,
+      "magnésio": 3.05,
+      "vitamina a": 2.04,
+      "vitamina b12": 0.0,
+      "vitamina c": 7.510000000000001,
+      "vitamina d": 5.17,
+      "zinco": 4.25
+    },
+    "2019": {
+      "cálcio": 6.4,
+      "ferro": 58.46,
+      "iodo": 7.199999999999999,
+      "magnésio": 2.04,
+      "vitamina a": 1.01,
+      "vitamina b12": 1.02,
+      "vitamina c": 2.62,
+      "vitamina d": 3.1500000000000004,
+      "zinco": 3.1100000000000003
+    },
+    "2020": {
+      "cálcio": 7.86,
+      "ferro": 150.82,
+      "iodo": 15.01,
+      "magnésio": 3.09,
+      "vitamina a": 7.49,
+      "vitamina b12": 1.03,
+      "vitamina c": 5.4399999999999995,
+      "vitamina d": 3.4200000000000004,
+      "zinco": 6.07
+    },
+    "2021": {
+      "cálcio": 5.29,
+      "ferro": 194.82,
+      "iodo": 7.8500000000000005,
+      "magnésio": 1.03,
+      "vitamina a": 10.82,
+      "vitamina b12": 0.0,
+      "vitamina c": 7.4,
+      "vitamina d": 8.34,
+      "zinco": 4.24
+    },
+    "2022": {
+      "cálcio": 0,
+      "ferro": 0,
+      "iodo": 0,
+      "magnésio": 0,
+      "vitamina a": 0,
+      "vitamina b12": 0,
+      "vitamina c": 0,
+      "vitamina d": 0,
+      "zinco": 0
+    }
   }
 }

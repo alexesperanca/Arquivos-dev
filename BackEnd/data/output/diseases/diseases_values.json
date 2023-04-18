@@ -75,5 +75,16 @@
     "vitamina c": 93.82000000000001,
     "vitamina d": 54.660000000000004,
     "zinco": 29.099999999999998
+  },
+  "cancro": {
+    "cálcio": 5.34,
+    "ferro": 55.71,
+    "iodo": 4.1,
+    "magnésio": 1.01,
+    "vitamina a": 3.09,
+    "vitamina b12": 0.0,
+    "vitamina c": 3.1500000000000004,
+    "vitamina d": 4.48,
+    "zinco": 2.02
   }
 }
