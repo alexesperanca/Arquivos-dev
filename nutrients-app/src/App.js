@@ -13,11 +13,12 @@ function App() {
 
     for (const entry of entries) {
       if (entry.route) {
+        console.log(entry.key);
         routes.push(
           <Route
             path={entry.key}
             key={entry.key}
-            element=<Nutrient></Nutrient>
+            element={<Nutrient key={`${entry.key}`}></Nutrient>}
           />
         );
       }
@@ -27,6 +28,7 @@ function App() {
     }
     return routes;
   };
+
 
   return (
     <Router>

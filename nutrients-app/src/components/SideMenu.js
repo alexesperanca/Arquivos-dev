@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu } from 'antd';
 
 import navigation from '../json/navigation.json';
@@ -6,7 +6,7 @@ import navigation from '../json/navigation.json';
 const SideMenu = () => {
   const getLink = (route, label) => {
     return (
-      <Link to={route}>
+      <Link key={route} to={route}>
         <span>{label}</span>
       </Link>
     );
@@ -14,7 +14,7 @@ const SideMenu = () => {
 
   const getItems = (items) => {
     return items.map((entry) => ({
-      key: entry.key,
+      key: `${entry.key}`,
       ...(entry.route ? { label: getLink(entry.key, entry.label) } : { label: entry.label }),
       ...(entry.children && { children: getItems(entry.children) }),
     }));
@@ -22,6 +22,9 @@ const SideMenu = () => {
 
   const items = getItems(navigation);
 
+  console.log(items);
+
+  console.log(useLocation());
   return (
     <Menu
       theme="dark"
