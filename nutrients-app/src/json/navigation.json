@@ -1,0 +1,47 @@
+[
+    {
+        "route": "correlation-district-values",
+        "component": "TabMap",
+        "data": "correlation/correlation_values.json"
+    },
+    {
+        "route": "correlation-district-values-per-year",
+        "component": "TabGroupedBar",
+        "data": "correlation/any_correlation_values.json",
+        "columnLevel": 3
+    },
+    {
+        "route": "diseases",
+        "component": "TabBar",
+        "data": "diseases/diseases_values.json"
+    },
+    {
+        "route": "diseases-per-year",
+        "component": "TabGroupedLine",
+        "data": "diseases/diseases_year_values.json",
+        "columnLevel": 2
+    },
+    {
+        "route": "issues",
+        "component": "TabWordcloud",
+        "data": "issues/issues_values.json"
+    },
+    {
+        "route": "nutrients-issues-1",
+        "component": "TabGroupedLine",
+        "data": "nutrients_issues/issues_of_nutrients_values.json",
+        "columnLevel": 2
+    },
+    {
+        "route": "nutrients-issues-2",
+        "component": "TabGroupedBar",
+        "data": "nutrients_issues/nutrients_of_issues_values.json",
+        "columnLevel": 2
+    },
+    {
+        "route": "search-levels",
+        "component": "TabGroupedBar",
+        "data": "search_levels/search_level_values.json",
+        "columnLevel": 3
+    }
+]
