@@ -1,8 +1,11 @@
+import {BrowserRouter as Router} from 'react-router-dom';
+import SideMenu from './components/SideMenu';
 
 function App() {
   return (
-    <div >
-    </div>
+    <Router>
+      <SideMenu></SideMenu>
+    </Router>
   );
 }
 

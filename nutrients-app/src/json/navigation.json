@@ -1,0 +1,44 @@
+[
+    {
+        "label": "Nutrients",
+        "route": false,
+        "children": [
+            {
+                "label": "Cálcio",
+                "route": true
+            },
+            {
+                "label": "Magnésio",
+                "route": true
+            },
+            {
+                "label": "Ferro",
+                "route": true
+            },
+            {
+                "label": "Zinco",
+                "route": true
+            },
+            {
+                "label": "Iodo",
+                "route": true
+            },
+            {
+                "label": "Vitamina B12",
+                "route": true
+            },
+            {
+                "label": "Vitamina D",
+                "route": true
+            },
+            {
+                "label": "Vitamina A",
+                "route": true
+            },
+            {
+                "label": "Vitamina C",
+                "route": true
+            }
+        ]
+    }
+]
