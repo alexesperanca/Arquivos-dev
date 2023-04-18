@@ -27,7 +27,7 @@ const SideMenu = () => {
 
   return (
     <Menu
-      theme="light"
+      theme="dark"
       mode="inline"
       items={items}></Menu>
   );
