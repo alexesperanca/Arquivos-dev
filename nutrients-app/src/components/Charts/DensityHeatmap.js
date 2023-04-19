@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AreaMap } from '@ant-design/maps';
 import geoJson from '../../json/portugal.json';
+import { Card } from 'antd';
 
 const DensityHeatmap = (props) => {
   const [data, setData] = useState({ type: 'FeatureCollection', features: [] });
@@ -84,7 +85,13 @@ const DensityHeatmap = (props) => {
     },
   };
 
-  return <AreaMap {...config} />;
+  return (
+    <Card>
+      <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
+        <AreaMap {...config} />{' '}
+      </div>
+    </Card>
+  );
 };
 
 export default DensityHeatmap;

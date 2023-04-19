@@ -1,3 +1,4 @@
+import { Card } from 'antd';
 import { useState, useEffect } from 'react';
 import { TypeAnimation } from 'react-type-animation';
 
@@ -21,16 +22,18 @@ const Description = (props) => {
   }
 
   return (
-    <TypeAnimation
-      sequence={description.split(' ').reduce((acc, curr, index) => {
-        if (!index) {
-          return [curr];
-        }
+    <Card style={props.style}>
+      <TypeAnimation
+        sequence={description.split(' ').reduce((acc, curr, index) => {
+          if (!index) {
+            return [curr];
+          }
 
-        return [...acc, `${acc[index - 1]} ${curr}`];
-      }, [])}
-      cursor={false}
-      speed={{type: "keyStrokeDelayInMs", value: 1}}></TypeAnimation>
+          return [...acc, `${acc[index - 1]} ${curr}`];
+        }, [])}
+        cursor={false}
+        speed={{ type: 'keyStrokeDelayInMs', value: 1 }}></TypeAnimation>
+    </Card>
   );
 };
 

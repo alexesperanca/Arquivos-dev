@@ -10,14 +10,10 @@ const Nutrient = (props) => {
     <Card className="full-height">
       <Title label={props.label}></Title>
       <Divider></Divider>
-      <Card>
-        <Description label={props.label}></Description>
-      </Card>
-      <Card>
-        <div style={{ width: '50vw', height: '50vh', margin: 'auto' }}>
-          <DensityHeatmap label={props.label}></DensityHeatmap>
-        </div>
-      </Card>
+      <Description
+        style={{ marginBottom: '1em' }}
+        label={props.label}></Description>
+      <DensityHeatmap label={props.label}></DensityHeatmap>
     </Card>
   );
 };
