@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import SideMenu from './components/SideMenu';
-import { Layout } from 'antd';
+import { Card, Layout, Affix } from 'antd';
 import styles from './App.module.css';
 import navigation from './json/navigation.json';
 import Nutrient from './components/Nutrient';
@@ -13,12 +13,15 @@ function App() {
 
     for (const entry of entries) {
       if (entry.route) {
-        console.log(entry.key);
         routes.push(
           <Route
             path={entry.key}
             key={entry.key}
-            element={<Nutrient key={`${entry.key}`}></Nutrient>}
+            element={
+              <Nutrient
+                key={`${entry.key}`}
+                {...entry}></Nutrient>
+            }
           />
         );
       }
@@ -29,13 +32,14 @@ function App() {
     return routes;
   };
 
-
   return (
     <Router>
       <Layout>
-        <Sider className={styles.sider}>
+        <Affix>
+        <Sider className="full-height">
           <SideMenu></SideMenu>
         </Sider>
+        </Affix>
         <Layout>
           <Content>
             <Routes>{getRoutes()}</Routes>

@@ -22,9 +22,6 @@ const SideMenu = () => {
 
   const items = getItems(navigation);
 
-  console.log(items);
-
-  console.log(useLocation());
   return (
     <Menu
       theme="dark"
