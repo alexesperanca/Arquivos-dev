@@ -36,7 +36,7 @@ function App() {
     <Router>
       <Layout>
         <Affix>
-        <Sider className="full-height">
+        <Sider breakpoint="lg" collapsedWidth="0" className="full-height">
           <SideMenu></SideMenu>
         </Sider>
         </Affix>
