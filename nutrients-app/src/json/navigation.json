@@ -59,5 +59,60 @@
                 "route": true
             }
         ]
+    },
+    {
+        "label": "Doenças",
+        "key": "/diseases",
+        "route": false,
+        "children": [
+            {
+                "label": "Anemia",
+                "key": "/anemia",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Beribéri",
+                "key": "/beriberi",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Bócio",
+                "key": "/bocio",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Escorbuto",
+                "key": "/escorbuto",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Pelagra",
+                "key": "/pelagra",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Raquitismo",
+                "key": "/raquitismo",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Xeroftalmia",
+                "key": "/xeroftalmia",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Cancro",
+                "key": "/cancro",
+                "component": "Disease",
+                "route": true
+            }
+        ]
     }
 ]
