@@ -1,7 +1,8 @@
 import json, requests, time, glob, os
+from os import walk
 from urllib.request import urlopen
 import urllib.parse
-
+from unidecode import unidecode
 
 API_URL = None
 
@@ -49,7 +50,7 @@ def json_search(
 
     # Range year usage defining
     use_years = init_year != 0 and end_year != 0
-    
+
     # Clear the data from the directory
     clean_directory_files(writing_dir)
 
@@ -63,7 +64,9 @@ def json_search(
             # If no year condition, normal search
             if not use_years:
                 time.sleep(0.2)
-                file = response_api(keyword, website, ret_max, writing_dir)
+                file = check_file_exists(keyword, website, ret_max, writing_dir)
+                if not file:
+                    file = response_api(keyword, website, ret_max, writing_dir)
                 list_files.append(file)
                 continue
 
@@ -72,7 +75,9 @@ def json_search(
             while year != end_year + 1:
                 print("\tYear:", year)
                 time.sleep(0.2)
-                file = response_api(keyword, website, ret_max, writing_dir, year)
+                file = check_file_exists(keyword, website, ret_max, writing_dir, year)
+                if not file:
+                    file = response_api(keyword, website, ret_max, writing_dir, year)
                 list_files.append(file)
                 year += 1
 
@@ -93,6 +98,41 @@ def format_keyword(keyword: str) -> str:
         return keyword
 
     return keyword.replace('"', "").replace('"', "%27").replace(" ", "%20")
+
+
+def check_file_exists(
+    keyword: str, website: str, writing_dir: str, year: int = None
+) -> str:
+    """Get the constructed URL to verify if already exists
+
+    Args:
+        keyword (str): Keyword to search in the API.
+        website (str): Website to search for.
+        writing_dir (str): Directory to write the data.
+        year (int, optional): Year to search the data from. Defaults to None.
+
+    Returns:
+        str: File directory name.
+    """
+    # Save the JSON data in the directory defined
+    directory = f"{writing_dir}\\{keyword}"
+
+    if year:
+        directory += f"_{year}"
+
+    if website:
+        # Get only the website name. 0 and 1 value is to avoid the "www" access
+        split_value = 1 if "www" in website else 0
+        website_def = website.split("//")[1].split(".")[split_value]
+        directory += f"_{website_def}"
+
+    directory += ".json"
+    filenamess = next(walk("./data/json_files/correlation"), (None, None, []))[2]
+    filenames = [unidecode(file) for file in filenamess]
+    if unidecode(directory.split("/")[-1]) in filenames:
+        print("Exists", directory)
+        return directory
+    return None
 
 
 def response_api(

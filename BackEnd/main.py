@@ -7,7 +7,8 @@ from utils import (
     diseases,
     search_levels,
     nutritional_issues,
-    images
+    images,
+    nutrients
 )
 
 
@@ -55,18 +56,50 @@ def main():
     # Year split
     init_year, end_year = (years[0], years[1])
     
-    images_data = images.run_search_images(
-        api_url_images,
-        20,
+    # images_data = images.run_search_images(
+    #     api_url_images,
+    #     20,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     FUNC_JSON_SEARCH
+    # )
+    
+    # manage_files.save_dict_to_json(images_data, "./images/nutrient_images")
+    
+    nutrients_wordcloud = nutrients.run_search_nutrients(
+        api_url_text,
+        ret_max,
         search_levels_dict,
         directory,
         search_level,
         nutrients_pt,
         nutrients_en,
-        FUNC_JSON_SEARCH
+        FUNC_JSON_SEARCH,
+        data_mining.get_content,
+        issues.get_recurrent_words,
+        False
     )
     
-    manage_files.save_dict_to_json(images_data, "./images/nutrient_images")
+    manage_files.save_dict_to_json(nutrients_wordcloud, "./nutrients/nutrient_wordcloud")
+    
+    nutrient_countries = nutrients.run_search_nutrients(
+        api_url_text,
+        ret_max,
+        search_levels_dict,
+        directory,
+        search_level,
+        nutrients_pt,
+        nutrients_en,
+        FUNC_JSON_SEARCH,
+        data_mining.get_content,
+        issues.get_recurrent_words,
+        True
+    )
+    
+    manage_files.save_dict_to_json(nutrient_countries, "./nutrients/nutrient_countries")
 
     # Get the correlation content
     # correlation_data = correlation.run_correlation(
@@ -275,3 +308,20 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # import json, pprint, unidecode
+    
+    # for filename in ["any_correlation_values", "deficiency_correlation_values", "excess_correlation_values"]:
+    #     with open(f"data\output\correlation\{filename}.json", "r") as file:
+    #         data = json.load(file)
+        
+    #     res = {}
+    #     for nut, regions in data.items():
+    #         new_data = {}
+    #         for year in regions[list(regions.keys())[0]]:
+    #             year_data = {}
+    #             for region in regions.keys():
+    #                 year_data[region] = regions[region][year]
+    #             new_data[year] = year_data
+    #         res[nut] = new_data
+        
+    #     manage_files.save_dict_to_json(res, f"./correlation/new_{filename}")
