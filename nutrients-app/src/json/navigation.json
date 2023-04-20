@@ -7,46 +7,55 @@
             {
                 "label": "Cálcio",
                 "key": "/calcio",
+                "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Magnésio",
                 "key": "/magnesio",
+                "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Ferro",
                 "key": "/ferro",
+                "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Zinco",
                 "key": "/zinco",
+                "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Iodo",
                 "key": "/iodo",
+                "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Vitamina B12",
                 "key": "/vitamina-b12",
+                "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Vitamina D",
                 "key": "/vitamina-d",
+                "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Vitamina A",
                 "key": "/vitamina-a",
+                "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Vitamina C",
                 "key": "/vitamina-c",
+                "component": "Nutrient",
                 "route": true
             }
         ]

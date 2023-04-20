@@ -7,20 +7,25 @@ import Nutrient from './components/Nutrient';
 
 const { Header, Content, Sider } = Layout;
 
+const components = {
+  Nutrient: Nutrient
+}
 function App() {
   const getRoutes = (entries = navigation) => {
     let routes = [];
 
     for (const entry of entries) {
       if (entry.route) {
+        const Component = components[entry.component];
+        console.log(Component);
         routes.push(
           <Route
             path={entry.key}
             key={entry.key}
             element={
-              <Nutrient
+              <Component
                 key={`${entry.key}`}
-                {...entry}></Nutrient>
+                {...entry}></Component>
             }
           />
         );
