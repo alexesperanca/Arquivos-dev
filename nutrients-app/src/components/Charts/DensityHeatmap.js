@@ -20,7 +20,6 @@ const DensityHeatmap = (props) => {
   };
 
   const mapData = (jsonData) => {
-    console.log(jsonData);
     for (const feature of geoJson.features) {
       feature.properties.density = Number.parseInt(jsonData[feature.properties.name]);
     }
@@ -32,7 +31,7 @@ const DensityHeatmap = (props) => {
     map: {
       type: 'mapbox',
       style: 'blank',
-      zoom: 3,
+      zoom: 5,
       pitch: 0,
     },
     source: {
