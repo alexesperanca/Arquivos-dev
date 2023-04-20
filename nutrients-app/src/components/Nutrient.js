@@ -4,6 +4,7 @@ import Description from './Description';
 import DensityHeatmap from './Charts/DensityHeatmap';
 import LinePlot from './Charts/LinePlot';
 import SearchLevels from './SearchLevels';
+import NutrientIssues from './NutrientIssues';
 
 const { Panel } = Collapse;
 
@@ -17,6 +18,7 @@ const Nutrient = (props) => {
         label={props.label}></Description>
       <DensityHeatmap label={props.label}></DensityHeatmap>
       <SearchLevels label={props.label}></SearchLevels> 
+      <NutrientIssues label={props.label}></NutrientIssues>
     </Card>
   );
 };
