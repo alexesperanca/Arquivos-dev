@@ -1,4 +1,5 @@
 import os, json, re, pprint
+from unidecode import unidecode
 from itertools import islice
 from typing import Callable
 
@@ -112,12 +113,15 @@ def run_issues(*args) -> dict:
     return res
 
 
-def get_recurrent_words(files: list, get_content_func: Callable) -> list:
+def get_recurrent_words(
+    files: list, get_content_func: Callable, words_to_search: list = None
+) -> list:
     """Method to obtain the most recurrent words of each file, filtering the stopwords and words under 4 characters length.
 
     Args:
         files (list): Files to retain the most recurrent words.
         get_content_func (Callable): Function to obtain the content from each website in the files.
+        words_to_search (list): Search specific words in the text. Defaults to None
 
     Returns:
         list: List with the top 20 words most mentioned in the websites.
@@ -136,16 +140,24 @@ def get_recurrent_words(files: list, get_content_func: Callable) -> list:
         for _, text in websites.items():
             matches = re.findall("\w+", text.lower())
 
-            # Match must not be a stopword, lower than 4 characters, a number, or a month
-            matches_filtered = list(
-                filter(
-                    lambda match: match not in stopwords
-                    and len(match) >= 4
-                    and not match.isdigit()
-                    and match not in MONTHS,
-                    matches,
+            if words_to_search:
+                matches_filtered = list(
+                    filter(
+                        lambda match: unidecode(match.lower()) in words_to_search,
+                        matches,
+                    )
                 )
-            )
+            else:
+                # Match must not be a stopword, lower than 4 characters, a number, or a month
+                matches_filtered = list(
+                    filter(
+                        lambda match: match not in stopwords
+                        and len(match) >= 4
+                        and not match.isdigit()
+                        and match not in MONTHS,
+                        matches,
+                    )
+                )
             set_matches = list(set(matches_filtered))
             for match in set_matches:
                 # Number of matches of the match

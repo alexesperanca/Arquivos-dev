@@ -1,7 +1,8 @@
 import json, requests, time, glob, os
+from os import walk
 from urllib.request import urlopen
 import urllib.parse
-
+from unidecode import unidecode
 
 API_URL = None
 
@@ -49,7 +50,7 @@ def json_search(
 
     # Range year usage defining
     use_years = init_year != 0 and end_year != 0
-    
+
     # Clear the data from the directory
     clean_directory_files(writing_dir)
 

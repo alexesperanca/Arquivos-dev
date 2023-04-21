@@ -8,7 +8,10 @@
     "vitamina b12": 77.21000000000001,
     "vitamina c": 123.47999999999999,
     "vitamina d": 79.16000000000001,
-    "zinco": 99.00000000000001
+    "zinco": 99.00000000000001,
+    "selênio": 12.06,
+    "vitamina e": 34.58,
+    "ácido fólico": 88.60999999999999
   },
   "beribéri": {
     "cálcio": 74.85,
@@ -19,7 +22,10 @@
     "vitamina b12": 69.03,
     "vitamina c": 84.39,
     "vitamina d": 87.46000000000001,
-    "zinco": 7.67
+    "zinco": 7.67,
+    "selênio": 3.24,
+    "vitamina e": 39.12,
+    "ácido fólico": 39.92
   },
   "bócio": {
     "cálcio": 31.439999999999998,
@@ -30,7 +36,10 @@
     "vitamina b12": 8.0,
     "vitamina c": 8.47,
     "vitamina d": 6.6,
-    "zinco": 10.08
+    "zinco": 10.08,
+    "selênio": 5.55,
+    "vitamina e": 1.01,
+    "ácido fólico": 5.700000000000001
   },
   "escorbuto": {
     "cálcio": 39.35,
@@ -41,7 +50,10 @@
     "vitamina b12": 12.52,
     "vitamina c": 289.34000000000003,
     "vitamina d": 64.28,
-    "zinco": 13.260000000000002
+    "zinco": 13.260000000000002,
+    "selênio": 3.05,
+    "vitamina e": 24.160000000000004,
+    "ácido fólico": 7.590000000000001
   },
   "pelagra": {
     "cálcio": 146.12,
@@ -52,7 +64,10 @@
     "vitamina b12": 94.30000000000001,
     "vitamina c": 158.54,
     "vitamina d": 161.36999999999998,
-    "zinco": 42.4
+    "zinco": 42.4,
+    "selênio": 11.18,
+    "vitamina e": 97.83,
+    "ácido fólico": 52.290000000000006
   },
   "raquitismo": {
     "cálcio": 313.92,
@@ -63,7 +78,10 @@
     "vitamina b12": 16.87,
     "vitamina c": 33.3,
     "vitamina d": 688.94,
-    "zinco": 16.560000000000002
+    "zinco": 16.560000000000002,
+    "selênio": 6.6000000000000005,
+    "vitamina e": 22.81,
+    "ácido fólico": 9.73
   },
   "xeroftalmia": {
     "cálcio": 60.160000000000004,
@@ -74,7 +92,10 @@
     "vitamina b12": 20.64,
     "vitamina c": 93.82000000000001,
     "vitamina d": 54.660000000000004,
-    "zinco": 29.099999999999998
+    "zinco": 29.099999999999998,
+    "selênio": 5.220000000000001,
+    "vitamina e": 32.31,
+    "ácido fólico": 9.81
   },
   "cancro": {
     "cálcio": 5.34,
@@ -85,6 +106,9 @@
     "vitamina b12": 0.0,
     "vitamina c": 3.1500000000000004,
     "vitamina d": 4.48,
-    "zinco": 2.02
+    "zinco": 2.02,
+    "selênio": 2.06,
+    "vitamina e": 1.01,
+    "ácido fólico": 2.08
   }
 }
