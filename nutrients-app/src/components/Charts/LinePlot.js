@@ -23,7 +23,6 @@ const LinePlot = (props) => {
         }
       }
     }
-    console.log(data);
   }
 
   const config = {
