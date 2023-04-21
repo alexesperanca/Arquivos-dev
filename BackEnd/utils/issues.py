@@ -114,7 +114,7 @@ def run_issues(*args) -> dict:
 
 
 def get_recurrent_words(
-    files: list, get_content_func: Callable, words_to_search: list = None
+    files: list, get_content_func: Callable, words_to_search: list = None, result_size: int = 40
 ) -> list:
     """Method to obtain the most recurrent words of each file, filtering the stopwords and words under 4 characters length.
 
@@ -122,6 +122,7 @@ def get_recurrent_words(
         files (list): Files to retain the most recurrent words.
         get_content_func (Callable): Function to obtain the content from each website in the files.
         words_to_search (list): Search specific words in the text. Defaults to None
+        result_size (int): Search specific words in the text. Defaults to None
 
     Returns:
         list: List with the top 20 words most mentioned in the websites.
@@ -187,7 +188,7 @@ def get_recurrent_words(
     sorted_dict = dict(
         sorted(all_words.items(), key=lambda item: item[1], reverse=True)
     )
-    return dict(islice(sorted_dict.items(), 40))
+    return dict(islice(sorted_dict.items(), result_size))
 
 
 def _calculate_final_value(item: tuple, total_sites: int) -> int:
