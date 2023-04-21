@@ -24,8 +24,8 @@ const SideMenu = () => {
 
   return (
     <Menu
-      theme="dark"
       mode="inline"
+      style={{backgroundColor: '#b8b7a3'}}
       selectedKeys={[useLocation().pathname]}
       items={items}></Menu>
   );

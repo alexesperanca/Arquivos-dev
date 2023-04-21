@@ -22,7 +22,7 @@ const Description = (props) => {
   }
 
   return (
-    <Card style={props.style}>
+    <Card style={props.style} className={props.className}>
       <TypeAnimation
         sequence={description.split(' ').reduce((acc, curr, index) => {
           if (!index) {

@@ -85,7 +85,7 @@ const DensityHeatmap = (props) => {
   };
 
   return (
-    <Card>
+    <Card style={props.style} className={props.className}>
       <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
         <AreaMap {...config} />{' '}
       </div>

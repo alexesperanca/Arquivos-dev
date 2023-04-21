@@ -34,11 +34,9 @@ const ColumnPlot = (props) => {
   };
 
   return (
-    <Card>
       <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
         <Column {...config} />
       </div>
-    </Card>
   );
 };
 

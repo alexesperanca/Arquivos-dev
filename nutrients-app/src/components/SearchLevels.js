@@ -27,7 +27,7 @@ const SearchLevels = (props) => {
   };
 
   return (
-    <Card>
+    <Card style={props.style} className={props.className}>
       <Segmented
         block
         defaultValue='1'

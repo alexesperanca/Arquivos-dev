@@ -1,15 +1,17 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import SideMenu from './components/SideMenu';
-import { Card, Layout, Affix } from 'antd';
+import { Card, Layout, Affix, ConfigProvider } from 'antd';
 import styles from './App.module.css';
 import navigation from './json/navigation.json';
 import Nutrient from './components/Nutrient';
+import Disease from './components/Disease';
 
 const { Header, Content, Sider } = Layout;
 
 const components = {
-  Nutrient: Nutrient
-}
+  Nutrient: Nutrient,
+  Disease: Disease,
+};
 function App() {
   const getRoutes = (entries = navigation) => {
     let routes = [];
@@ -38,23 +40,35 @@ function App() {
   };
 
   return (
-    <Router>
-      <Layout>
-        <Affix>
-          <Sider
-            breakpoint="lg"
-            collapsedWidth="0"
-            className="full-height">
-            <SideMenu></SideMenu>
-          </Sider>
-        </Affix>
+    <ConfigProvider
+      theme={{
+        token: {
+          "colorPrimary": "#ab8d79",
+          "colorPrimaryBg": "#6b705c",
+          "colorBorderSecondary": "#ffe7d6",
+          "colorBgElevated": "#ffe7d6",
+          "fontSize": 16
+        },
+      }}>
+      <Router>
         <Layout>
-          <Content>
-            <Routes>{getRoutes()}</Routes>
-          </Content>
+          <Affix>
+            <Sider
+              breakpoint="lg"
+              collapsedWidth="0"
+              className='full-height'
+              style={{'backgroundColor': '#dcdbd1'}}>
+              <SideMenu></SideMenu>
+            </Sider>
+          </Affix>
+          <Layout>
+            <Content>
+              <Routes>{getRoutes()}</Routes>
+            </Content>
+          </Layout>
         </Layout>
-      </Layout>
-    </Router>
+      </Router>
+    </ConfigProvider>
   );
 }
 

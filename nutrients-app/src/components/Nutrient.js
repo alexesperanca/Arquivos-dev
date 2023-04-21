@@ -12,13 +12,13 @@ const Nutrient = (props) => {
   return (
     <Card className="full-height">
       <Title label={props.label}></Title>
-      <Divider></Divider>
       <Description
         style={{ marginBottom: '1em' }}
-        label={props.label}></Description>
-      <DensityHeatmap label={props.label}></DensityHeatmap>
-      <SearchLevels label={props.label}></SearchLevels> 
-      <NutrientIssues label={props.label}></NutrientIssues>
+        label={props.label}
+        className='bg-alt-1'></Description>
+      <DensityHeatmap label={props.label} className='bg-alt-2' style={{ marginBottom: '1em' }}></DensityHeatmap>
+      <SearchLevels label={props.label} className='bg-alt-2' style={{ marginBottom: '1em' }}></SearchLevels> 
+      <NutrientIssues label={props.label} className='bg-alt-2' style={{ marginBottom: '1em' }}></NutrientIssues>
     </Card>
   );
 };
