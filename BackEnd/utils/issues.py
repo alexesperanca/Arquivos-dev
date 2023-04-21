@@ -1,4 +1,5 @@
-import os, json, re, pprint, unidecode
+import os, json, re, pprint
+from unidecode import unidecode
 from itertools import islice
 from typing import Callable
 

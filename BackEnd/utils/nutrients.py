@@ -47,4 +47,4 @@ def run_search_nutrients(*args) -> dict:
         )
 
         res[nutrient_pt] = get_recurrent_words_func(files, get_content_func, countries)
-    return files
+    return res
