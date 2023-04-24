@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@ant-design/icons": "^5.0.1",
     "@ant-design/maps": "^1.0.6",
     "@ant-design/plots": "^1.2.5",
     "@testing-library/jest-dom": "^5.16.5",

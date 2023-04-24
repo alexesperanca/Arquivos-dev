@@ -30,6 +30,7 @@ const LinePlot = (props) => {
     padding: 'auto',
     xField: 'year',
     yField: 'value',
+    color: !props.hasSeries ? '#ab8d79': null,
     ...(props.hasSeries && { seriesField: 'series' }),
     xAxis: {
       // type: 'timeCat',

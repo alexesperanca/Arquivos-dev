@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import DensityHeatmap from './Charts/DensityHeatmap';
 import LinePlot from './Charts/LinePlot';
 import { Line } from '@ant-design/plots';
+import { LineChartOutlined, PushpinOutlined } from '@ant-design/icons';
 
 const NutrientDistricts = (props) => {
   const [anyPlotData, setAnyPlotData] = useState([]);
@@ -29,7 +30,11 @@ const NutrientDistricts = (props) => {
   const tabItems = [
     {
       key: '1',
-      label: 'Correlação Geral',
+      label: (
+        <span>
+          Correlação Geral <PushpinOutlined />
+        </span>
+      ),
       children: (
         <DensityHeatmap
           label={props.label}
@@ -38,7 +43,7 @@ const NutrientDistricts = (props) => {
     },
     {
       key: '2',
-      label: 'Correlação Geral (por ano)',
+      label: <span>Correlação Geral <LineChartOutlined /></span>,
       children: (
         <LinePlot
           data={anyPlotData}
@@ -47,7 +52,7 @@ const NutrientDistricts = (props) => {
     },
     {
       key: '3',
-      label: 'Correlação de Deficiência (por ano)',
+      label: <span>Correlação de Deficiência <LineChartOutlined /></span>,
       children: (
         <LinePlot
           data={deficiencyPlotData}
@@ -56,7 +61,7 @@ const NutrientDistricts = (props) => {
     },
     {
       key: '4',
-      label: 'Correlação de Excesso (por ano)',
+      label: <span>Correlação de Excesso <LineChartOutlined /></span>,
       children: (
         <LinePlot
           data={excessPlotData}

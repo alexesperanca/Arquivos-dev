@@ -54,7 +54,7 @@ const Nutrient = (props) => {
         size="large"
         style={{ marginBottom: 10 }}>
         <Panel
-          header="Mapa"
+          header="Correlação Geográfica"
           key="1">
            <NutrientDistricts label={props.label}></NutrientDistricts> 
         </Panel>
