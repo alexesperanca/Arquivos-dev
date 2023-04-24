@@ -37,7 +37,6 @@ const Nutrient = (props) => {
 
       <Collapse
         collapsible="header"
-        defaultActiveKey={['1']}
         size="large"
         style={{ marginBottom: 10 }}>
         <Panel
