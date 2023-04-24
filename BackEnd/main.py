@@ -69,37 +69,50 @@ def main():
     
     # manage_files.save_dict_to_json(images_data, "./images/nutrient_images")
     
-    nutrients_wordcloud = nutrients.run_search_nutrients(
-        api_url_text,
-        ret_max,
+    images_data = images.run_search_images(
+        api_url_images,
+        20,
         search_levels_dict,
         directory,
         search_level,
-        nutrients_pt,
-        nutrients_en,
-        FUNC_JSON_SEARCH,
-        data_mining.get_content,
-        issues.get_recurrent_words,
-        False
+        diseases_pt,
+        diseases_en,
+        FUNC_JSON_SEARCH
     )
     
-    manage_files.save_dict_to_json(nutrients_wordcloud, "./nutrients/nutrient_wordcloud")
+    manage_files.save_dict_to_json(images_data, "./images/diseases_images")
     
-    nutrient_countries = nutrients.run_search_nutrients(
-        api_url_text,
-        ret_max,
-        search_levels_dict,
-        directory,
-        search_level,
-        nutrients_pt,
-        nutrients_en,
-        FUNC_JSON_SEARCH,
-        data_mining.get_content,
-        issues.get_recurrent_words,
-        True
-    )
+    # nutrients_wordcloud = nutrients.run_search_nutrients(
+    #     api_url_text,
+    #     ret_max,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     FUNC_JSON_SEARCH,
+    #     data_mining.get_content,
+    #     issues.get_recurrent_words,
+    #     False
+    # )
     
-    manage_files.save_dict_to_json(nutrient_countries, "./nutrients/nutrient_countries")
+    # manage_files.save_dict_to_json(nutrients_wordcloud, "./nutrients/nutrient_wordcloud")
+    
+    # nutrient_countries = nutrients.run_search_nutrients(
+    #     api_url_text,
+    #     ret_max,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     nutrients_pt,
+    #     nutrients_en,
+    #     FUNC_JSON_SEARCH,
+    #     data_mining.get_content,
+    #     issues.get_recurrent_words,
+    #     True
+    # )
+    
+    # manage_files.save_dict_to_json(nutrient_countries, "./nutrients/nutrient_countries")
 
     # Get the correlation content
     # correlation_data = correlation.run_correlation(

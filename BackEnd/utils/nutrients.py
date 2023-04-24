@@ -23,7 +23,9 @@ def run_search_nutrients(*args) -> dict:
     ) = args
 
     countries = None
+    res_size = 40
     if use_countries:
+        res_size = 10
         countries = []
         for country_file in [
             "data\countries\countries_en.json",
@@ -46,5 +48,5 @@ def run_search_nutrients(*args) -> dict:
             ret_max=ret_max,
         )
 
-        res[nutrient_pt] = get_recurrent_words_func(files, get_content_func, countries)
+        res[nutrient_pt] = get_recurrent_words_func(files, get_content_func, countries, res_size)
     return res
