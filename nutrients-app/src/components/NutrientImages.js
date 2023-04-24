@@ -1,5 +1,7 @@
-import { Card, Carousel, Col, Image, Row } from 'antd';
+import { Card, Carousel, Col, Collapse, Image, Row, Typography } from 'antd';
 import { useEffect, useState } from 'react';
+
+const { Panel } = Collapse;
 
 const NutrientImages = (props) => {
   const [images, setImages] = useState([]);
@@ -34,36 +36,31 @@ const NutrientImages = (props) => {
   console.log(images);
 
   return (
-    <Card
-      style={props.style}
-      className={props.className}>
-      <Carousel
-        autoplay
-        dots={false}>
-        {images.map((chunk) => {
-          return (
-            <div key={chunk}>
-              <Row justify="space-around">
-                {chunk.map((image) => {
-                  return (
-                    <Col
-                      span={4}
-                      key={image}>
-                      <Card>
-                        <Image
-                          height={150}
-                          src={image}
-                        />
-                      </Card>
-                    </Col>
-                  );
-                })}
-              </Row>
-            </div>
-          );
-        })}
-      </Carousel>
-    </Card>
+    <Carousel
+      autoplay
+      dots={false}>
+      {images.map((chunk) => {
+        return (
+          <div key={chunk}>
+            <Row justify="space-around">
+              {chunk.map((image) => {
+                return (
+                  <Col
+                    span={4}
+                    key={image}>
+                    <Image
+                      width={150}
+                      height={150}
+                      src={image}
+                    />
+                  </Col>
+                );
+              })}
+            </Row>
+          </div>
+        );
+      })}
+    </Carousel>
   );
 };
 

@@ -27,14 +27,14 @@ const SearchLevels = (props) => {
   };
 
   return (
-    <Card style={props.style} className={props.className}>
+    <>
       <Segmented
-        block
-        defaultValue='1'
+        defaultValue="1"
+        style={{ textAlign: 'right' }}
         options={Object.keys(data)}
         onChange={segmentChangedHandler}></Segmented>
       <LinePlot data={plotData}></LinePlot>
-    </Card>
+    </>
   );
 };
 

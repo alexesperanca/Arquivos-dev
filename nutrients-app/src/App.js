@@ -19,7 +19,6 @@ function App() {
     for (const entry of entries) {
       if (entry.route) {
         const Component = components[entry.component];
-        console.log(Component);
         routes.push(
           <Route
             path={entry.key}
@@ -47,7 +46,7 @@ function App() {
           "colorPrimaryBg": "#6b705c",
           "colorBorderSecondary": "#ffe7d6",
           "colorBgElevated": "#ffe7d6",
-          "fontFamily": 'Didact Gothic'
+          "fontFamily": 'Bahnschrift'
         },
       }}>
       <Router>

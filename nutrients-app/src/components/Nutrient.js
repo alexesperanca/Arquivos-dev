@@ -11,28 +11,65 @@ const { Panel } = Collapse;
 
 const Nutrient = (props) => {
   return (
-    <Card className="full-height">
+    <Card className='full-height' bordered={false}>
       <Title label={props.label}></Title>
-      <NutrientImages
-        label={props.label}
-        className="bg-alt-2"
-        style={{ marginBottom: '1em' }}></NutrientImages>
       <Description
         style={{ marginBottom: '1em' }}
         label={props.label}
         className="bg-alt-1"></Description>
-      <DensityHeatmap
-        label={props.label}
-        className="bg-alt-2"
-        style={{ marginBottom: '1em' }}></DensityHeatmap>
-      <SearchLevels
-        label={props.label}
-        className="bg-alt-2"
-        style={{ marginBottom: '1em' }}></SearchLevels>
-      <NutrientIssues
-        label={props.label}
-        className="bg-alt-2"
-        style={{ marginBottom: '1em' }}></NutrientIssues>
+      <Collapse
+        collapsible="header"
+        defaultActiveKey={['1']}
+        size="large"
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Imagens"
+          key="1">
+          <NutrientImages
+            label={props.label}
+            className="bg-alt-2"></NutrientImages>
+        </Panel>
+      </Collapse>
+
+      <Collapse
+        collapsible="header"
+        size="large"
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Mapa"
+          key="1">
+          <DensityHeatmap
+            label={props.label}
+            className="bg-alt-2"></DensityHeatmap>
+        </Panel>
+      </Collapse>
+
+      <Collapse
+        collapsible="header"
+        size="large"
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Níveis de Pesquisa"
+          key="1">
+          <SearchLevels
+            label={props.label}
+            className="bg-alt-2"></SearchLevels>
+        </Panel>
+      </Collapse>
+
+      <Collapse
+        collapsible="header"
+        size="large"
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Contextos Scoiais"
+          key="1">
+          <NutrientIssues
+            label={props.label}
+            className="bg-alt-2"
+            style={{ marginBottom: '1em' }}></NutrientIssues>
+        </Panel>
+      </Collapse>
     </Card>
   );
 };

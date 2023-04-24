@@ -23,16 +23,7 @@ const Description = (props) => {
 
   return (
     <Card style={props.style} className={props.className}>
-      <TypeAnimation
-        sequence={description.split(' ').reduce((acc, curr, index) => {
-          if (!index) {
-            return [curr];
-          }
-
-          return [...acc, `${acc[index - 1]} ${curr}`];
-        }, [])}
-        cursor={false}
-        speed={{ type: 'keyStrokeDelayInMs', value: 1 }}></TypeAnimation>
+      {description}
     </Card>
   );
 };

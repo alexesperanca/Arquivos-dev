@@ -21,9 +21,9 @@ const NutrientIssues = (props) => {
   };
 
   return (
-    <Card style={props.style} className={props.className}>
-      <LinePlot data={plotData} hasSeries={true}></LinePlot>
-    </Card>
+    <LinePlot
+      data={plotData}
+      hasSeries={true}></LinePlot>
   );
 };
 
