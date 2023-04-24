@@ -6,6 +6,9 @@ import LinePlot from './Charts/LinePlot';
 import SearchLevels from './SearchLevels';
 import NutrientIssues from './NutrientIssues';
 import NutrientImages from './NutrientImages';
+import NutrientDistricts from './NutrientDistricts';
+import WordCloudChart from './Charts/WordCloudChart';
+import NutrientWordCloud from './NutrientWordCloud';
 
 const { Panel } = Collapse;
 
@@ -17,6 +20,7 @@ const Nutrient = (props) => {
         style={{ marginBottom: '1em' }}
         label={props.label}
         className="bg-alt-1"></Description>
+
       <Collapse
         collapsible="header"
         defaultActiveKey={['1']}
@@ -33,14 +37,26 @@ const Nutrient = (props) => {
 
       <Collapse
         collapsible="header"
+        defaultActiveKey={['1']}
+        size="large"
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Wordcloud"
+          key="1">
+          <NutrientWordCloud
+            label={props.label}
+            className="bg-alt-2"></NutrientWordCloud>
+        </Panel>
+      </Collapse>
+
+      <Collapse
+        collapsible="header"
         size="large"
         style={{ marginBottom: 10 }}>
         <Panel
           header="Mapa"
           key="1">
-          <DensityHeatmap
-            label={props.label}
-            className="bg-alt-2"></DensityHeatmap>
+           <NutrientDistricts label={props.label}></NutrientDistricts> 
         </Panel>
       </Collapse>
 

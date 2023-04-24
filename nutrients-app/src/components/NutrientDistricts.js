@@ -1,0 +1,88 @@
+import { Segmented, Tabs } from 'antd';
+import { useEffect, useState } from 'react';
+import DensityHeatmap from './Charts/DensityHeatmap';
+import LinePlot from './Charts/LinePlot';
+import { Line } from '@ant-design/plots';
+
+const NutrientDistricts = (props) => {
+  const [anyPlotData, setAnyPlotData] = useState([]);
+  const [deficiencyPlotData, setDeficiencyPlotData] = useState([]);
+  const [excessPlotData, setExcessPlotData] = useState([]);
+
+  useEffect(() => {
+    asyncFetchAnyData('data/correlation/any_correlation_relative_values.json', setAnyPlotData);
+    asyncFetchAnyData('data/correlation/deficiency_correlation_relative_values.json', setDeficiencyPlotData);
+    asyncFetchAnyData('data/correlation/excess_correlation_relative_values.json', setExcessPlotData);
+  }, []);
+
+  const asyncFetchAnyData = (url, setData) => {
+    fetch(url)
+      .then((response) => response.json())
+      .then((json) => {
+        setData(json[props.label.toLowerCase()]);
+      })
+      .catch((error) => {
+        console.log('fetch data failed', error);
+      });
+  };
+
+  const tabItems = [
+    {
+      key: '1',
+      label: 'Correlação Geral',
+      children: (
+        <DensityHeatmap
+          label={props.label}
+          className="bg-alt-2"></DensityHeatmap>
+      ),
+    },
+    {
+      key: '2',
+      label: 'Correlação Geral (por ano)',
+      children: (
+        <LinePlot
+          data={anyPlotData}
+          hasSeries={true}></LinePlot>
+      ),
+    },
+    {
+      key: '3',
+      label: 'Correlação de Deficiência (por ano)',
+      children: (
+        <LinePlot
+          data={deficiencyPlotData}
+          hasSeries={true}></LinePlot>
+      ),
+    },
+    {
+      key: '4',
+      label: 'Correlação de Excesso (por ano)',
+      children: (
+        <LinePlot
+          data={excessPlotData}
+          hasSeries={true}></LinePlot>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      {/* <Segmented
+        defaultValue="1"
+        options={[
+          'Correlação Geral',
+          'Correlação Geral (por ano)',
+          'Correlação de Excesso (por ano)',
+          'Correlação de Deficiência (por ano)',
+        ]}
+        onChange={segmentChangedHandler}></Segmented>
+      {segment} */}
+
+      <Tabs
+        defaultActiveKey="1"
+        items={tabItems}></Tabs>
+    </>
+  );
+};
+
+export default NutrientDistricts;

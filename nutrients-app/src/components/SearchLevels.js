@@ -30,7 +30,6 @@ const SearchLevels = (props) => {
     <>
       <Segmented
         defaultValue="1"
-        style={{ textAlign: 'right' }}
         options={Object.keys(data)}
         onChange={segmentChangedHandler}></Segmented>
       <LinePlot data={plotData}></LinePlot>

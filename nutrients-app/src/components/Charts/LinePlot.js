@@ -38,11 +38,9 @@ const LinePlot = (props) => {
   };
 
   return (
-    <Card>
       <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
         <Line {...config} />
       </div>
-    </Card>
   );
 };
 
