@@ -21,7 +21,7 @@ const DensityHeatmap = (props) => {
 
   const mapData = (jsonData) => {
     for (const feature of geoJson.features) {
-      feature.properties.density = Number.parseInt(jsonData[feature.properties.name]);
+      feature.properties.density = parseFloat((jsonData[feature.properties.name]*100).toFixed(2));
     }
 
     setData(geoJson);
@@ -73,7 +73,7 @@ const DensityHeatmap = (props) => {
     tooltip: {
       items: [
         { field: 'name', alias: 'Nome' },
-        { field: 'density', alias: 'Densidade' },
+        { field: 'density', alias: 'Densidade (%)' },
       ],
     },
     zoom: {

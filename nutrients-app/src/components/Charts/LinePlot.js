@@ -13,7 +13,7 @@ const LinePlot = (props) => {
         for (const value in props.data[year]) {
           data.push({
             year: year,
-            value: props.data[year][value],
+            value: parseFloat(props.data[year][value].toFixed(2)),
             series: value
               .toLowerCase()
               .split(' ')

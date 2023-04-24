@@ -9,7 +9,7 @@ const ColumnPlot = (props) => {
       .split(' ')
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' '),
-    yField: props.data[xField],
+    yField: props.data[xField].toFixed(2),
   }));
 
   const config = {

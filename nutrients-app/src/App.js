@@ -46,7 +46,7 @@ function App() {
           "colorPrimaryBg": "#6b705c",
           "colorBorderSecondary": "#ffe7d6",
           "colorBgElevated": "#ffe7d6",
-          "fontFamily": 'Bahnschrift'
+          "fontFamily": 'Bahnschrift',
         },
       }}>
       <Router>

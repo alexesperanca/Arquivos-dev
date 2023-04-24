@@ -17,26 +17,13 @@ const Nutrient = (props) => {
     <Card className='full-height' bordered={false}>
       <Title label={props.label}></Title>
       <Description
-        style={{ marginBottom: '1em' }}
+        style={{ marginBottom: '1em', fontSize: '20px' }}
         label={props.label}
         className="bg-alt-1"></Description>
 
       <Collapse
         collapsible="header"
         defaultActiveKey={['1']}
-        size="large"
-        style={{ marginBottom: 10 }}>
-        <Panel
-          header="Imagens"
-          key="1">
-          <NutrientImages
-            label={props.label}
-            className="bg-alt-2"></NutrientImages>
-        </Panel>
-      </Collapse>
-
-      <Collapse
-        collapsible="header"
         size="large"
         style={{ marginBottom: 10 }}>
         <Panel
@@ -85,6 +72,20 @@ const Nutrient = (props) => {
             style={{ marginBottom: '1em' }}></NutrientIssues>
         </Panel>
       </Collapse>
+
+      <Collapse
+        collapsible="header"
+        size="large"
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Imagens"
+          key="1">
+          <NutrientImages
+            label={props.label}
+            className="bg-alt-2"></NutrientImages>
+        </Panel>
+      </Collapse>
+
     </Card>
   );
 };
