@@ -1,9 +1,10 @@
-import { Card } from 'antd';
+import { Card, Skeleton } from 'antd';
 import { useState, useEffect } from 'react';
 import { TypeAnimation } from 'react-type-animation';
 
 const Description = (props) => {
   const [description, setDescription] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
 
   //https://pt.wikipedia.org/w/api.php?format=json&action=query&prop=extracts&exintro=1&explaintext=1&titles=C%C3%A1lcio
   useEffect(() => {
@@ -14,16 +15,21 @@ const Description = (props) => {
       }
     )
       .then((response) => response.json())
-      .then((responseJson) => setDescription(responseJson.query.pages[responseJson.query.pageids[0]].extract));
+      .then((responseJson) => {
+        setDescription(responseJson.query.pages[responseJson.query.pageids[0]].extract);
+        setIsLoading(false);
+      });
   }, [description, setDescription]);
 
-  if (description.length <= 0) {
-    return <></>;
+  if (description.length > 0 && isLoading) {
+    setIsLoading(false);
   }
 
   return (
-    <Card style={props.style} className={props.className}>
-      {description}
+    <Card
+      style={props.style}
+      className={props.className}>
+      {isLoading ? <Skeleton></Skeleton> : description}
     </Card>
   );
 };
