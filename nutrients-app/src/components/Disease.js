@@ -4,6 +4,7 @@ import Description from './Description';
 import DiseaseNutrients from './DiseaseNutrients';
 import DiseaseImages from './DiseaseImages';
 import LinkList from './LinkList';
+import DiseaseWorldCloud from './DiseaseWorldCloud';
 
 const { Panel } = Collapse;
 
@@ -19,9 +20,22 @@ const Disease = (props) => {
 
       <Collapse
         collapsible="header"
-        size="large"
         defaultActiveKey={['1']}
+        size="large"
         style={{ marginBottom: 10 }}>
+        <Panel
+          header="Wordcloud"
+          key="1">
+          <DiseaseWorldCloud
+            label={props.label}
+            className="bg-alt-2"></DiseaseWorldCloud>
+        </Panel>
+      </Collapse>
+
+      <Collapse
+        collapsible="header"
+        size="large"
+a        style={{ marginBottom: 10 }}>
         <Panel
           header="Imagens"
           key="1">
