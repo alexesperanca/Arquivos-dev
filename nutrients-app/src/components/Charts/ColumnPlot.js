@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Column } from '@ant-design/plots';
-import { Card } from 'antd';
 
 const ColumnPlot = (props) => {
   const data = Object.keys(props.data).map((xField) => ({
@@ -9,7 +8,7 @@ const ColumnPlot = (props) => {
       .split(' ')
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' '),
-    yField: props.data[xField].toFixed(2),
+    yField: parseFloat(props.data[xField].toFixed(2)),
   }));
 
   const config = {
