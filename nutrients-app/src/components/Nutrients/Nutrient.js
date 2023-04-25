@@ -17,9 +17,10 @@ const Nutrient = (props) => {
       className="full-height"
       bordered={false}>
       <Title label={props.label}></Title>
+
       <Description
-        style={{ marginBottom: '1em', fontSize: '20px' }}
-        label={props.label}
+        style={{ marginBottom: '1em', fontSize: '18px' }}
+        label={props.customWiki ? props.customWiki : props.label}
         className="bg-alt-1"></Description>
 
       <Collapse

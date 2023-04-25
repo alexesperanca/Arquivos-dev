@@ -1,6 +1,7 @@
-import { Card, Skeleton } from 'antd';
+import { Card, Skeleton, Typography } from 'antd';
 import { useState, useEffect } from 'react';
-import { TypeAnimation } from 'react-type-animation';
+
+const { Paragraph, Text } = Typography;
 
 const Description = (props) => {
   const [description, setDescription] = useState('');
@@ -29,7 +30,11 @@ const Description = (props) => {
     <Card
       style={props.style}
       className={props.className}>
-      {isLoading ? <Skeleton></Skeleton> : description}
+      {isLoading ? (
+        <Skeleton></Skeleton>
+      ) : (
+        <Paragraph ellipsis={{ rows: 2, expandable: true, symbol: 'Ler mais...' }}> {description} </Paragraph>
+      )}
     </Card>
   );
 };
