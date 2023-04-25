@@ -32,31 +32,33 @@ const DiseaseImages = (props) => {
   };
 
   return (
-    <Carousel
-      autoplay
-      dots={false}>
-      {images.map((chunk) => {
-        return (
-          <div key={chunk}>
-            <Row justify="space-around">
-              {chunk.map((image) => {
-                return (
-                  <Col
-                    span={4}
-                    key={image}>
-                    <Image
-                      width={150}
-                      height={150}
-                      src={image}
-                    />
-                  </Col>
-                );
-              })}
-            </Row>
-          </div>
-        );
-      })}
-    </Carousel>
+    <Image.PreviewGroup>
+      <Carousel
+        autoplay
+        dots={false}>
+        {images.map((chunk) => {
+          return (
+            <div key={chunk}>
+              <Row justify="space-around">
+                {chunk.map((image) => {
+                  return (
+                    <Col
+                      span={4}
+                      key={image}>
+                      <Image
+                        width={150}
+                        height={150}
+                        src={image}
+                      />
+                    </Col>
+                  );
+                })}
+              </Row>
+            </div>
+          );
+        })}
+      </Carousel>
+    </Image.PreviewGroup>
   );
 };
 
