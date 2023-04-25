@@ -1,4 +1,4 @@
-import {  Segmented } from 'antd';
+import { Tabs } from 'antd';
 import React, { useState, useEffect } from 'react';
 import LinePlot from '../Charts/LinePlot';
 
@@ -9,10 +9,6 @@ const SearchLevels = (props) => {
   useEffect(() => {
     asyncFetch();
   }, []);
-
-  const segmentChangedHandler = (segment) => {
-    setPlotData(data[segment][props.label.toLowerCase()]);
-  };
 
   const asyncFetch = () => {
     fetch('data/search_levels/search_level_values.json')
@@ -26,14 +22,30 @@ const SearchLevels = (props) => {
       });
   };
 
+  
+  const tabItems = [
+    {
+      key: '1',
+      label: <span>Nível 1</span>,
+      children: <LinePlot data={data['1'] ? data['1'][props.label.toLowerCase()] : []}></LinePlot>,
+    },
+    {
+      key: '2',
+      label: <span>Nível 2</span>,
+      children: <LinePlot data={data['2']? data['2'][props.label.toLowerCase()] : []}></LinePlot>,
+    },
+    {
+      key: '3',
+      label: <span>Nível 3</span>,
+      children: <LinePlot data={data['3'] ? data['3'][props.label.toLowerCase()] : []}></LinePlot>,
+    },
+  ];
+
+
   return (
-    <>
-      <Segmented
-        defaultValue="1"
-        options={Object.keys(data)}
-        onChange={segmentChangedHandler}></Segmented>
-      <LinePlot data={plotData}></LinePlot>
-    </>
+    <Tabs
+      defaultActiveKey="1"
+      items={tabItems}></Tabs>
   );
 };
 
