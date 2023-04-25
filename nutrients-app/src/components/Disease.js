@@ -3,6 +3,7 @@ import Title from './Title';
 import Description from './Description';
 import DiseaseNutrients from './DiseaseNutrients';
 import DiseaseImages from './DiseaseImages';
+import LinkList from './LinkList';
 
 const { Panel } = Collapse;
 
@@ -38,6 +39,19 @@ const Disease = (props) => {
           header="Nutrientes"
           key="1">
           <DiseaseNutrients label={props.label}></DiseaseNutrients>
+        </Panel>
+      </Collapse>
+
+      <Collapse
+        collapsible="header"
+        size="large"
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Links"
+          key="1">
+          <LinkList
+            label={props.label}
+            className="bg-alt-2"></LinkList>
         </Panel>
       </Collapse>
     </Card>
