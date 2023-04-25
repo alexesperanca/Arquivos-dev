@@ -5,11 +5,9 @@ const { Panel } = Collapse;
 
 const Title = (props) => {
   return (
-    <Divider
-      orientation="left"
-      orientationMargin="0">
+
       <Typography.Title className={styles.title}>{props.label}</Typography.Title>
-    </Divider>
+
   );
 };
 

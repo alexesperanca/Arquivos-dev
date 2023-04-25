@@ -1,8 +1,15 @@
 .title {
-    margin: auto;
-    padding: 10px;
     color: #c79e84 !important;
     text-transform: uppercase;
-    /* background-color: rgba(223, 223, 223, 0.5);
-    border-radius: 10px; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.title:after {
+    content: '';
+    border-top: 15px solid;
+    margin: -10px 20px 0 20px;
+    flex: 1 0 20px;
 }
