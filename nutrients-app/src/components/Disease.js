@@ -1,7 +1,8 @@
-import { Card, Collapse, Divider, } from 'antd';
+import { Card, Collapse, Divider } from 'antd';
 import Title from './Title';
 import Description from './Description';
 import DiseaseNutrients from './DiseaseNutrients';
+import DiseaseImages from './DiseaseImages';
 
 const { Panel } = Collapse;
 
@@ -17,7 +18,20 @@ const Disease = (props) => {
 
       <Collapse
         collapsible="header"
+        size="large"
         defaultActiveKey={['1']}
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Imagens"
+          key="1">
+          <DiseaseImages
+            label={props.label}
+            className="bg-alt-2"></DiseaseImages>
+        </Panel>
+      </Collapse>
+
+      <Collapse
+        collapsible="header"
         size="large"
         style={{ marginBottom: 10 }}>
         <Panel
