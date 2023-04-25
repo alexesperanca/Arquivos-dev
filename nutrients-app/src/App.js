@@ -5,13 +5,16 @@ import styles from './App.module.css';
 import navigation from './json/navigation.json';
 import Nutrient from './components/Nutrients/Nutrient';
 import Disease from './components/Disease';
+import Home from './components/Home';
 
 const { Header, Content, Sider } = Layout;
 
 const components = {
   Nutrient: Nutrient,
   Disease: Disease,
+  Home: Home
 };
+
 function App() {
   const getRoutes = (entries = navigation) => {
     let routes = [];

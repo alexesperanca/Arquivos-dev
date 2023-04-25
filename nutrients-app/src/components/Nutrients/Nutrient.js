@@ -19,7 +19,7 @@ const Nutrient = (props) => {
       <Title label={props.label}></Title>
 
       <Description
-        style={{ marginBottom: '1em', fontSize: '18px' }}
+        style={{ marginBottom: '1em', fontSize: '18x' }}
         label={props.customWiki ? props.customWiki : props.label}
         className="bg-alt-1"></Description>
 

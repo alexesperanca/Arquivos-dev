@@ -1,5 +1,11 @@
 [
     {
+        "label": "NutriArquivo",
+        "key": "/home",
+        "component": "Home",
+        "route": true
+    },
+    {
         "label": "Nutrientes",
         "key": "/nutrients",
         "route": false,

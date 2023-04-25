@@ -33,7 +33,7 @@ const Description = (props) => {
       {isLoading ? (
         <Skeleton></Skeleton>
       ) : (
-        <Paragraph ellipsis={{ rows: 2, expandable: true, symbol: 'Ler mais...' }}> {description} </Paragraph>
+        <Paragraph style={props.style} ellipsis={{ rows: 5, expandable: true, symbol: 'Ler mais...' }}> {description} </Paragraph>
       )}
     </Card>
   );
