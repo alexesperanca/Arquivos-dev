@@ -6,12 +6,15 @@ import NutrientIssues from './NutrientIssues';
 import NutrientImages from './NutrientImages';
 import NutrientDistricts from './NutrientDistricts';
 import NutrientWordCloud from './NutrientWordCloud';
+import NutrientDiseases from './NutrientDiseases';
 
 const { Panel } = Collapse;
 
 const Nutrient = (props) => {
   return (
-    <Card className='full-height' bordered={false}>
+    <Card
+      className="full-height"
+      bordered={false}>
       <Title label={props.label}></Title>
       <Description
         style={{ marginBottom: '1em', fontSize: '20px' }}
@@ -39,7 +42,7 @@ const Nutrient = (props) => {
         <Panel
           header="Correlação Geográfica"
           key="1">
-           <NutrientDistricts label={props.label}></NutrientDistricts> 
+          <NutrientDistricts label={props.label}></NutrientDistricts>
         </Panel>
       </Collapse>
 
@@ -61,7 +64,21 @@ const Nutrient = (props) => {
         size="large"
         style={{ marginBottom: 10 }}>
         <Panel
-          header="Contextos Scoiais"
+          header="Doenças"
+          key="1">
+          <NutrientDiseases
+            label={props.label}
+            className="bg-alt-2"
+            style={{ marginBottom: '1em' }}></NutrientDiseases>
+        </Panel>
+      </Collapse>
+
+      <Collapse
+        collapsible="header"
+        size="large"
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Contextos Sociais"
           key="1">
           <NutrientIssues
             label={props.label}
@@ -82,7 +99,6 @@ const Nutrient = (props) => {
             className="bg-alt-2"></NutrientImages>
         </Panel>
       </Collapse>
-
     </Card>
   );
 };
