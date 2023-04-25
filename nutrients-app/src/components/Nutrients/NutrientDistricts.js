@@ -1,8 +1,7 @@
-import { Segmented, Tabs } from 'antd';
+import { Tabs } from 'antd';
 import { useEffect, useState } from 'react';
-import DensityHeatmap from './Charts/DensityHeatmap';
-import LinePlot from './Charts/LinePlot';
-import { Line } from '@ant-design/plots';
+import DensityHeatmap from '../Charts/DensityHeatmap';
+import LinePlot from '../Charts/LinePlot';
 import { GlobalOutlined, LineChartOutlined, PushpinOutlined } from '@ant-design/icons';
 import NutrientCountries from './NutrientCountries';
 
@@ -90,10 +89,7 @@ const NutrientDistricts = (props) => {
           Menção de Países <GlobalOutlined />
         </span>
       ),
-      children: (
-        <NutrientCountries
-          data={countriesPlotData}></NutrientCountries>
-      ),
+      children: <NutrientCountries data={countriesPlotData}></NutrientCountries>,
     },
   ];
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import WordCloudChart from "./Charts/WordCloudChart";
+import WordCloudChart from "../Charts/WordCloudChart";
 
 const NutrientWordCloud = (props) => {
   const [plotData, setPlotData] = useState([]);

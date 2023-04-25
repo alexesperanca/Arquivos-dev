@@ -1,6 +1,5 @@
-import { Card } from 'antd';
 import React, { useState, useEffect } from 'react';
-import LinePlot from './Charts/LinePlot';
+import LinePlot from '../Charts/LinePlot';
 
 const NutrientIssues = (props) => {
   const [plotData, setPlotData] = useState({});

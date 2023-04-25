@@ -1,6 +1,6 @@
-import { Card, Segmented } from 'antd';
+import {  Segmented } from 'antd';
 import React, { useState, useEffect } from 'react';
-import LinePlot from './Charts/LinePlot';
+import LinePlot from '../Charts/LinePlot';
 
 const SearchLevels = (props) => {
   const [data, setData] = useState([]);

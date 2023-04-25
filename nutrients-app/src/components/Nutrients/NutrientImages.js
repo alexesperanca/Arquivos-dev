@@ -1,7 +1,5 @@
-import { Card, Carousel, Col, Collapse, Image, Row, Typography } from 'antd';
+import { Carousel, Col, Collapse, Image, Row } from 'antd';
 import { useEffect, useState } from 'react';
-
-const { Panel } = Collapse;
 
 const NutrientImages = (props) => {
   const [images, setImages] = useState([]);

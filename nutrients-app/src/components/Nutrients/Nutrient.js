@@ -1,13 +1,10 @@
 import { Card, Collapse, Divider } from 'antd';
-import Title from './Title';
-import Description from './Description';
-import DensityHeatmap from './Charts/DensityHeatmap';
-import LinePlot from './Charts/LinePlot';
+import Title from '../Title';
+import Description from '../Description';
 import SearchLevels from './SearchLevels';
 import NutrientIssues from './NutrientIssues';
 import NutrientImages from './NutrientImages';
 import NutrientDistricts from './NutrientDistricts';
-import WordCloudChart from './Charts/WordCloudChart';
 import NutrientWordCloud from './NutrientWordCloud';
 
 const { Panel } = Collapse;

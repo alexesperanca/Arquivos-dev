@@ -1,9 +1,9 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import SideMenu from './components/SideMenu';
-import { Card, Layout, Affix, ConfigProvider } from 'antd';
+import { Layout, Affix, ConfigProvider } from 'antd';
 import styles from './App.module.css';
 import navigation from './json/navigation.json';
-import Nutrient from './components/Nutrient';
+import Nutrient from './components/Nutrients/Nutrient';
 import Disease from './components/Disease';
 
 const { Header, Content, Sider } = Layout;
