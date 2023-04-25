@@ -31,8 +31,6 @@ const NutrientImages = (props) => {
       });
   };
 
-  console.log(images);
-
   return (
     <Carousel
       autoplay

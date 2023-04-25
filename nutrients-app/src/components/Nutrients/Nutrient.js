@@ -7,6 +7,7 @@ import NutrientImages from './NutrientImages';
 import NutrientDistricts from './NutrientDistricts';
 import NutrientWordCloud from './NutrientWordCloud';
 import NutrientDiseases from './NutrientDiseases';
+import LinkList from '../LinkList';
 
 const { Panel } = Collapse;
 
@@ -97,6 +98,19 @@ const Nutrient = (props) => {
           <NutrientImages
             label={props.label}
             className="bg-alt-2"></NutrientImages>
+        </Panel>
+      </Collapse>
+
+      <Collapse
+        collapsible="header"
+        size="large"
+        style={{ marginBottom: 10 }}>
+        <Panel
+          header="Links"
+          key="1">
+          <LinkList
+            label={props.label}
+            className="bg-alt-2"></LinkList>
         </Panel>
       </Collapse>
     </Card>
