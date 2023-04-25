@@ -115,7 +115,7 @@ def response_api(
         # Construct the general url
         url = f"{API_URL}?q={keyword}&maxItems={ret_max}"
         if website:
-            url += "&siteSearch={website}"
+            url += f"&siteSearch={website}"
 
         # Add to the url the passed year, if exists
         if year:
