@@ -10,7 +10,8 @@ const { Panel } = Collapse;
 
 const Disease = (props) => {
   return (
-    <Card className="full-height">
+    <div
+    style={{padding: '2em', backgroundColor: 'white'}}>
       <Title label={props.label}></Title>
 
       <Description
@@ -68,7 +69,7 @@ a        style={{ marginBottom: 10 }}>
             className="bg-alt-2"></LinkList>
         </Panel>
       </Collapse>
-    </Card>
+    </div>
   );
 };
 

@@ -13,9 +13,8 @@ const { Panel } = Collapse;
 
 const Nutrient = (props) => {
   return (
-    <Card
-      className="full-height"
-      bordered={false}>
+    <div
+      style={{padding: '2em', backgroundColor: 'white'}}>
       <Title label={props.label}></Title>
 
       <Description
@@ -114,7 +113,7 @@ const Nutrient = (props) => {
             className="bg-alt-2"></LinkList>
         </Panel>
       </Collapse>
-    </Card>
+    </div>
   );
 };
 
