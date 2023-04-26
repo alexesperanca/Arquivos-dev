@@ -17,20 +17,8 @@
                 "route": true
             },
             {
-                "label": "Magnésio",
-                "key": "/magnesio",
-                "component": "Nutrient",
-                "route": true
-            },
-            {
                 "label": "Ferro",
                 "key": "/ferro",
-                "component": "Nutrient",
-                "route": true
-            },
-            {
-                "label": "Zinco",
-                "key": "/zinco",
                 "component": "Nutrient",
                 "route": true
             },
@@ -41,14 +29,8 @@
                 "route": true
             },
             {
-                "label": "Vitamina B12",
-                "key": "/vitamina-b12",
-                "component": "Nutrient",
-                "route": true
-            },
-            {
-                "label": "Vitamina D",
-                "key": "/vitamina-d",
+                "label": "Magnésio",
+                "key": "/magnesio",
                 "component": "Nutrient",
                 "route": true
             },
@@ -59,9 +41,27 @@
                 "route": true
             },
             {
+                "label": "Vitamina B12",
+                "key": "/vitamina-b12",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
                 "label": "Vitamina C",
                 "key": "/vitamina-c",
                 "customWiki": "Ácido ascórbico",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Vitamina D",
+                "key": "/vitamina-d",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Zinco",
+                "key": "/zinco",
                 "component": "Nutrient",
                 "route": true
             }
@@ -91,6 +91,13 @@
                 "route": true
             },
             {
+                "label": "Cancro",
+                "key": "/cancro",
+                "customWiki": "Câncer",
+                "component": "Disease",
+                "route": true
+            },
+            {
                 "label": "Escorbuto",
                 "key": "/escorbuto",
                 "component": "Disease",
@@ -111,13 +118,6 @@
             {
                 "label": "Xeroftalmia",
                 "key": "/xeroftalmia",
-                "component": "Disease",
-                "route": true
-            },
-            {
-                "label": "Cancro",
-                "key": "/cancro",
-                "customWiki": "Câncer",
                 "component": "Disease",
                 "route": true
             }
