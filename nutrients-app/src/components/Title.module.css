@@ -1,0 +1,15 @@
+.title {
+    color: #c79e84 !important;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.title:after {
+    content: '';
+    border-top: 2px solid;
+    margin: -10px 0 0 20px;
+    flex: 1 0 20px;
+}

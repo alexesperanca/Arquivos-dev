@@ -1,0 +1,126 @@
+[
+    {
+        "label": "NutriArquivo",
+        "key": "/home",
+        "component": "Home",
+        "route": true
+    },
+    {
+        "label": "Nutrientes",
+        "key": "/nutrients",
+        "route": false,
+        "children": [
+            {
+                "label": "Cálcio",
+                "key": "/calcio",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Ferro",
+                "key": "/ferro",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Iodo",
+                "key": "/iodo",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Magnésio",
+                "key": "/magnesio",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Vitamina A",
+                "key": "/vitamina-a",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Vitamina B12",
+                "key": "/vitamina-b12",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Vitamina C",
+                "key": "/vitamina-c",
+                "customWiki": "Ácido ascórbico",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Vitamina D",
+                "key": "/vitamina-d",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Zinco",
+                "key": "/zinco",
+                "component": "Nutrient",
+                "route": true
+            }
+        ]
+    },
+    {
+        "label": "Doenças",
+        "key": "/diseases",
+        "route": false,
+        "children": [
+            {
+                "label": "Anemia",
+                "key": "/anemia",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Beribéri",
+                "key": "/beriberi",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Bócio",
+                "key": "/bocio",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Cancro",
+                "key": "/cancro",
+                "customWiki": "Câncer",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Escorbuto",
+                "key": "/escorbuto",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Pelagra",
+                "key": "/pelagra",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Raquitismo",
+                "key": "/raquitismo",
+                "component": "Disease",
+                "route": true
+            },
+            {
+                "label": "Xeroftalmia",
+                "key": "/xeroftalmia",
+                "component": "Disease",
+                "route": true
+            }
+        ]
+    }
+]
