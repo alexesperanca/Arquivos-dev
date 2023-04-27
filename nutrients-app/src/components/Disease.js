@@ -18,54 +18,27 @@ const Disease = (props) => {
         label={props.customWiki ? props.customWiki : props.label}
         className="bg-alt-1"></Description>
 
-      <Collapse
-        collapsible="header"
-        defaultActiveKey={['1']}
-        size="large"
-        style={{ marginBottom: 10 }}>
-        <Panel
-          header="Wordcloud"
-          key="1">
-          <DiseaseWorldCloud
-            label={props.label}
-            className="bg-alt-2"></DiseaseWorldCloud>
+      <Collapse collapsible="header" defaultActiveKey={['1']} size="large" style={{ marginBottom: 10 }}>
+        <Panel header="Wordcloud" key="1">
+          <DiseaseWorldCloud label={props.label} className="bg-alt-2"></DiseaseWorldCloud>
         </Panel>
       </Collapse>
 
-      <Collapse
-        collapsible="header"
-        size="large"
-a        style={{ marginBottom: 10 }}>
-        <Panel
-          header="Imagens"
-          key="1">
-          <DiseaseImages
-            label={props.label}
-            className="bg-alt-2"></DiseaseImages>
-        </Panel>
-      </Collapse>
-
-      <Collapse
-        collapsible="header"
-        size="large"
-        style={{ marginBottom: 10 }}>
-        <Panel
-          header="Nutrientes"
-          key="1">
+      <Collapse collapsible="header" size="large" style={{ marginBottom: 10 }}>
+        <Panel header="Nutrientes" key="1">
           <DiseaseNutrients label={props.label}></DiseaseNutrients>
         </Panel>
       </Collapse>
 
-      <Collapse
-        collapsible="header"
-        size="large"
-        style={{ marginBottom: 10 }}>
-        <Panel
-          header="Links"
-          key="1">
-          <LinkList
-            label={props.label}
-            className="bg-alt-2"></LinkList>
+      <Collapse collapsible="header" size="large" a style={{ marginBottom: 10 }}>
+        <Panel header="Imagens" key="1">
+          <DiseaseImages label={props.label} className="bg-alt-2"></DiseaseImages>
+        </Panel>
+      </Collapse>
+
+      <Collapse collapsible="header" size="large" style={{ marginBottom: 10 }}>
+        <Panel header="Links" key="1">
+          <LinkList label={props.label} className="bg-alt-2"></LinkList>
         </Panel>
       </Collapse>
     </Card>

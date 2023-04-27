@@ -3,13 +3,17 @@ import { useEffect, useState } from 'react';
 
 const LinkList = (props) => {
   const [links, setLinks] = useState([]);
-
+  console.log(links);
   useEffect(() => {
     asyncFetch();
-  }, []);
+  }, [props.usePublico]);
 
   const asyncFetch = () => {
-    fetch(`https://arquivo.pt/textsearch?q=${props.label}&prettyPrint=true&dedupValue=1&dedupField=site`)
+    setLinks([]);
+    let fetchUrl = `https://arquivo.pt/textsearch?q=${props.label}&prettyPrint=true&dedupValue=1&dedupField=site`;
+    if (props.usePublico) fetchUrl += `&siteSearch=http://www.publico.pt`;
+
+    fetch(fetchUrl)
       .then((response) => response.json())
       .then((json) =>
         setLinks(
@@ -32,24 +36,16 @@ const LinkList = (props) => {
   };
 
   return (
-    <Carousel
-      autoplay
-      dots={false}>
+    <Carousel autoplay dots={false}>
       {links.map((chunk, chunkIndex) => {
         return (
           <div key={chunk}>
             <Row justify="space-around">
               {chunk.map((link, linkIndex) => {
                 return (
-                  <Col
-                    span={4}
-                    key={link.title}>
+                  <Col span={4} key={link.title}>
                     <Tooltip title={link.originalURL}>
-                      <Image
-                        width={150}
-                        height={150}
-                        src={link.linkToScreenshot}
-                      />
+                      <Image width={150} height={150} src={link.linkToScreenshot} />
                     </Tooltip>
                   </Col>
                 );
