@@ -5,17 +5,14 @@ const { Text } = Typography;
 
 const Home = () => {
   //FIXME: Missing border coloring
-  return (
+  return (<>
+  <div className={styles['title-container']}>
+      <span className={styles.title}>NutriArquivo</span></div>
     <Card className="full-height">
-      <Card className={styles.wrap} style={{ marginBottom: '1em' }}>
-        <img className={styles['bg-image']} src="/fruits.png"></img>
-        <span></span>
-        <Typography.Title className={styles.title} strong>
-          NutriArquivo
-        </Typography.Title>
-      </Card>
 
-      <Card className="bg-alt-1" style={{ marginBottom: '1em' }}>
+      <Card
+        className="bg-alt-1"
+        style={{ marginBottom: '1em' }}>
         <Text style={{ marginBottom: '1em', fontSize: '18px' }}>
           Os <b>micronutrientes</b>, geralmente subdivididos em vitaminas e minerais, são moléculas absolutamente
           essenciais ao funcionamento dos organismos vivos. Apesar do nome indicar micro, a sua função e importância não
@@ -38,6 +35,7 @@ const Home = () => {
       </Card>
       <img src="/diagram.png"></img>
     </Card>
+    </>
   );
 };
 
