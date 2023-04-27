@@ -1,4 +1,4 @@
-import { Tabs } from 'antd';
+import { Tabs, Tooltip } from 'antd';
 import React, { useState, useEffect } from 'react';
 import LinePlot from '../Charts/LinePlot';
 
@@ -22,31 +22,37 @@ const SearchLevels = (props) => {
       });
   };
 
-  
   const tabItems = [
     {
       key: '1',
-      label: <span>Nível 1</span>,
+      label: (
+        <Tooltip title="Revistas Científicas">
+          <span>Nível 1</span>
+        </Tooltip>
+      ),
       children: <LinePlot data={data['1'] ? data['1'][props.label.toLowerCase()] : []}></LinePlot>,
     },
     {
       key: '2',
-      label: <span>Nível 2</span>,
-      children: <LinePlot data={data['2']? data['2'][props.label.toLowerCase()] : []}></LinePlot>,
+      label: (
+        <Tooltip title="Jornais e Revistas Científicas">
+          <span>Nível 2</span>
+        </Tooltip>
+      ),
+      children: <LinePlot data={data['2'] ? data['2'][props.label.toLowerCase()] : []}></LinePlot>,
     },
     {
       key: '3',
-      label: <span>Nível 3</span>,
+      label: (
+        <Tooltip title="Sem Filtro de Pesquisa">
+          <span>Nível 3</span>
+        </Tooltip>
+      ),
       children: <LinePlot data={data['3'] ? data['3'][props.label.toLowerCase()] : []}></LinePlot>,
     },
   ];
 
-
-  return (
-    <Tabs
-      defaultActiveKey="1"
-      items={tabItems}></Tabs>
-  );
+  return <Tabs defaultActiveKey="1" items={tabItems}></Tabs>;
 };
 
 export default SearchLevels;

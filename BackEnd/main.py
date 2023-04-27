@@ -56,6 +56,34 @@ def main():
     # Year split
     init_year, end_year = (years[0], years[1])
     
+    files = data_mining.json_search(
+        ["aliment"],
+        search_levels_dict,
+        api_url_images,
+        directory + f"/images/",
+        search_level=3,
+        ret_max=20,
+    )
+    import json, requests, shutil 
+    for file in files:
+        with open(file, "r") as file:
+            file_data = json.load(file)["responseItems"]
+        
+        image_n = 1
+        for image in file_data:
+            try:
+                res = requests.get(image["imgLinkToArchive"], stream = True)
+                if res.status_code == 200:
+                    fileopen = f"data\output\image_{image_n}.png"
+                    with open(fileopen,'wb') as f:
+                        shutil.copyfileobj(res.raw, f)
+                    print('Image sucessfully Downloaded: ',fileopen)
+                else:
+                    print('Image Couldn\'t be retrieved')
+                image_n += 1
+            except:
+                continue
+    
     # images_data = images.run_search_images(
     #     api_url_images,
     #     20,
@@ -69,18 +97,18 @@ def main():
     
     # manage_files.save_dict_to_json(images_data, "./images/nutrient_images")
     
-    images_data = images.run_search_images(
-        api_url_images,
-        20,
-        search_levels_dict,
-        directory,
-        search_level,
-        diseases_pt,
-        diseases_en,
-        FUNC_JSON_SEARCH
-    )
+    # images_data = images.run_search_images(
+    #     api_url_images,
+    #     20,
+    #     search_levels_dict,
+    #     directory,
+    #     search_level,
+    #     diseases_pt,
+    #     diseases_en,
+    #     FUNC_JSON_SEARCH
+    # )
     
-    manage_files.save_dict_to_json(images_data, "./images/diseases_images")
+    # manage_files.save_dict_to_json(images_data, "./images/diseases_images")
     
     # nutrients_wordcloud = nutrients.run_search_nutrients(
     #     api_url_text,
@@ -188,7 +216,7 @@ def main():
     #     data_mining.get_number_searches
     # )
 
-    # manage_files.save_dict_to_json(correlation_data, "./correlation/correlation_values") #TODO: DONE
+    # manage_files.save_dict_to_json(correlation_data, "./correlation/correlation_values")
 
     # Get the diseases content
     # diseases_data = diseases.search_diseases(
@@ -320,8 +348,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
-    # import json, pprint, unidecode
+    # main()
+    import json, pprint
+    from unidecode import unidecode
     
     # for filename in ["any_correlation_values", "deficiency_correlation_values", "excess_correlation_values"]:
     #     with open(f"data\output\correlation\{filename}.json", "r") as file:
@@ -337,4 +366,27 @@ if __name__ == "__main__":
     #             new_data[year] = year_data
     #         res[nut] = new_data
         
-    #     manage_files.save_dict_to_json(res, f"./correlation/new_{filename}")
+    #     for nut, nut_dict in res.items():
+    #         for year, year_dict in nut_dict.items():
+    #             values = list(year_dict.values())
+    #             tenth = 10 ** (len(str(int(max(values)))))
+    #             for region, value in year_dict.items():
+    #                 year_dict[region] = value/tenth
+        
+    #     manage_files.save_dict_to_json(res, f"./correlation/new_{filename}_v02")
+    
+    with open(r"data\output\nutrients\nutrient_countries.json", "r") as file:
+            data = json.load(file)
+    
+    with open(r"data\countries\countries_pt.json", "r", encoding="utf-8") as countries_file:
+            countries = json.load(countries_file)
+    
+    countries_code = {unidecode(country["name"].lower()) : country["alpha2"] for country in countries}
+    
+    for nut, nut_dict in data.items():
+        new_values = {}
+        for country, value in nut_dict.items():
+            new_values[countries_code[country]] = value
+        data[nut] = new_values
+    
+    manage_files.save_dict_to_json(data, f"./nutrients/new_nutrient_countries")

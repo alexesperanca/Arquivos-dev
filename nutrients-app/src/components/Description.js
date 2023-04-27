@@ -1,7 +1,7 @@
 import { Card, Skeleton, Typography } from 'antd';
 import { useState, useEffect } from 'react';
 
-const { Paragraph, Text } = Typography;
+const { Paragraph } = Typography;
 
 const Description = (props) => {
   const [description, setDescription] = useState('');

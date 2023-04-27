@@ -5,7 +5,7 @@
     "beribéri": 0.0,
     "pelagra": 1.01,
     "escorbuto": 0.0,
-    "anemia ferropriva": 1.01,
+    "anemia": 1.01,
     "bócio": 0.0,
     "cancro": 245.25
   },
@@ -15,7 +15,7 @@
     "beribéri": 2.04,
     "pelagra": 2.04,
     "escorbuto": 0.0,
-    "anemia ferropriva": 0.0,
+    "anemia": 0.0,
     "bócio": 0.0,
     "cancro": 77.60000000000001
   },
@@ -25,7 +25,7 @@
     "beribéri": 0.0,
     "pelagra": 0.0,
     "escorbuto": 0.0,
-    "anemia ferropriva": 2.0700000000000003,
+    "anemia": 2.0700000000000003,
     "bócio": 0.0,
     "cancro": 15.200000000000001
   },
@@ -35,7 +35,7 @@
     "beribéri": 1.01,
     "pelagra": 1.01,
     "escorbuto": 1.01,
-    "anemia ferropriva": 1.02,
+    "anemia": 1.02,
     "bócio": 0.0,
     "cancro": 98.13
   },
@@ -45,7 +45,7 @@
     "beribéri": 0.0,
     "pelagra": 0.0,
     "escorbuto": 0.0,
-    "anemia ferropriva": 3.09,
+    "anemia": 3.09,
     "bócio": 35.82,
     "cancro": 618.78
   },
@@ -55,7 +55,7 @@
     "beribéri": 2.24,
     "pelagra": 6.66,
     "escorbuto": 10.14,
-    "anemia ferropriva": 5.23,
+    "anemia": 5.23,
     "bócio": 0.0,
     "cancro": 145.4
   },
@@ -65,7 +65,7 @@
     "beribéri": 2.04,
     "pelagra": 2.04,
     "escorbuto": 10.5,
-    "anemia ferropriva": 3.12,
+    "anemia": 3.12,
     "bócio": 0.0,
     "cancro": 212.13
   },
@@ -75,7 +75,7 @@
     "beribéri": 2.04,
     "pelagra": 2.04,
     "escorbuto": 10.5,
-    "anemia ferropriva": 3.12,
+    "anemia": 3.12,
     "bócio": 0.0,
     "cancro": 208.97
   },
@@ -85,7 +85,7 @@
     "beribéri": 2.04,
     "pelagra": 2.04,
     "escorbuto": 10.5,
-    "anemia ferropriva": 3.12,
+    "anemia": 3.12,
     "bócio": 0.0,
     "cancro": 212.13
   },
@@ -95,7 +95,7 @@
     "beribéri": 0.0,
     "pelagra": 0.0,
     "escorbuto": 0.0,
-    "anemia ferropriva": 4.16,
+    "anemia": 4.16,
     "bócio": 13.25,
     "cancro": 199.79
   },
@@ -105,7 +105,7 @@
     "beribéri": 0.0,
     "pelagra": 4.16,
     "escorbuto": 0.0,
-    "anemia ferropriva": 1.05,
+    "anemia": 1.05,
     "bócio": 3.76,
     "cancro": 612.8599999999999
   },
@@ -115,7 +115,7 @@
     "beribéri": 2.04,
     "pelagra": 2.04,
     "escorbuto": 10.5,
-    "anemia ferropriva": 3.12,
+    "anemia": 3.12,
     "bócio": 0.0,
     "cancro": 212.13
   }

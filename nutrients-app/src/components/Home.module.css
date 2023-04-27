@@ -16,5 +16,6 @@
 .title {
     position: relative;
     vertical-align: bottom;
-    align-items: center;
+    align-items: bottom;
+    color: white !important;
 }
