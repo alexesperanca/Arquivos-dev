@@ -17,6 +17,7 @@ const SideMenu = () => {
       key: `${entry.key}`,
       ...(entry.route ? { label: getLink(entry.key, entry.label) } : { label: entry.label }),
       ...(entry.children && { children: getItems(entry.children) }),
+      ...(entry.parent ? { style: { fontWeight: 'bold' } } : { style: { fontWeight: 'normal' } }),
     }));
   };
 
@@ -25,7 +26,7 @@ const SideMenu = () => {
   return (
     <Menu
       mode="inline"
-      style={{backgroundColor: '#b8b7a3'}}
+      style={{ backgroundColor: '#b8b7a3' }}
       selectedKeys={[useLocation().pathname]}
       items={items}></Menu>
   );

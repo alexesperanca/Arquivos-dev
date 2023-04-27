@@ -3,12 +3,14 @@
         "label": "NutriArquivo",
         "key": "/home",
         "component": "Home",
+        "parent": true,
         "route": true
     },
     {
         "label": "Nutrientes",
         "key": "/nutrients",
         "route": false,
+        "parent": true,
         "children": [
             {
                 "label": "Cálcio",
@@ -71,6 +73,7 @@
         "label": "Doenças",
         "key": "/diseases",
         "route": false,
+        "parent": true,
         "children": [
             {
                 "label": "Anemia",
