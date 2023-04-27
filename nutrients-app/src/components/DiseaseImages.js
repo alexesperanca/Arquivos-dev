@@ -1,4 +1,4 @@
-import { Carousel, Col, Collapse, Image, Row } from 'antd';
+import { Carousel, Col, Collapse, Image, Row, Skeleton } from 'antd';
 import { useEffect, useState } from 'react';
 
 const DiseaseImages = (props) => {
@@ -49,6 +49,7 @@ const DiseaseImages = (props) => {
                         width={150}
                         height={150}
                         src={image}
+                        placeholder={<Skeleton.Image active={true} style={{width: '150px', height:'150px'}}/>}
                       />
                     </Col>
                   );
