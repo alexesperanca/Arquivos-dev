@@ -6,11 +6,28 @@ const { Paragraph } = Typography;
 const Description = (props) => {
   const [description, setDescription] = useState('');
   const [isLoading, setIsLoading] = useState(true);
+  const [activeTabKey, setActiveTabKey] = useState('pt');
 
-  //https://pt.wikipedia.org/w/api.php?format=json&action=query&prop=extracts&exintro=1&explaintext=1&titles=C%C3%A1lcio
-  useEffect(() => {
+  const tabList = [
+    {
+      key: 'pt',
+      tab: 'PT',
+    },
+    {
+      key: 'en',
+      tab: 'EN',
+    },
+  ];
+
+  const onLgTabChange = (key) => {
+    setActiveTabKey(key);
+    getDescriptionLg(key);
+  };
+
+  const getDescriptionLg = (lg) => {
+    const keywordToSearch = lg === tabList[0].key ? props.label : props.customWikiEn;
     fetch(
-      `https://pt.wikipedia.org/w/api.php?format=json&action=query&origin=*&prop=extracts&indexpageids&exintro=1&explaintext=1&titles=${props.label}`,
+      `https://${lg}.wikipedia.org/w/api.php?format=json&action=query&origin=*&prop=extracts&indexpageids&exintro=1&explaintext=1&titles=${keywordToSearch}`,
       {
         headers: { 'Content-Type': 'application/json' },
       }
@@ -20,20 +37,32 @@ const Description = (props) => {
         setDescription(responseJson.query.pages[responseJson.query.pageids[0]].extract);
         setIsLoading(false);
       });
-  }, [description, setDescription]);
+  };
 
-  if (description.length > 0 && isLoading) {
+  //https://pt.wikipedia.org/w/api.php?format=json&action=query&prop=extracts&exintro=1&explaintext=1&titles=C%C3%A1lcio
+  useEffect(() => {
+    getDescriptionLg('pt');
+  }, []);
+
+  if (description && description.length > 0 && isLoading) {
     setIsLoading(false);
   }
 
   return (
     <Card
       style={props.style}
-      className={props.className}>
+      className={props.className}
+      tabList={tabList}
+      tabBarExtraContent={<span style={{ color: 'blue' }}>Fonte: Wikipedia</span>}
+      activeTabKey={activeTabKey}
+      onTabChange={onLgTabChange}>
       {isLoading ? (
         <Skeleton></Skeleton>
       ) : (
-        <Paragraph style={props.style} ellipsis={{ rows: 5, expandable: true, symbol: 'Ler mais...' }}> {description} </Paragraph>
+        <Paragraph style={props.style} ellipsis={{ rows: 5, expandable: true, symbol: 'Ler mais...' }}>
+          {' '}
+          {description}
+        </Paragraph>
       )}
     </Card>
   );

@@ -1,4 +1,4 @@
-import { Card, Collapse, Button } from 'antd';
+import { Collapse, Button } from 'antd';
 import { useState } from 'react';
 import Title from '../Title';
 import Description from '../Description';
@@ -24,7 +24,8 @@ const Nutrient = (props) => {
 
       <Description
         style={{ marginBottom: '1em', fontSize: '18px' }}
-        label={props.customWiki ? props.customWiki : props.label}
+        label={props.customWikiPt}
+        customWikiEn={props.customWikiEn}
         className="bg-alt-1"></Description>
 
       <Collapse collapsible="header" defaultActiveKey={['1']} size="large" style={{ marginBottom: 10 }}>

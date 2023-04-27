@@ -22,7 +22,8 @@ const Disease = (props) => {
 
       <Description
         style={{ marginBottom: '1em', fontSize: '18px' }}
-        label={props.customWiki ? props.customWiki : props.label}
+        label={props.customWikiPt}
+        customWikiEn={props.customWikiEn}
         className="bg-alt-1"></Description>
 
       <Collapse

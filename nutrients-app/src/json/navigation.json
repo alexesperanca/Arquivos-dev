@@ -15,55 +15,72 @@
             {
                 "label": "Cálcio",
                 "key": "/calcio",
+                "customWikiPt": "Cálcio",
+                "customWikiEn": "Calcium",
                 "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Ferro",
                 "key": "/ferro",
+                "customWikiPt": "Ferro",
+                "customWikiEn": "Iron",
                 "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Iodo",
                 "key": "/iodo",
+                "customWikiPt": "Iodo",
+                "customWikiEn": "Iodine",
                 "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Magnésio",
                 "key": "/magnesio",
+                "customWikiPt": "Magnésio",
+                "customWikiEn": "Magnesium",
                 "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Vitamina A",
                 "key": "/vitamina-a",
+                "customWikiPt": "Vitamina A",
+                "customWikiEn": "Vitamin A",
                 "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Vitamina B12",
                 "key": "/vitamina-b12",
+                "customWikiPt": "Vitamina B12",
+                "customWikiEn": "Vitamin B12",
                 "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Vitamina C",
                 "key": "/vitamina-c",
-                "customWiki": "Ácido ascórbico",
+                "customWikiPt": "Vitamina C",
+                "customWikiEn": "Vitamin C",
                 "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Vitamina D",
                 "key": "/vitamina-d",
+                "customWikiPt": "Vitamina D",
+                "customWikiEn": "Vitamin D",
                 "component": "Nutrient",
                 "route": true
             },
             {
                 "label": "Zinco",
                 "key": "/zinco",
+                "customWikiPt": "Zinco",
+                "customWikiEn": "Zinc",
                 "component": "Nutrient",
                 "route": true
             }
@@ -78,49 +95,64 @@
             {
                 "label": "Anemia",
                 "key": "/anemia",
+                "customWikiPt": "Anemia",
+                "customWikiEn": "Anemia",
                 "component": "Disease",
                 "route": true
             },
             {
                 "label": "Beribéri",
                 "key": "/beriberi",
+                "customWikiPt": "Beribéri",
+                "customWikiEn": "Thiamine deficiency",
                 "component": "Disease",
                 "route": true
             },
             {
                 "label": "Bócio",
                 "key": "/bocio",
+                "customWikiPt": "Bócio",
+                "customWikiEn": "Goiter",
                 "component": "Disease",
                 "route": true
             },
             {
                 "label": "Cancro",
                 "key": "/cancro",
-                "customWiki": "Câncer",
+                "customWikiPt": "Cancêr",
+                "customWikiEn": "Cancer",
                 "component": "Disease",
                 "route": true
             },
             {
                 "label": "Escorbuto",
                 "key": "/escorbuto",
+                "customWikiPt": "Escorbuto",
+                "customWikiEn": "Scurvy",
                 "component": "Disease",
                 "route": true
             },
             {
                 "label": "Pelagra",
                 "key": "/pelagra",
+                "customWikiPt": "Pelagra",
+                "customWikiEn": "Pellagra",
                 "component": "Disease",
                 "route": true
             },
             {
                 "label": "Raquitismo",
                 "key": "/raquitismo",
+                "customWikiPt": "Raquitismo",
+                "customWikiEn": "Rickets",
                 "component": "Disease",
                 "route": true
             },
             {
                 "label": "Xeroftalmia",
                 "key": "/xeroftalmia",
+                "customWikiPt": "Xeroftalmia",
+                "customWikiEn": "Xerophthalmia",
                 "component": "Disease",
                 "route": true
             }

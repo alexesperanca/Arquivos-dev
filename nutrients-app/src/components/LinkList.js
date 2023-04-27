@@ -1,9 +1,9 @@
-import { Carousel, Col, Image, Row, Skeleton, Spin, Tooltip } from 'antd';
+import { Carousel, Col, Image, Row, Skeleton, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 
 const LinkList = (props) => {
   const [links, setLinks] = useState([]);
-  console.log(links);
+
   useEffect(() => {
     asyncFetch();
   }, [props.usePublico]);
@@ -45,7 +45,12 @@ const LinkList = (props) => {
                 return (
                   <Col span={4} key={link.title}>
                     <Tooltip title={link.originalURL}>
-                      <Image width={150} height={150} src={link.linkToScreenshot} placeholder={<Skeleton.Image active={true} style={{width: '150px', height:'150px'}}/>}/>
+                      <Image
+                        width={150}
+                        height={150}
+                        src={link.linkToScreenshot}
+                        placeholder={<Skeleton.Image active={true} style={{ width: '150px', height: '150px' }} />}
+                      />
                     </Tooltip>
                   </Col>
                 );
