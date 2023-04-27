@@ -43,6 +43,7 @@ const Home = () => {
         {diagram.map((parent) => {
           return (
             <Diagram
+              key={parent.title}
               title={parent.title}
               nodes={parent.nodes}
               order={parent.order}></Diagram>
