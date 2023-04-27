@@ -1,8 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Line } from '@ant-design/plots';
 import { Card } from 'antd';
+import { ContextMenuTrigger, ContextMenu, ContextMenuItem } from 'rctx-contextmenu';
 
 const LinePlot = (props) => {
+  const chartRef = useRef(null);
+
+  console.log(chartRef);
   let data = [];
 
   if (!props.hasSeries) {
@@ -39,7 +43,7 @@ const LinePlot = (props) => {
     tooltip: {
       customContent: (title, items) => {
         items.sort((a, b) => b.value - a.value);
-        
+
         let content = `<div class="g2-tooltip-title">${title}</div><ul class="g2-tooltip-list">`;
 
         items.forEach((item) => {
@@ -57,10 +61,42 @@ const LinePlot = (props) => {
     },
   };
 
+  const handleSelectAll = (event) => {
+    event.preventDefault();
+    const plot = chartRef.current;
+
+    if (plot) {
+      plot.chart.filter('series', (_, _2) => true);
+      plot.chart.render(true);
+    }
+  };
+
+  const handleUnselectAll = (event) => {
+    event.preventDefault();
+    const plot = chartRef.current;
+    
+    if (plot) {
+      plot.chart.filter('series', (_, _2) => false);
+      plot.chart.render(true);
+    }
+  };
+
   return (
-    <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
-      <Line {...config} />
-    </div>
+    <ContextMenuTrigger id="my-context-menu-1">
+      <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
+        <Line
+          {...config}
+          onReady={(plot) => {
+            console.log(plot);
+            chartRef.current = plot;
+          }}
+        />
+      </div>{' '}
+      <ContextMenu id="my-context-menu-1">
+        <ContextMenuItem onClick={handleSelectAll}>Mostrar tudo</ContextMenuItem>
+        <ContextMenuItem onClick={handleUnselectAll}>Esconder tudo</ContextMenuItem>
+      </ContextMenu>
+    </ContextMenuTrigger>
   );
 };
 
