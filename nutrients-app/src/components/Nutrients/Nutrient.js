@@ -71,10 +71,11 @@ const Nutrient = (props) => {
             <Button
               type="primary"
               shape="circle"
+              size="small"
               onClick={usePublicoOnChangeHandler}
               style={{ backgroundColor: usePublico ? 'red' : '#E0E0E0' }}>
-              <span style={{ color: usePublico ? 'white' : 'black', fontSize: 17, fontFamily: 'Verdana' }}>
-                <b>P</b>
+              <span style={{ color: usePublico ? 'white' : 'black', fontWeight: 'bold', fontFamily: 'Verdana' }}>
+                P
               </span>
             </Button>
           }>
