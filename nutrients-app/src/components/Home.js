@@ -1,5 +1,8 @@
-import { Card, Typography } from 'antd';
+import { Card, Col, Row, Typography } from 'antd';
 import styles from './Home.module.css';
+import Diagram from './Diagram';
+import { PropertySafetyFilled, RightOutlined } from '@ant-design/icons';
+import diagram from '../json/diagram.json';
 
 const { Text } = Typography;
 
@@ -23,7 +26,9 @@ const Home = () => {
           </Text>
         </Card>
 
-        <Card className="bg-alt-1">
+        <Card
+          className="bg-alt-1"
+          style={{ marginBottom: '1em' }}>
           <Text style={{ fontSize: '18px' }}>
             O <b>projeto NutriArquivo</b> surgiu de uma parceria entre um investigador em biologia molecular envolvido
             na área da nutrição e de (bio)informáticos com o intuito de esmiuçar o Arquivo.pt de forma a trazer
@@ -34,7 +39,15 @@ const Home = () => {
             sociedade mais informada será uma sociedade certamente mais consciente e saudável.
           </Text>
         </Card>
-        <img src="/diagram.png"></img>
+
+        {diagram.map((parent) => {
+          return (
+            <Diagram
+              title={parent.title}
+              nodes={parent.nodes}
+              order={parent.order}></Diagram>
+          );
+        })}
       </Card>
     </>
   );

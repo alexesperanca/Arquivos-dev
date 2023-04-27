@@ -1,0 +1,44 @@
+[
+    {
+        "title": "API Search",
+        "order": "right",
+        "nodes": [
+            {
+                "title": "Data Mining",
+                "description": "Algoritmo python para pesquisa de revistas científicas sobre nutrientes e doenças através da Arquivos.PT API.",
+                "icon": "SearchOutlined"
+            },
+            {
+                "title": "Keywords",
+                "description": "Identificação de diversas keywords relevantes para o contexto da pesquisa efetuada.",
+                "icon": "TagOutlined"
+            },
+            {
+                "title": "Data Analysis",
+                "description": "Análise do conteúdo e keywords dos websites para correlacionar os dados de acordo com os parâmetros atribuidos",
+                "icon": "DatabaseOutlined"
+            }
+        ]
+    },
+    {
+        "title": "Data Display",
+        "order": "left",
+        "nodes": [
+            {
+                "title": "Website",
+                "description": "Construção do website com a biblioteca React, agrupando os resultados para consulta ao público.",
+                "icon": "SearchOutlined"
+            },
+            {
+                "title": "Relativização",
+                "description": "Relativização de determinados resultados para facilitar a interpretação dos dados obtidos.",
+                "icon": "TagOutlined"
+            },
+            {
+                "title": "Normalização",
+                "description": "Normalização dos dados obtidos para reduzir a saliência de determinados parâmetros de pesquisa.",
+                "icon": "DatabaseOutlined"
+            }
+        ]
+    }
+]

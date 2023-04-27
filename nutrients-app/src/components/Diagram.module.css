@@ -1,0 +1,7 @@
+.arrow {
+  display: flex;
+  font-size: 3em;
+  align-items: center;
+  justify-content: center;
+  color: #9d6a37;
+}
