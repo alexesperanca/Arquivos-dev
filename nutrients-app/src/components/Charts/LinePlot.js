@@ -30,18 +30,37 @@ const LinePlot = (props) => {
     padding: 'auto',
     xField: 'year',
     yField: 'value',
-    color: !props.hasSeries ? '#ab8d79': null,
+    color: !props.hasSeries ? '#ab8d79' : null,
     ...(props.hasSeries && { seriesField: 'series' }),
     xAxis: {
       // type: 'timeCat',
       tickCount: 5,
     },
+    tooltip: {
+      customContent: (title, items) => {
+        items.sort((a, b) => b.value - a.value);
+        
+        let content = `<div class="g2-tooltip-title">${title}</div><ul class="g2-tooltip-list">`;
+
+        items.forEach((item) => {
+          content += `<li class="g2-tooltip-list-item">
+                        <span class="g2-tooltip-marker" style='background-color: ${item.color}'></span>
+                        <span class="g2-tooltip-name">${item.name}</span> 
+                        <span class="g2-tooltip-value">${item.value}</span> 
+                      </li>`;
+        });
+
+        content += '</ul>';
+
+        return content;
+      },
+    },
   };
 
   return (
-      <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
-        <Line {...config} />
-      </div>
+    <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
+      <Line {...config} />
+    </div>
   );
 };
 
