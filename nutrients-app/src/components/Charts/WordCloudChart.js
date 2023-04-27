@@ -38,7 +38,7 @@ const WordCloudChart = (props) => {
   console.log(data);
 
   return (
-    <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
+    <div style={{ width: '20em', height: '20em', margin: 'auto' }}>
       <WordCloud {...config} />
     </div>
   );
