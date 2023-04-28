@@ -117,7 +117,7 @@
         "parent": true,
         "children": [
             {
-                "label": "Anemia",
+                "label": "Anemia Ferropriva",
                 "key": "/anemia",
                 "customWikiPt": "Anemia",
                 "customWikiEn": "Anemia",
