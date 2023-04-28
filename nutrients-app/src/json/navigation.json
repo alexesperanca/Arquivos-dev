@@ -14,7 +14,7 @@
         "children": [
             {
                 "label": "Ácido Fólico",
-                "key": "/ácido fólico",
+                "key": "/ácido-fólico",
                 "customWikiPt": "Ácido Fólico",
                 "customWikiEn": "Folic acid",
                 "component": "Nutrient",

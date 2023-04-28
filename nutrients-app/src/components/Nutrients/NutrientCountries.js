@@ -17,11 +17,12 @@ const NutrientCountries = (props) => {
   return (
     <Row justify="space-around">
       {data.map((country) => (
-        <Col key={country.countryCode} span={2}>
+        <Col key={country.countryCode} xs={6} md={5} lg={2}>
           <Tooltip title={Number.parseInt(country.value)}>
             <ReactCountryFlag
-              style={{ fontSize: '8em' }}
+              style={{ fontSize: '6em' }}
               countryCode={country.countryCode}
+              svg
             />
           </Tooltip>
         </Col>
