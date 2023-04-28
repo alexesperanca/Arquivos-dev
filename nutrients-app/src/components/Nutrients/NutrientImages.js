@@ -1,5 +1,6 @@
 import { Carousel, Col, Collapse, Image, Row, Skeleton } from 'antd';
 import { useEffect, useState } from 'react';
+import ImageCarousel from '../ImageCarousel';
 
 const NutrientImages = (props) => {
   const [images, setImages] = useState([]);
@@ -32,34 +33,7 @@ const NutrientImages = (props) => {
   };
 
   return (
-    <Image.PreviewGroup>
-      <Carousel
-        autoplay
-        dots={false}>
-        {images.map((chunk) => {
-          return (
-            <div key={chunk}>
-              <Row justify="space-around">
-                {chunk.map((image) => {
-                  return (
-                    <Col
-                      span={4}
-                      key={image}>
-                      <Image
-                        width={150}
-                        height={150}
-                        src={image}
-                        placeholder={<Skeleton.Image active={true} style={{width: '150px', height:'150px'}}/>}
-                      />
-                    </Col>
-                  );
-                })}
-              </Row>
-            </div>
-          );
-        })}
-      </Carousel>
-    </Image.PreviewGroup>
+    <ImageCarousel images={images}></ImageCarousel>
   );
 };
 
