@@ -1,4 +1,4 @@
-import { Button, Card, Collapse, Divider } from 'antd';
+import { Button, Card, Collapse, Divider, Tooltip } from 'antd';
 import Title from './Title';
 import Description from './Description';
 import DiseaseNutrients from './DiseaseNutrients';
@@ -6,6 +6,7 @@ import DiseaseImages from './DiseaseImages';
 import LinkList from './LinkList';
 import DiseaseWorldCloud from './DiseaseWorldCloud';
 import { useState } from 'react';
+import { FilterFilled } from '@ant-design/icons';
 
 const { Panel } = Collapse;
 
@@ -75,12 +76,15 @@ const Disease = (props) => {
           extra={
             <Button
               type="primary"
-              shape="circle"
+              shape="round"
               size="small"
               onClick={usePublicoOnChangeHandler}
+              icon={<FilterFilled />}
               style={{ backgroundColor: usePublico ? 'red' : '#E0E0E0' }}>
-              <span style={{ color: usePublico ? 'white' : 'black', fontWeight: 'bold', fontFamily: 'Verdana' }}>
-                P
+              <span style={{ color: usePublico ? 'white' : 'black', fontFamily: 'Verdana' }}>
+                <Tooltip title="Filtrar pelo jornal Público">
+                  <span>Público</span>
+                </Tooltip>
               </span>
             </Button>
           }>
