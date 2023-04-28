@@ -6,13 +6,13 @@ import styles from './Diagram.module.css';
 
 const Diagram = (props) => {
   return (
-    <Card style={{ marginBottom: '1em' }}>
+    <Card style={{ marginBottom: '1em' }} size='small'>
       <Title label={props.title}></Title>
       <Row>
         {props.nodes.map((node, index) => {
           return (
             <>
-              <Col span={7}>
+              <Col span={3}>
                 <DiagramNode
                   title={node.title}
                   description={node.description}

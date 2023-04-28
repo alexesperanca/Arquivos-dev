@@ -15,7 +15,7 @@ const SearchLevels = (props) => {
       .then((response) => response.json())
       .then((json) => {
         setData(json);
-        setPlotData(json['1'][props.label.toLowerCase()]);
+        setPlotData(json[props.label.toLowerCase()]['1']);
       })
       .catch((error) => {
         console.log('fetch data failed', error);
@@ -30,7 +30,7 @@ const SearchLevels = (props) => {
           <span>Nível 1</span>
         </Tooltip>
       ),
-      children: <LinePlot data={data['1'] ? data['1'][props.label.toLowerCase()] : []}></LinePlot>,
+      children: <LinePlot data={data[props.label.toLowerCase()] ? data[props.label.toLowerCase()]['1'] : []}></LinePlot>,
     },
     {
       key: '2',
@@ -39,7 +39,7 @@ const SearchLevels = (props) => {
           <span>Nível 2</span>
         </Tooltip>
       ),
-      children: <LinePlot data={data['2'] ? data['2'][props.label.toLowerCase()] : []}></LinePlot>,
+      children: <LinePlot data={data[props.label.toLowerCase()] ? data[props.label.toLowerCase()]['2'] : []}></LinePlot>,
     },
     {
       key: '3',
@@ -48,7 +48,7 @@ const SearchLevels = (props) => {
           <span>Nível 3</span>
         </Tooltip>
       ),
-      children: <LinePlot data={data['3'] ? data['3'][props.label.toLowerCase()] : []}></LinePlot>,
+      children: <LinePlot data={data[props.label.toLowerCase()] ? data[props.label.toLowerCase()]['3'] : []}></LinePlot>,
     },
   ];
 

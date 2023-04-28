@@ -17,7 +17,7 @@ const MainMenu = () => {
       key: `${entry.key}`,
       ...(entry.route ? { label: getLink(entry.key, entry.label) } : { label: entry.label }),
       ...(entry.children && { children: getItems(entry.children) }),
-      ...(entry.parent ? { style: { fontWeight: 'bold' } } : { style: { fontWeight: 'normal' } }),
+      ...(entry.parent ? { style: { fontWeight: 'normal', fontSize: '1.25em' } } : { style: { fontWeight: 'normal', fontSize:'1em' } }),
     }));
   };
 

@@ -8,7 +8,7 @@ const DiagramNode = (props) => {
   const Icon = icons[props.icon];
   console.log(Icon);
   return (
-    <Card className={styles.node}>
+    <Card className={styles.node} size='small'>
       <Card.Meta
         title={
           <span class={styles['node-title']}>
