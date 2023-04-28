@@ -1,4 +1,5 @@
-import { Collapse, Button } from 'antd';
+import { Collapse, Button, Tooltip } from 'antd';
+import { FilterFilled } from '@ant-design/icons';
 import { useState } from 'react';
 import Title from '../Title';
 import Description from '../Description';
@@ -18,8 +19,7 @@ const Nutrient = (props) => {
     setUsePublico(!usePublico);
   };
   return (
-    <div
-      style={{padding: '2em', backgroundColor: 'white'}}>
+    <div style={{ padding: '2em', backgroundColor: 'white' }}>
       <Title label={props.label}></Title>
 
       <Description
@@ -71,12 +71,15 @@ const Nutrient = (props) => {
           extra={
             <Button
               type="primary"
-              shape="circle"
+              shape="round"
               size="small"
               onClick={usePublicoOnChangeHandler}
+              icon={<FilterFilled />}
               style={{ backgroundColor: usePublico ? 'red' : '#E0E0E0' }}>
-              <span style={{ color: usePublico ? 'white' : 'black', fontWeight: 'bold', fontFamily: 'Verdana' }}>
-                P
+              <span style={{ color: usePublico ? 'white' : 'black', fontFamily: 'Verdana' }}>
+                <Tooltip title="Filtrar pelo jornal Público">
+                  <span>Público</span>
+                </Tooltip>
               </span>
             </Button>
           }>

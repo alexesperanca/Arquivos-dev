@@ -1,4 +1,4 @@
-import { Col, List, Row, Tooltip } from 'antd';
+import { Col, Row, Tooltip } from 'antd';
 import ReactCountryFlag from 'react-country-flag';
 
 const NutrientCountries = (props) => {
@@ -17,7 +17,7 @@ const NutrientCountries = (props) => {
   return (
     <Row justify="space-around">
       {data.map((country) => (
-        <Col key={country.code} span={2}>
+        <Col key={country.countryCode} span={2}>
           <Tooltip title={Number.parseInt(country.value)}>
             <ReactCountryFlag
               style={{ fontSize: '8em' }}

@@ -13,6 +13,14 @@
         "parent": true,
         "children": [
             {
+                "label": "Ácido Fólico",
+                "key": "/ácido fólico",
+                "customWikiPt": "Ácido Fólico",
+                "customWikiEn": "Folic acid",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
                 "label": "Cálcio",
                 "key": "/calcio",
                 "customWikiPt": "Cálcio",
@@ -45,6 +53,14 @@
                 "route": true
             },
             {
+                "label": "Selênio",
+                "key": "/selênio",
+                "customWikiPt": "Selênio",
+                "customWikiEn": "Selenium",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
                 "label": "Vitamina A",
                 "key": "/vitamina-a",
                 "customWikiPt": "Vitamina A",
@@ -73,6 +89,14 @@
                 "key": "/vitamina-d",
                 "customWikiPt": "Vitamina D",
                 "customWikiEn": "Vitamin D",
+                "component": "Nutrient",
+                "route": true
+            },
+            {
+                "label": "Vitamina E",
+                "key": "/vitamina-e",
+                "customWikiPt": "Vitamina E",
+                "customWikiEn": "Vitamin E",
                 "component": "Nutrient",
                 "route": true
             },
