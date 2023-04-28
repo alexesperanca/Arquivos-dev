@@ -6,6 +6,7 @@ import navigation from './json/navigation.json';
 import Nutrient from './components/Nutrients/Nutrient';
 import Disease from './components/Disease';
 import Home from './components/Home';
+import { Footer } from 'antd/es/layout/layout';
 
 const { Header, Content, Sider } = Layout;
 
@@ -48,7 +49,7 @@ function App() {
           colorPrimary: '#ab8d79',
           colorPrimaryBg: '#6b705c',
           colorBorderSecondary: '#ffe7d6',
-          colorBgElevated: '#ffe7d6',
+          colorBgElevated: '#ececec',
           fontFamily: 'Bahnschrift',
         },
       }}>

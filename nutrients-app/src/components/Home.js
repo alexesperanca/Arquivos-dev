@@ -10,10 +10,10 @@ const Home = () => {
   //FIXME: Missing border coloring
   return (
     <>
-      <div className={styles['title-container']}>
-        <span className={styles.title}>NutriArquivo</span>
-      </div>
       <Card>
+        <div className={styles['title-container']}>
+          <span className={styles.title}>NutriArquivo</span>
+        </div>
         <Card
           className="bg-alt-1"
           style={{ marginBottom: '1em' }}>
