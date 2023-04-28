@@ -1,9 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Menu } from 'antd';
-
+import styles from "./MainMenu.module.css"
 import navigation from '../json/navigation.json';
 
-const SideMenu = () => {
+const MainMenu = () => {
   const getLink = (route, label) => {
     return (
       <Link key={route} to={route}>
@@ -25,11 +25,11 @@ const SideMenu = () => {
 
   return (
     <Menu
-      mode="inline"
-      style={{ backgroundColor: '#b8b7a3' }}
+      mode="horizontal"
+      className={styles.menu}
       selectedKeys={[useLocation().pathname]}
       items={items}></Menu>
   );
 };
 
-export default SideMenu;
+export default MainMenu;

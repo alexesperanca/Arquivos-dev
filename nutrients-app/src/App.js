@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import SideMenu from './components/SideMenu';
+import MainMenu from './components/MainMenu';
 import { Layout, Affix, ConfigProvider } from 'antd';
 import styles from './App.module.css';
 import navigation from './json/navigation.json';
@@ -12,7 +12,7 @@ const { Header, Content, Sider } = Layout;
 const components = {
   Nutrient: Nutrient,
   Disease: Disease,
-  Home: Home
+  Home: Home,
 };
 
 function App() {
@@ -45,23 +45,17 @@ function App() {
     <ConfigProvider
       theme={{
         token: {
-          "colorPrimary": "#ab8d79",
-          "colorPrimaryBg": "#6b705c",
-          "colorBorderSecondary": "#ffe7d6",
-          "colorBgElevated": "#ffe7d6",
-          "fontFamily": 'Bahnschrift',
+          colorPrimary: '#ab8d79',
+          colorPrimaryBg: '#6b705c',
+          colorBorderSecondary: '#ffe7d6',
+          colorBgElevated: '#ffe7d6',
+          fontFamily: 'Bahnschrift',
         },
       }}>
       <Router>
         <Layout>
           <Affix>
-            <Sider
-              breakpoint="lg"
-              collapsedWidth="0"
-              className='full-height'
-              style={{'backgroundColor': '#dcdbd1'}}>
-              <SideMenu></SideMenu>
-            </Sider>
+            <MainMenu></MainMenu>
           </Affix>
           <Layout>
             <Content>
