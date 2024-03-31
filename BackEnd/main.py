@@ -8,7 +8,8 @@ from utils import (
     search_levels,
     nutritional_issues,
     images,
-    nutrients
+    nutrients,
+    overall_results
 )
 
 
@@ -56,33 +57,49 @@ def main():
     # Year split
     init_year, end_year = (years[0], years[1])
     
-    files = data_mining.json_search(
-        ["aliment"],
+    overall_res = overall_results.get_overall_results(
+        api_url_text,
+        ret_max,
         search_levels_dict,
-        api_url_images,
-        directory + f"/images/",
-        search_level=3,
-        ret_max=20,
+        directory,
+        regions,
+        nutrients_pt,
+        nutrients_en,
+        diseases_pt,
+        diseases_en,
+        FUNC_JSON_SEARCH,
+        data_mining.get_number_searches
     )
-    import json, requests, shutil 
-    for file in files:
-        with open(file, "r") as file:
-            file_data = json.load(file)["responseItems"]
+    
+    manage_files.save_dict_to_json(overall_res, "./overall/overall_values.json")
+    
+    # files = data_mining.json_search(
+    #     ["aliment"],
+    #     search_levels_dict,
+    #     api_url_images,
+    #     directory + f"/images/",
+    #     search_level=3,
+    #     ret_max=20,
+    # )
+    # import json, requests, shutil 
+    # for file in files:
+    #     with open(file, "r") as file:
+    #         file_data = json.load(file)["responseItems"]
         
-        image_n = 1
-        for image in file_data:
-            try:
-                res = requests.get(image["imgLinkToArchive"], stream = True)
-                if res.status_code == 200:
-                    fileopen = f"data\output\image_{image_n}.png"
-                    with open(fileopen,'wb') as f:
-                        shutil.copyfileobj(res.raw, f)
-                    print('Image sucessfully Downloaded: ',fileopen)
-                else:
-                    print('Image Couldn\'t be retrieved')
-                image_n += 1
-            except:
-                continue
+    #     image_n = 1
+    #     for image in file_data:
+    #         try:
+    #             res = requests.get(image["imgLinkToArchive"], stream = True)
+    #             if res.status_code == 200:
+    #                 fileopen = f"data\output\image_{image_n}.png"
+    #                 with open(fileopen,'wb') as f:
+    #                     shutil.copyfileobj(res.raw, f)
+    #                 print('Image sucessfully Downloaded: ',fileopen)
+    #             else:
+    #                 print('Image Couldn\'t be retrieved')
+    #             image_n += 1
+    #         except:
+    #             continue
     
     # images_data = images.run_search_images(
     #     api_url_images,
@@ -348,7 +365,7 @@ def main():
 
 
 if __name__ == "__main__":
-    # main()
+    main()
     import json, pprint
     from unidecode import unidecode
     
@@ -375,18 +392,48 @@ if __name__ == "__main__":
         
     #     manage_files.save_dict_to_json(res, f"./correlation/new_{filename}_v02")
     
-    with open(r"data\output\nutrients\nutrient_countries.json", "r") as file:
-            data = json.load(file)
+    # # -----------------------------------------------------------------------------------------------------------
     
-    with open(r"data\countries\countries_pt.json", "r", encoding="utf-8") as countries_file:
-            countries = json.load(countries_file)
+    # with open(r"data\output\nutrients\nutrient_countries.json", "r") as file:
+    #         data = json.load(file)
     
-    countries_code = {unidecode(country["name"].lower()) : country["alpha2"] for country in countries}
+    # with open(r"data\countries\countries_pt.json", "r", encoding="utf-8") as countries_file:
+    #         countries = json.load(countries_file)
     
-    for nut, nut_dict in data.items():
-        new_values = {}
-        for country, value in nut_dict.items():
-            new_values[countries_code[country]] = value
-        data[nut] = new_values
+    # countries_code = {unidecode(country["name"].lower()) : country["alpha2"] for country in countries}
     
-    manage_files.save_dict_to_json(data, f"./nutrients/new_nutrient_countries")
+    # for nut, nut_dict in data.items():
+    #     new_values = {}
+    #     for country, value in nut_dict.items():
+    #         new_values[countries_code[country]] = value
+    #     data[nut] = new_values
+    
+    # manage_files.save_dict_to_json(data, f"./nutrients/new_nutrient_countries")
+    
+    # # -----------------------------------------------------------------------------------------------------------
+
+    # with open(r"data\output\search_levels\search_level_values.json", "r") as file:
+    #     data = json.load(file)
+
+    # res = {}
+    # for nut, nut_dict in data[list(data.keys())[0]].items():
+    #     new_dict = {}
+    #     for level, level_dict in data.items():
+    #         new_dict[level] = level_dict[nut]
+    #     res[nut] = new_dict
+    
+    # manage_files.save_dict_to_json(res, f"./search_levels/new_search_level_values_v02")
+    
+    # # -----------------------------------------------------------------------------------------------------------
+
+    # with open(r"data\output\diseases\diseases_values.json", "r") as file:
+    #     data = json.load(file)
+
+    # res = {}
+    # for disease in data[list(data.keys())[0]].keys():
+    #     new_dict = {}
+    #     for nut in data.keys():
+    #         new_dict[nut] = data[nut][disease]
+    #     res[disease] = new_dict
+    
+    # manage_files.save_dict_to_json(res, "new_diseases_values.json")
