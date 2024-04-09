@@ -6,7 +6,7 @@ import urllib.parse
 def website_data(
     keyword: list,
     yaml_data: dict,
-    year: int = 0,
+    years: list = [2022, 2023],
     global_search: bool = False,
     ret_max: int = 10,
 ) -> list:
@@ -15,7 +15,7 @@ def website_data(
     Args:
         keyword (list): Keyword to search for.
         yaml_data (dict): YAML data.
-        year (int, optional): Year to specify the analysis from. Defaults to 0.
+        years (list, optional): Years to specify the analysis from. Defaults to [2022, 2023].
         global_search (bool, optional): Defines if the search should be general or use scientific magazines only. Defaults to False.
         ret_max (int, optional): Number of searches retrieved. Defaults to 50.
 
@@ -24,12 +24,12 @@ def website_data(
     """
     website = "" if global_search else yaml_data["articles_url"]
     keyword = format_keyword(keyword)
-    files = response_api(yaml_data["api_url_text"], keyword, website, ret_max, year)
+    files = response_api(yaml_data["api_url_text"], keyword, website, ret_max, years)
     return files
 
 
 def response_api(
-    api_url: str, keyword: str, website: str, ret_max: int, year: int
+    api_url: str, keyword: str, website: str, ret_max: int, years: list
 ) -> str:
     """API response data obtainment and storage.
 
@@ -38,7 +38,7 @@ def response_api(
         keyword (str): Keyword to search in the API.
         website (str): Website to search for.
         ret_max (int): Number of searches retrieved
-        year (int): Year to search the data from.
+        years (list): Years to specify the analysis from.
 
     Returns:
         str: File directory saved.
@@ -50,8 +50,7 @@ def response_api(
             url += f"&siteSearch={website}"
 
         # Add to the url the passed year, if exists
-        if year:
-            url += f"&from={year}&to={year + 1}"
+        url += f"&from={years[0]}&to={years[1]}"
 
         # Get the response
         response = urlopen(url)
