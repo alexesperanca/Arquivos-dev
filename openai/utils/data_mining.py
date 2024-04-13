@@ -1,6 +1,7 @@
 import json
 from urllib.request import urlopen
 import urllib.parse
+from utils.common import get_content_arquivos
 
 
 def website_data(
@@ -9,7 +10,7 @@ def website_data(
     years: list = [2022, 2023],
     global_search: bool = False,
     ret_max: int = 10,
-) -> list:
+) -> dict:
     """JSON data search for the keyword, websites, and years passed on the API URL given.
 
     Args:
@@ -20,12 +21,12 @@ def website_data(
         ret_max (int, optional): Number of searches retrieved. Defaults to 50.
 
     Returns:
-        list: List of file directories constructed.
+        dict: Dictionary with each website and text content.
     """
     website = "" if global_search else yaml_data["articles_url"]
     keyword = format_keyword(keyword)
     files = response_api(yaml_data["api_url_text"], keyword, website, ret_max, years)
-    return files
+    return get_content_arquivos(files)
 
 
 def response_api(

@@ -1,73 +1,50 @@
-import os
+import os, openai
 from dotenv import load_dotenv
-from langchain.embeddings import OpenAIEmbeddings
-from langchain.vectorstores import Chroma
+from langchain_community.embeddings import OpenAIEmbeddings
+from langchain_community.vectorstores import Chroma
 from langchain.text_splitter import CharacterTextSplitter
-from chromadb.config import Settings
-from langchain.chains import RetrievalQAWithSourcesChain
-from langchain.chat_models import ChatOpenAI
+from langchain.chains import RetrievalQA
+from langchain_openai import OpenAI
 
+load_dotenv()
+os.environ["OPENAI_API_KEY"] = os.getenv('OPENAI_KEY')
 
 class SingleOpenAi:
-    def __init__(self, topic: dict, pages: list) -> None:
+    def __init__(self, topic: dict, files: dict) -> None:
         self.topic = topic
-        self.pages = pages
+        self.files = files
+        self.texts = [value for _, value in files]
+        self.qa_chain = None
+        self.historic = []
         self.__init_openai()
 
     def __str__(self) -> str:
         pass
 
-    def get_pages(self):
-        pass
-
     def __init_openai(self):
-        pass
+        text_splitter = CharacterTextSplitter(chunk_size=512, chunk_overlap=0)
+        text_list = []
+        for text in self.texts:
+            text_list.append(text_splitter.split_text(text))
+        print("Text Size:", len(text_list))
 
+        vectordb = Chroma.from_documents(
+            text_list,
+            OpenAIEmbeddings(),
+            persist_directory="./data",
+            )
+        vectordb.persist()
 
-def testing():
-    # TODO: Verify if this may be used to string text
-    text_splitter = CharacterTextSplitter(chunk_size=512, chunk_overlap=0)
-    # split_docs = text_splitter.split_documents(document)
-
-    openai_embeddings = OpenAIEmbeddings()
-    # configure our database
-    client_settings = Settings(
-        chroma_db_impl="duckdb+parquet",  # we'll store as parquet files/DuckDB
-        persist_directory=DB_DIR,  # location to store
-        anonymized_telemetry=False,  # optional but showing how to toggle telemetry
-    )
-
-    # create a class level variable for the vector store
-
-    vector_store = None
-
-    # check if the database exists already
-    # if not, create it, otherwise read from the database
-    if not os.path.exists(DB_DIR):
-        # Create the database from the document(s) above and use the OpenAI embeddings for the word to vector conversions. We also pass the "persist_directory" parameter which means this won't be a transient database, it will be stored on the hard drive at the DB_DIR location. We also pass the settings we created earlier and give the collection a name
-        vector_store = Chroma.from_documents(
-            texts,
-            embeddings,
-            persist_directory=DB_DIR,
-            client_settings=client_settings,
-            collection_name="Transcripts_Store",
+        # Execute the question
+        self.qa_chain = RetrievalQA.from_chain_type(
+            llm=OpenAI(),
+            retriever=vectordb.as_retriever(search_kwargs={"k": 7}),
+            return_source_documents=True
         )
+        print("QA-Chain:", self.qa_chain)
 
-        # It's key to called the persist() method otherwise it won't be saved
-        vector_store.persist()
-    else:
-        # As the database already exists, load the collection from there
-        vector_store = Chroma(
-            collection_name="Transcripts_Store",
-            persist_directory=DB_DIR,
-            embedding_function=embeddings,
-            client_settings=client_settings,
-        )
-
-    # Execute the question
-    qa_with_source = RetrievalQAWithSourcesChain.from_chain_type(
-        llm=ChatOpenAI(temperature=0, model_name="gpt-3.5-turbo"),
-        chain_type="stuff",
-        retriever=vector_store.as_retriever(),
-    )
-    return
+    def question(self, question: str):
+        result = self.qa_chain.invoke({"query": "Who is the CV about?"})
+        print("Answer:", result["result"])
+        self.historic.append({"question": question, "answer_obj": result})
+        return result["result"]
