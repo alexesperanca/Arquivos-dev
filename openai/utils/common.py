@@ -1,5 +1,6 @@
 import json, requests, time
 
+
 def get_new_user_id(user_ids: list) -> int:
     """Basic method to obtain an unique user ID.
 
@@ -13,6 +14,7 @@ def get_new_user_id(user_ids: list) -> int:
         return 1
     max_id = max(user_ids)
     return max_id + 1
+
 
 def get_content_arquivos(response: str) -> dict:
     """Get the content of all the files returned from the Arquivos API response.

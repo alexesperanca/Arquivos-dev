@@ -1,30 +1,82 @@
 from utils.openai import SingleOpenAi
 
+
 class User:
-    def __init__(self, user_id: int, topic: str, files: dict) -> None:
+    """User class that creates an instance to store all the chat history requested by the user.\n
+    Here, a SingleOpenAI object is instantiated at each new topic inputted.
+    """
+    def __init__(self, user_id: int, topic: str, files: dict):
+        """Class initialization defining the status, files, and chat history of the user.
+
+        Args:
+            user_id (int): User ID.
+            topic (str): Topic initialized.
+            files (dict): Files extracted from the topic.
+        """
         self.id = user_id
         self.topic_id = 1
-        self.files = files
         self.status = "Active"
-        self.chat_history = {self.topic_id: {"topic": topic, "openai": SingleOpenAi(topic, files)}}
+        self.chat_history = {
+            self.topic_id: {"topic": topic, "openai": SingleOpenAi(topic, files)}
+        }
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Method that indicates the current status of the user.
+
+        Returns:
+            str: Id and status of the user.
+        """
         return f"{self.id} with status {self.status}"
 
-    def get_files(self) -> dict:
-        return self.files
+    def get_chat_history(self) -> dict:
+        """Method to obtain the chat history of the user.
 
-    def add_new_topic(self, topic: str, files: dict) -> int:
-        self.topic_id += 1 
-        self.chat_history[self.topic_id] = {"topic": topic, "openai": SingleOpenAi(topic, files)}
-        return self.topic_id
+        Returns:
+            dict: Chat history.
+        """
+        return self.chat_history
 
-    def verify_topic_exists(self, topic: str):
+    def add_new_topic(self, topic: str, files: dict):
+        """Creation of a new topic from the user.
+
+        Args:
+            topic (str): New topic.
+            files (dict): Files obtained from the new topic.
+        """
+        self.topic_id += 1
+        self.chat_history[self.topic_id] = {
+            "topic": topic,
+            "openai": SingleOpenAi(topic, files),
+        }
+
+    def verify_topic_exists(self, topic: str) -> bool:
+        """Method that verifies if a topic is already instantiated in the user scope.
+
+        Args:
+            topic (str): Topic string.
+
+        Returns:
+            bool: True if instantiated, False otherwise.
+        """
         return topic in [value["topic"] for _, value in self.chat_history]
-    
-    def question(self, topic_id: int, question: str):
+
+    def question(self, topic_id: int, question: str) -> str:
+        """Method that receives a question of a specific topic ID and retrieves the OpenAI answer.
+
+        Args:
+            topic_id (int): Topic ID.
+            question (str): Question input.
+
+        Returns:
+            str: OpenAI answer to the question.
+        """
         data = self.chat_history[topic_id]
         return data["openai"].question(question)
 
     def get_topic_id(self) -> int:
+        """Method to get the current topic ID.
+
+        Returns:
+            int: Topic ID.
+        """
         return self.topic_id
