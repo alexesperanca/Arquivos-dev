@@ -7,6 +7,12 @@ from utils.user import User
 logging.basicConfig(filename="error.log", level=logging.ERROR)
 app = Flask("Q&A Arquivos")
 yaml_data = yaml.safe_load(open("config.yaml", "r"))
+NO_DATA_RESPONSE_ARQUIVOS = make_response(
+    {
+        "response": "No data obtained from the Arquivo API. Please try another topic or change the input parameters.",
+    },
+    204,
+)
 
 users = {}
 
@@ -15,30 +21,42 @@ users = {}
 @app.post("/openai/topic")
 def topic():
     data = request.get_json()
-    if data["user_id"]:
+    user_id = data["user_id"]
+    if user_id:
         user_obj = users[user_id]
         if user_obj.verify_topic_exists(data["topic"]):
             make_response(
                 {"response": "Topic already exists, please use the chat history!"}, 409
             )
-        user_obj.add_new_topic(
-            data["topic"],
-            website_data(
-                data["topic"], yaml_data, data["years"], data["globalSearch"], 2
-            ),
-        )
+        try:
+            user_obj.add_new_topic(
+                data["topic"],
+                website_data(
+                    data["topic"], yaml_data, data["years"], data["globalSearch"], 2
+                ),
+            )
+        except ValueError:
+            return NO_DATA_RESPONSE_ARQUIVOS
     else:
         user_id = common.get_new_user_id(users)
-        user_obj = User(
-            user_id,
-            data["topic"],
-            website_data(
-                data["topic"], yaml_data, data["years"], data["globalSearch"], 2
-            ),
-        )
+        try:
+            user_obj = User(
+                user_id,
+                data["topic"],
+                website_data(
+                    data["topic"], yaml_data, data["years"], data["globalSearch"], 2
+                ),
+            )
+        except ValueError:
+            return NO_DATA_RESPONSE_ARQUIVOS
         users[user_id] = user_obj
     return make_response(
-        {"response": "Success", "topic_id": user_obj.get_topic_id()}, 200
+        {
+            "response": "Success",
+            "topic_id": user_obj.get_topic_id(),
+            "user_id": user_id,
+        },
+        200,
     )
 
 

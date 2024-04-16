@@ -34,7 +34,9 @@ class SingleOpenAi:
 
     def __init_openai(self):
         """Method to construct the OpenAI Question-Answer chain with the extracted texts as embeddings."""
-        text_splitter = CharacterTextSplitter(chunk_size=200, chunk_overlap=0, separator=". ")
+        text_splitter = CharacterTextSplitter(
+            chunk_size=516, chunk_overlap=0, separator=". "
+        )
         text_list = []
         for text in self.texts:
             text_list = text_list + text_splitter.split_text(text)
@@ -42,7 +44,7 @@ class SingleOpenAi:
         print("TEXT LENS:", [len(text) for text in text_list])
 
         vectordb = Chroma.from_texts(
-            [text_list[1][:2]],
+            text_list,
             embedding=OpenAIEmbeddings(),
             persist_directory="./data",
         )
@@ -54,7 +56,7 @@ class SingleOpenAi:
             retriever=vectordb.as_retriever(search_kwargs={"k": 7}),
             return_source_documents=True,
         )
-        print("QA-Chain:", self.qa_chain)
+        print(self.qa_chain)
 
     def question(self, question: str) -> str:
         """Method that receives a question and retrieves the OpenAI answer.
@@ -69,4 +71,3 @@ class SingleOpenAi:
         print("Answer:", result["result"])
         self.historic.append({"question": question, "answer_obj": result})
         return result["result"]
-    

@@ -32,4 +32,7 @@ def get_content_arquivos(response: str) -> dict:
         time.sleep(0.2)
         text_content = str(content.content.decode("utf-8"))
         res[(value["title"], value["linkToArchive"])] = text_content
+
+    if len(res.keys()) == 0:
+        raise ValueError("No data obtained from the Arquivo API.")
     return res
