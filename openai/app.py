@@ -7,12 +7,9 @@ from utils.user import User
 logging.basicConfig(filename="error.log", level=logging.ERROR)
 app = Flask("Q&A Arquivos")
 yaml_data = yaml.safe_load(open("config.yaml", "r"))
-NO_DATA_RESPONSE_ARQUIVOS = make_response(
-    {
-        "response": "No data obtained from the Arquivo API. Please try another topic or change the input parameters.",
-    },
-    204,
-)
+NO_DATA_RESPONSE = {
+    "response": "No data obtained from the Arquivo API. Please try another topic or change the input parameters.",
+}
 
 users = {}
 
@@ -36,7 +33,7 @@ def topic():
                 ),
             )
         except ValueError:
-            return NO_DATA_RESPONSE_ARQUIVOS
+            return make_response(NO_DATA_RESPONSE, 204)
     else:
         user_id = common.get_new_user_id(users)
         try:
@@ -48,7 +45,7 @@ def topic():
                 ),
             )
         except ValueError:
-            return NO_DATA_RESPONSE_ARQUIVOS
+            return make_response(NO_DATA_RESPONSE, 204)
         users[user_id] = user_obj
     return make_response(
         {
@@ -66,6 +63,18 @@ def openai():
     user_obj = users[data["user_id"]]
     answer = user_obj.question(data["topic_id"], data["question"])
     return make_response({"response": "Success", "answer": answer}, 200)
+
+
+@app.get("/openai/topic/details")
+def topic_details():
+    data = request.get_json()
+    user_obj = users[data["user_id"]]
+    topic_details = user_obj.get_topic(data["topic_id"])
+    response = {
+        "topic": topic_details["topic"],
+        "files": topic_details["openai"].get_files(),
+    }
+    return make_response(response, 200)
 
 
 @app.post("/openai/logout")

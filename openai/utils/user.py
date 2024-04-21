@@ -5,6 +5,7 @@ class User:
     """User class that creates an instance to store all the chat history requested by the user.\n
     Here, a SingleOpenAI object is instantiated at each new topic inputted.
     """
+
     def __init__(self, user_id: int, topic: str, files: dict):
         """Class initialization defining the status, files, and chat history of the user.
 
@@ -36,6 +37,17 @@ class User:
         """
         return self.chat_history
 
+    def get_topic(self, topic_id: int) -> dict:
+        """Method to get the details about a topic ID.
+
+        Args:
+            topic_id (int): Topic ID.
+
+        Returns:
+            dict: Return the topic string inputted and the OpenAI object contructed.
+        """
+        return self.chat_history[topic_id]
+
     def add_new_topic(self, topic: str, files: dict):
         """Creation of a new topic from the user.
 
@@ -58,7 +70,7 @@ class User:
         Returns:
             bool: True if instantiated, False otherwise.
         """
-        return topic in [value["topic"] for _, value in self.chat_history]
+        return topic in [value["topic"] for _, value in self.chat_history.items()]
 
     def question(self, topic_id: int, question: str) -> str:
         """Method that receives a question of a specific topic ID and retrieves the OpenAI answer.

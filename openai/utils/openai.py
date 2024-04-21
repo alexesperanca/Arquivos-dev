@@ -1,4 +1,5 @@
 import os, openai
+import pandas as pd
 from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
@@ -29,9 +30,6 @@ class SingleOpenAi:
         self.historic = []
         self.__init_openai()
 
-    def __str__(self) -> str:
-        pass
-
     def __init_openai(self):
         """Method to construct the OpenAI Question-Answer chain with the extracted texts as embeddings."""
         text_splitter = CharacterTextSplitter(
@@ -40,13 +38,10 @@ class SingleOpenAi:
         text_list = []
         for text in self.texts:
             text_list = text_list + text_splitter.split_text(text)
-        print("Text Size:", len(text_list))
-        print("TEXT LENS:", [len(text) for text in text_list])
 
         vectordb = Chroma.from_texts(
             text_list,
             embedding=OpenAIEmbeddings(),
-            persist_directory="./data",
         )
         vectordb.persist()
 
@@ -56,7 +51,6 @@ class SingleOpenAi:
             retriever=vectordb.as_retriever(search_kwargs={"k": 7}),
             return_source_documents=True,
         )
-        print(self.qa_chain)
 
     def question(self, question: str) -> str:
         """Method that receives a question and retrieves the OpenAI answer.
@@ -67,7 +61,22 @@ class SingleOpenAi:
         Returns:
             str: OpenAI answer to the question.
         """
-        result = self.qa_chain.invoke({"query": "Who is the CV about?"})
-        print("Answer:", result["result"])
+        result = self.qa_chain.invoke({"query": question})
         self.historic.append({"question": question, "answer_obj": result})
         return result["result"]
+
+    def get_historic(self) -> list[dict]:
+        """Method to obtain the historic of question and answers of the OpenAI object.
+
+        Returns:
+            list[dict]: History of question and answers inputted to the OpenAI topic.
+        """
+        return self.historic
+
+    def get_files(self) -> tuple:
+        """Method to return the files used for the OpenAI initialization.
+
+        Returns:
+            tuple: Files url.
+        """
+        return tuple(self.files.keys())
