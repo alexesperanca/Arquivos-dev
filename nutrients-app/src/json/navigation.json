@@ -181,5 +181,12 @@
                 "route": true
             }
         ]
+    },
+    {
+        "label": "ChatBot",
+        "key": "/chatbot",
+        "component": "ChatBot",
+        "parent": true,
+        "route": true
     }
 ]

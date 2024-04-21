@@ -6,11 +6,13 @@ import navigation from './json/navigation.json';
 import Nutrient from './components/Nutrients/Nutrient';
 import Disease from './components/Disease';
 import Home from './components/Home';
+import ChatBot from './components/ChatBot';
 import { Footer } from 'antd/es/layout/layout';
 
 const { Header, Content, Sider } = Layout;
 
 const components = {
+  ChatBot: ChatBot,
   Nutrient: Nutrient,
   Disease: Disease,
   Home: Home,
@@ -24,15 +26,7 @@ function App() {
       if (entry.route) {
         const Component = components[entry.component];
         routes.push(
-          <Route
-            path={entry.key}
-            key={entry.key}
-            element={
-              <Component
-                key={`${entry.key}`}
-                {...entry}></Component>
-            }
-          />
+          <Route path={entry.key} key={entry.key} element={<Component key={`${entry.key}`} {...entry}></Component>} />
         );
       }
       if (entry.children) {

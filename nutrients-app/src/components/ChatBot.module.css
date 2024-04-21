@@ -1,0 +1,30 @@
+/* ChatBot.css */
+.chat-container {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+}
+
+.input-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.message.user {
+  background-color: #e6f7ff; /* Light blue background for user messages */
+  border-radius: 8px; /* Rounded corners for the message bubbles */
+  padding: 10px; /* Some padding inside the message bubble */
+  margin-bottom: 10px; /* Space between messages */
+  max-width: 80%; /* Maximum width of a message bubble */
+  word-wrap: break-word; /* To prevent overflow of text */
+}
+
+.message.bot {
+  background-color: #f6ffed; /* Light green background for bot messages */
+  border-radius: 8px; /* Rounded corners for the message bubbles */
+  padding: 10px; /* Some padding inside the message bubble */
+  margin-bottom: 10px; /* Space between messages */
+  max-width: 80%; /* Maximum width of a message bubble */
+  word-wrap: break-word; /* To prevent overflow of text */
+}
