@@ -1,28 +1,54 @@
-import axios from 'axios';
 import styles from './Home.module.css';
+import { initTopicRequest, getTopics, getAnswer } from '../services/ChatBotServices';
 import { Layout, Menu, Input, Button } from 'antd';
 import React, { useState, useEffect, useRef } from 'react';
+import { PlusCircleOutlined } from '@ant-design/icons';
 
 const { Sider, Content } = Layout;
 const { TextArea } = Input;
 
+// FIXME: Change this hardcoded value
+const userId = 1;
+
 const ChatBot = () => {
-  const [topics, setTopics] = useState(['Test1', 'Test2', 'Test3']);
+  const [topics, setTopics] = useState([]);
   const [currentTopic, setCurrentTopic] = useState('general');
-  const [messages, setMessages] = useState([{ text: 'Olá olá', sender: 'bot' }, { text: 'Aiaiaiaiai', sender: 'bot' }]);
+  const [messages, setMessages] = useState([
+    { text: 'Olá olá', sender: 'bot' },
+    { text: 'Aiaiaiaiai', sender: 'bot' },
+  ]);
   const [input, setInput] = useState('');
   const messagesEndRef = useRef(null);
 
+  const initTopic = async (topic, years, userId, globalSearch) => {
+    let data;
+    try {
+      data = initTopicRequest(topic, years, userId, globalSearch);
+    } catch (error) {
+      // TODO: Define an action to execute when this provides an error.
+    }
+    const newTopics = [...topics, { id: data.topicId, label: topic }];
+    setTopics(newTopics);
+  };
+
+  /**
+   * Method to load the initial user topics if any instanciated.
+   */
   useEffect(() => {
-    // Fetch topics from your data service
-    axios
-      .get('your-data-service-url')
-      .then((response) => {
-        setTopics(response.data);
-      })
-      .catch((error) => {
-        console.error('There was an error fetching the topics!', error);
-      });
+    async function getUserTopics() {
+      let data;
+      try {
+        data = await getTopics(userId);
+      } catch (error) {
+        data = [
+          { id: 1, label: 'Test1' },
+          { id: 2, label: 'Test2' },
+          { id: 3, label: 'Test3' },
+        ];
+      }
+      setTopics(data);
+    }
+    getUserTopics();
   }, []);
 
   useEffect(() => {
@@ -39,12 +65,20 @@ const ChatBot = () => {
     setInput(e.target.value);
   };
 
-  const handleSubmit = () => {
+  /**
+   * Method to handle the question inputted by the user and request the API the response.
+   */
+  const handleSubmit = async () => {
     if (input) {
-      // Add new message and clear input field
       setMessages([...messages, { text: input, sender: 'user' }]);
       setInput('');
-      // Send input to your bot service and receive a response here
+      let answer;
+      try {
+        answer = await getAnswer(input);
+      } catch (error) {
+        answer = 'Impossível obter uma resposta, por favor tente mais tarde.';
+      }
+      setMessages([...messages, { text: answer, sender: 'bot' }]);
     }
   };
 
@@ -56,14 +90,24 @@ const ChatBot = () => {
     ));
   };
 
+  const handleNewTopicButtonPress = () => {
+    //TODO: Add the new topic pop-up display -> initTopic general function usage
+  };
+
   return (
     <Layout style={{ height: '95vh' }}>
-      <Sider theme="light">
+      <Sider theme="light" collapsed="true">
         <Menu mode="inline" selectedKeys={[currentTopic]} onClick={handleMenuClick}>
-          {topics.map((topic) => (
-            <Menu.Item key={topic}>{topic}</Menu.Item>
+          {topics.map((topicObj) => (
+            <Menu.Item key={topicObj.id}>{topicObj.label}</Menu.Item>
           ))}
         </Menu>
+        <Button
+          type="dashed"
+          size="large"
+          onClick={handleNewTopicButtonPress}
+          icon={<PlusCircleOutlined />}
+          style={{ width: '100%' }}></Button>
       </Sider>
       <Layout style={{ display: 'flex', flexDirection: 'column' }}>
         <Content
@@ -82,7 +126,7 @@ const ChatBot = () => {
         <div className={styles['input-container']} style={{ padding: '24px', backgroundColor: 'white' }}>
           <TextArea rows={4} value={input} onChange={handleInputChange} placeholder="Type your message here..." />
           <Button type="primary" onClick={handleSubmit}>
-            Send
+            Enviar
           </Button>
         </div>
       </Layout>

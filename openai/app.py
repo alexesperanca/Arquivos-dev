@@ -15,10 +15,10 @@ users = {}
 
 
 # TODO: IDEA TO REDUCE ARQUIVOS REQUESTS: Verify the topic in all the users and not only on its own
-@app.post("/openai/topic")
+@app.post("/openai/topic/init")
 def topic():
     data = request.get_json()
-    user_id = data["user_id"]
+    user_id = data["userId"]
     if user_id:
         user_obj = users[user_id]
         if user_obj.verify_topic_exists(data["topic"]):
@@ -50,8 +50,8 @@ def topic():
     return make_response(
         {
             "response": "Success",
-            "topic_id": user_obj.get_topic_id(),
-            "user_id": user_id,
+            "topicId": user_obj.get_topic_id(),
+            "userId": user_id,
         },
         200,
     )
@@ -60,16 +60,23 @@ def topic():
 @app.get("/openai/qa")
 def openai():
     data = request.get_json()
-    user_obj = users[data["user_id"]]
-    answer = user_obj.question(data["topic_id"], data["question"])
+    user_obj = users[data["userId"]]
+    answer = user_obj.question(data["topicId"], data["question"])
     return make_response({"response": "Success", "answer": answer}, 200)
+
+
+@app.get("/openai/topic/all/<userId>")
+def get_topics(user_id):
+    user_obj = users[user_id]
+    topics = {key: value["topic"] for key, value in user_obj.get_chat_history().items()}
+    return make_response({"response": "Success", "data": topics}, 200)
 
 
 @app.get("/openai/topic/details")
 def topic_details():
     data = request.get_json()
-    user_obj = users[data["user_id"]]
-    topic_details = user_obj.get_topic(data["topic_id"])
+    user_obj = users[data["userId"]]
+    topic_details = user_obj.get_topic(data["topicId"])
     response = {
         "topic": topic_details["topic"],
         "files": topic_details["openai"].get_files(),

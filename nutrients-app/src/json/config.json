@@ -1,0 +1,9 @@
+{
+  "apiUrl": "http://localhost:8080/openai/",
+  "endpoints": {
+    "initTopic": "topic/init",
+    "qa": "qa",
+    "topicDetails": "topic/details",
+    "topics": "topic/all"
+  }
+}
