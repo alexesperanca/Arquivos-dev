@@ -1,18 +1,16 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MainMenu from './components/MainMenu';
 import { Layout, Affix, ConfigProvider } from 'antd';
-import styles from './App.module.css';
 import navigation from './json/navigation.json';
 import Nutrient from './components/Nutrients/Nutrient';
 import Disease from './components/Disease';
 import Home from './components/Home';
-import ChatBot from './components/ChatBot';
-import { Footer } from 'antd/es/layout/layout';
+import NutriBot from './components/NutriBot';
 
-const { Header, Content, Sider } = Layout;
+const { Content } = Layout;
 
 const components = {
-  ChatBot: ChatBot,
+  NutriBot: NutriBot,
   Nutrient: Nutrient,
   Disease: Disease,
   Home: Home,

@@ -1,7 +1,6 @@
-import { Card, Col, Row, Typography } from 'antd';
+import { Card, Typography } from 'antd';
 import styles from './Home.module.css';
 import Diagram from './Diagram';
-import { PropertySafetyFilled, RightOutlined } from '@ant-design/icons';
 import diagram from '../json/diagram.json';
 
 const { Text } = Typography;

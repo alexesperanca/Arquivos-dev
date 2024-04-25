@@ -4,6 +4,7 @@
     "initTopic": "topic/init",
     "qa": "qa",
     "topicDetails": "topic/details",
-    "topics": "topic/all"
+    "topics": "topic/all",
+    "chatHistory": "topic/chat"
   }
 }

@@ -7,7 +7,7 @@ const API_BASE_URL = config.apiUrl;
  * Method to call the POST method that stats the topic and creates the openAI singleton for the respective details.
  * @param {String} topic Topic to search for.
  * @param {Array} years Years of searching.
- * @param {Number} userId user Id.
+ * @param {Number | null} userId user Id.
  * @param {Boolean} globalSearch If we are search all the pages or only in scientific magazines.
  * @returns Data of the request with the user and topic ID.
  */
@@ -20,11 +20,7 @@ export const initTopicRequest = async (topic, years, userId, globalSearch) => {
     globalSearch: globalSearch,
   };
   try {
-    console.log('Start Init Topic');
     const response = await axios.post(url, body);
-    // FIXME: Not sure if the make_response function creates the "data" access automatically
-    console.log('Init Topic Response:');
-    console.log(response);
     return response.data;
   } catch (error) {
     console.error('Error starting topic:', error);
@@ -64,15 +60,9 @@ export const getAnswer = async (userId, topicId, question) => {
  * @returns Response with the topics details.
  */
 export const getTopics = async (userId) => {
-  const url = API_BASE_URL + config.endpoints.qa;
-  const body = {
-    userId: userId,
-  };
+  const url = API_BASE_URL + config.endpoints.topics + '/' + userId;
   try {
-    console.log('Start Topics Request');
-    const response = await axios.get(url, body);
-    console.log('Get Topics Response:');
-    console.log(response);
+    const response = await axios.get(url);
     return response.data;
   } catch (error) {
     console.error('Error fetching the answer:', error);
@@ -100,6 +90,24 @@ export const getTopicDetails = async (userId, topicId) => {
     return response.data;
   } catch (error) {
     console.error('Error fetching the topic details:', error);
+    throw error;
+  }
+};
+
+/**
+ * Method to retrieve the topics instantiated by the user.
+ * @param {Number} userId User ID.
+ * @param {Number} topicId Topic ID.
+ * @returns Response with the topics details.
+ */
+export const getChatHistory = async (userId, topicId) => {
+  const url = API_BASE_URL + config.endpoints.chatHistory + '/' + userId + '/' + topicId;
+  try {
+    const response = await axios.get(url);
+    console.log(response);
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching the answer:', error);
     throw error;
   }
 };

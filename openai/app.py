@@ -1,11 +1,14 @@
 import yaml, logging
 from flask import Flask, request, make_response
+from flask_cors import CORS, cross_origin
 from utils.data_mining import website_data
 from utils import common
 from utils.user import User
 
 logging.basicConfig(filename="error.log", level=logging.ERROR)
 app = Flask("Q&A Arquivos")
+cors = CORS(app)
+app.config["CORS_HEADERS"] = "Content-Type"
 yaml_data = yaml.safe_load(open("config.yaml", "r"))
 NO_DATA_RESPONSE = {
     "response": "No data obtained from the Arquivo API. Please try another topic or change the input parameters.",
@@ -16,6 +19,7 @@ users = {}
 
 # TODO: IDEA TO REDUCE ARQUIVOS REQUESTS: Verify the topic in all the users and not only on its own
 @app.post("/openai/topic/init")
+@cross_origin()
 def topic():
     data = request.get_json()
     user_id = data["userId"]
@@ -49,7 +53,6 @@ def topic():
         users[user_id] = user_obj
     return make_response(
         {
-            "response": "Success",
             "topicId": user_obj.get_topic_id(),
             "userId": user_id,
         },
@@ -58,21 +61,30 @@ def topic():
 
 
 @app.get("/openai/qa")
+@cross_origin()
 def openai():
     data = request.get_json()
     user_obj = users[data["userId"]]
     answer = user_obj.question(data["topicId"], data["question"])
-    return make_response({"response": "Success", "answer": answer}, 200)
+    return make_response({"answer": answer}, 200)
 
 
-@app.get("/openai/topic/all/<userId>")
+@app.get("/openai/topic/all/<user_id>")
+@cross_origin()
 def get_topics(user_id):
+    if user_id == "null":
+        return make_response([], 200)
+    user_id = int(user_id)
     user_obj = users[user_id]
-    topics = {key: value["topic"] for key, value in user_obj.get_chat_history().items()}
-    return make_response({"response": "Success", "data": topics}, 200)
+    topics = [
+        {"id": key, "label": value["topic"]}
+        for key, value in user_obj.get_chat_history().items()
+    ]
+    return make_response({"data": topics}, 200)
 
 
 @app.get("/openai/topic/details")
+@cross_origin()
 def topic_details():
     data = request.get_json()
     user_obj = users[data["userId"]]
@@ -84,7 +96,24 @@ def topic_details():
     return make_response(response, 200)
 
 
+@app.get("/openai/topic/chat/<user_id>/<topic_id>")
+@cross_origin()
+def get_chat_history(user_id, topic_id):
+    user_id, topic_id = (int(user_id), int(topic_id))
+    if not user_id or not topic_id:
+        return make_response([], 200)
+    user_obj = users[user_id]
+    topic_details = user_obj.get_topic(topic_id)
+    topic_history = topic_details["openai"].get_historic()
+    response = []
+    for entry in topic_history:
+        response.append({"text": entry["question"], "sender": "user"})
+        response.append({"text": entry["answer_obj"], "sender": "bot"})
+    return make_response(response, 200)
+
+
 @app.post("/openai/logout")
+@cross_origin()
 def logout():
     pass
 

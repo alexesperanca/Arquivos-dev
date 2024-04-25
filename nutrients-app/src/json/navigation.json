@@ -183,9 +183,9 @@
         ]
     },
     {
-        "label": "ChatBot",
-        "key": "/chatbot",
-        "component": "ChatBot",
+        "label": "NutriBot",
+        "key": "/nutribot",
+        "component": "NutriBot",
         "parent": true,
         "route": true
     }
