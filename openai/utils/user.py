@@ -6,19 +6,24 @@ class User:
     Here, a SingleOpenAI object is instantiated at each new topic inputted.
     """
 
-    def __init__(self, user_id: int, topic: str, files: dict):
+    def __init__(self, user_id: int, topic: str, files: dict, years: list):
         """Class initialization defining the status, files, and chat history of the user.
 
         Args:
             user_id (int): User ID.
             topic (str): Topic initialized.
             files (dict): Files extracted from the topic.
+            years (list): Years interval for the files retrieval query.
         """
         self.id = user_id
         self.topic_id = 1
         self.status = "Active"
         self.chat_history = {
-            self.topic_id: {"topic": topic, "openai": SingleOpenAi(topic, files)}
+            self.topic_id: {
+                "topic": topic,
+                "openai": SingleOpenAi(topic, files),
+                "years": years,
+            }
         }
 
     def __str__(self) -> str:
@@ -48,17 +53,19 @@ class User:
         """
         return self.chat_history[topic_id]
 
-    def add_new_topic(self, topic: str, files: dict):
+    def add_new_topic(self, topic: str, files: dict, years: list):
         """Creation of a new topic from the user.
 
         Args:
             topic (str): New topic.
             files (dict): Files obtained from the new topic.
+            years (list): Years interval for the files retrieval query.
         """
         self.topic_id += 1
         self.chat_history[self.topic_id] = {
             "topic": topic,
             "openai": SingleOpenAi(topic, files),
+            "years": years,
         }
 
     def verify_topic_exists(self, topic: str) -> bool:

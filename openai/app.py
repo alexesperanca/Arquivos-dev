@@ -24,7 +24,7 @@ def topic():
     data = request.get_json()
     user_id = data["userId"]
     if user_id:
-        user_obj = users[user_id]
+        user_obj = users[int(user_id)]
         if user_obj.verify_topic_exists(data["topic"]):
             make_response(
                 {"response": "Topic already exists, please use the chat history!"}, 409
@@ -35,6 +35,7 @@ def topic():
                 website_data(
                     data["topic"], yaml_data, data["years"], data["globalSearch"], 2
                 ),
+                data["years"],
             )
         except ValueError:
             return make_response(NO_DATA_RESPONSE, 204)
@@ -47,6 +48,7 @@ def topic():
                 website_data(
                     data["topic"], yaml_data, data["years"], data["globalSearch"], 2
                 ),
+                data["years"],
             )
         except ValueError:
             return make_response(NO_DATA_RESPONSE, 204)
@@ -80,7 +82,7 @@ def get_topics(user_id):
         {"id": key, "label": value["topic"]}
         for key, value in user_obj.get_chat_history().items()
     ]
-    return make_response({"data": topics}, 200)
+    return make_response(topics, 200)
 
 
 @app.get("/openai/topic/details")
@@ -96,20 +98,21 @@ def topic_details():
     return make_response(response, 200)
 
 
-@app.get("/openai/topic/chat/<user_id>/<topic_id>")
+@app.get("/openai/topic/chat")
 @cross_origin()
-def get_chat_history(user_id, topic_id):
-    user_id, topic_id = (int(user_id), int(topic_id))
+def get_chat_history():
+    args = request.args.to_dict()
+    user_id, topic_id = (int(args["userId"]), int(args["topicId"]))
     if not user_id or not topic_id:
-        return make_response([], 200)
+        return make_response({"chat": [], "years": []}, 200)
     user_obj = users[user_id]
     topic_details = user_obj.get_topic(topic_id)
     topic_history = topic_details["openai"].get_historic()
-    response = []
+    chat_messages = []
     for entry in topic_history:
-        response.append({"text": entry["question"], "sender": "user"})
-        response.append({"text": entry["answer_obj"], "sender": "bot"})
-    return make_response(response, 200)
+        chat_messages.append({"text": entry["question"], "sender": "user"})
+        chat_messages.append({"text": entry["answer_obj"], "sender": "bot"})
+    return make_response({"chat": chat_messages, "years": topic_details["years"]}, 200)
 
 
 @app.post("/openai/logout")

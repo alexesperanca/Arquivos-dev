@@ -101,10 +101,9 @@ export const getTopicDetails = async (userId, topicId) => {
  * @returns Response with the topics details.
  */
 export const getChatHistory = async (userId, topicId) => {
-  const url = API_BASE_URL + config.endpoints.chatHistory + '/' + userId + '/' + topicId;
+  const url = API_BASE_URL + config.endpoints.chatHistory + '?userId=' + userId + '&topicId=' + topicId;
   try {
     const response = await axios.get(url);
-    console.log(response);
     return response.data;
   } catch (error) {
     console.error('Error fetching the answer:', error);
