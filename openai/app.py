@@ -156,10 +156,31 @@ def verify_if_user_valid(user_id: str):
     return make_response({}, 200)
 
 
-@app.post("/openai/logout")
+@app.post("/openai/topic/remove")
 @cross_origin()
-def logout():
-    pass
+def remove_topic():
+    data = request.args.to_dict()
+    user_id, topic_id = (int(data["userId"]), int(data["topicId"]))
+    user_obj = users.get(user_id, None)
+    user_obj.remove_topic_id(topic_id)
+    return make_response({}, 200)
+
+
+@app.post("/openai/logout/<user_id>")
+@cross_origin()
+def logout(user_id: str):
+    if not user_id and int(user_id) not in users.keys():
+        return make_response(
+            {
+                "response": "User ID does not exist.",
+            },
+            204,
+        )
+    del users[int(user_id)]
+    return make_response(
+        {"response": "User logged out!"},
+        200,
+    )
 
 
 if __name__ == "__main__":

@@ -122,3 +122,32 @@ export const verifyUser = async (userId) => {
     throw error;
   }
 };
+
+/**
+ * Method to remove a topic from the user database.
+ * @param {Number} userId User ID.
+ * @param {Number} topicId Topic ID.
+ */
+export const removeTopic = async (userId, topicId) => {
+  const url = API_BASE_URL + config.endpoints.removeTopic + '?userId=' + userId + '&topicId=' + topicId;
+  try {
+    await axios.post(url);
+  } catch (error) {
+    throw error;
+  }
+};
+
+/**
+ * Method to remove a topic from the user database.
+ * @param {Number} userId User ID.
+ */
+export const logout = async (userId) => {
+  const url = API_BASE_URL + config.endpoints.logoutUser + '/' + userId;
+  try {
+    await axios.post(url);
+    localStorage.removeItem('userId');
+    window.location.reload();
+  } catch (error) {
+    throw error;
+  }
+};

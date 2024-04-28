@@ -99,3 +99,11 @@ class User:
             int: Topic ID.
         """
         return self.topic_id
+
+    def remove_topic_id(self, topic_id: int):
+        """Method to remove a specific topic ID.
+
+        Args:
+            topic_id (int): Topic ID to remove.
+        """
+        del self.chat_history[topic_id]

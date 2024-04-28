@@ -7,6 +7,7 @@ import {
   getChatHistory,
   verifyUser,
   getTopicDocuments,
+  removeTopic,
 } from '../services/NutriBotServices';
 import { TinyColor } from '@ctrl/tinycolor';
 import {
@@ -23,9 +24,10 @@ import {
   ConfigProvider,
   Empty,
   Spin,
+  Tooltip,
 } from 'antd';
 import React, { useState, useEffect, useRef } from 'react';
-import { PlusCircleOutlined, SendOutlined } from '@ant-design/icons';
+import { PlusCircleOutlined, SendOutlined, CloseCircleOutlined } from '@ant-design/icons';
 import textData from '../json/text.json';
 import dayjs from 'dayjs';
 import { MessageList } from 'react-chat-elements';
@@ -54,7 +56,7 @@ const NutriBot = () => {
   // ----------------------------------
 
   let messageListReferance = React.createRef();
-  const { formModalTitle, insertTextPlaceholder, noApiDataMessage } = textData.pages.NutriBot.text;
+  const { formModalTitle, insertTextPlaceholder, noApiDataMessage, removeTopicText } = textData.pages.NutriBot.text;
   const {
     topicLabel,
     globalSearchLabel,
@@ -63,6 +65,8 @@ const NutriBot = () => {
     startButtonLabel,
     pleaseInsertLabel,
     seeExtractedPagesLabel,
+    confirmRemoveTopicLabel,
+    confirmButtonLabel,
   } = textData.pages.NutriBot.label;
 
   // ----------------------------------
@@ -127,6 +131,56 @@ const NutriBot = () => {
   };
 
   // ----------------------------------
+  // ---------- Remove Topic ----------
+  // ----------------------------------
+
+  const [openRemoveTopicModal, setOpenRemoveTopicModal] = useState(false);
+  const [isRemoveTopicButtonDisabled, setIsRemoveTopicButtonDisabled] = useState(true);
+
+  /**
+   * Method to load the documents obtained to construct the OpenAI to the respective topic.
+   */
+  const showRemoveTopicModal = () => {
+    setOpenRemoveTopicModal(true);
+  };
+
+  const handleRemoveTopicModalCancel = () => {
+    setOpenRemoveTopicModal(false);
+  };
+
+  /**
+   * Method to confirm the removal of a topic.
+   */
+  const confirmRemoveTopicAction = () => {
+    setSubmitButtonDisabled(true);
+    setIsRemoveTopicButtonDisabled(true);
+    setIsDocumentsButtonDisabled(true);
+    removeTopic(userId, currentTopicId).then(() => {
+      const newTopics = topics.filter((obj) => {
+        return obj.id !== currentTopicId;
+      });
+      setTopics(newTopics);
+
+      if (!newTopics.length) {
+        setCurrentTopic(0);
+        setInputTopicTitle('');
+        setInputDateRange([]);
+        showFormModal();
+        return;
+      }
+
+      const selectedTopic = newTopics[newTopics.length - 1];
+      setCurrentTopic(selectedTopic.id);
+      setInputTopicTitle(selectedTopic.label);
+      setInputDateRange(selectedTopic.years);
+      setSubmitButtonDisabled(false);
+      setIsRemoveTopicButtonDisabled(false);
+      setIsDocumentsButtonDisabled(false);
+    });
+    handleRemoveTopicModalCancel();
+  };
+
+  // ----------------------------------
   // -------- Modal/Form Func ---------
   // ----------------------------------
 
@@ -180,8 +234,13 @@ const NutriBot = () => {
     } else if (response.status === 204) apiErrorMessage();
 
     setSubmitButtonDisabled(false);
+    setIsRemoveTopicButtonDisabled(false);
     setIsDocumentsButtonDisabled(false);
     setConfirmLoading(false);
+    // FIXME: Set Form values to initial not working
+    setTopicValue('');
+    setYearsRangeArray([]);
+    setGlobalSearch(false);
   };
 
   const onSwitcherChange = (checked) => {
@@ -218,6 +277,7 @@ const NutriBot = () => {
       setInputTopicTitle(selectedTopic.label);
       setInputDateRange(selectedTopic.years);
       setSubmitButtonDisabled(false);
+      setIsRemoveTopicButtonDisabled(false);
       setIsDocumentsButtonDisabled(false);
     }
     getUserTopics();
@@ -357,6 +417,15 @@ const NutriBot = () => {
                   backgroundColor: 'white',
                 }}></Content>
               <Sider theme="light">
+                <Tooltip title={confirmRemoveTopicLabel}>
+                  <Button
+                    type="primary"
+                    danger
+                    onClick={showRemoveTopicModal}
+                    icon={<CloseCircleOutlined />}
+                    disabled={isRemoveTopicButtonDisabled}
+                    style={{ position: 'absolute', right: '0%', bottom: '90%' }}></Button>
+                </Tooltip>
                 <ConfigProvider
                   theme={{
                     components: {
@@ -460,6 +529,24 @@ const NutriBot = () => {
           {!isDocumentsLoading && documents.length === 0 && <Empty />}
           {!isDocumentsLoading && documents.length > 0 && <ImageCarousel images={documents} />}
         </div>
+      </Modal>
+      <Modal
+        title={confirmRemoveTopicLabel}
+        open={openRemoveTopicModal}
+        centered
+        onCancel={handleRemoveTopicModalCancel}
+        width={'40%'}
+        footer={[
+          <Button key="back" onClick={handleRemoveTopicModalCancel}>
+            {cancelButtonLabel}
+          </Button>,
+          <Button key="submit" type="primary" loading={confirmLoading} onClick={confirmRemoveTopicAction}>
+            {confirmButtonLabel}
+          </Button>,
+        ]}>
+        <Title style={{ paddingBottom: '10px' }} level={5}>
+          {removeTopicText}
+        </Title>
       </Modal>
     </>
   );

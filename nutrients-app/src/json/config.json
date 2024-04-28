@@ -6,6 +6,8 @@
     "topicDocuments": "topic/documents",
     "topics": "topic/all",
     "chatHistory": "topic/chat",
-    "userValidation": "user/validation"
+    "userValidation": "user/validation",
+    "removeTopic": "topic/remove",
+    "logoutUser": "logout"
   }
 }
