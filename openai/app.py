@@ -1,4 +1,4 @@
-import yaml, logging, json
+import yaml, logging
 from flask import Flask, request, make_response
 from flask_cors import CORS, cross_origin
 from utils.data_mining import website_data
@@ -184,4 +184,4 @@ def logout(user_id: str):
 
 
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)
