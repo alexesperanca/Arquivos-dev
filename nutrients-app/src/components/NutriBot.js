@@ -213,7 +213,6 @@ const NutriBot = () => {
     setConfirmLoading(true);
     let response;
     try {
-      console.info('Start a new topic for user', userId);
       response = await initTopicRequest(topicValue, yearsRangeArray, userId, globalSearchBool);
     } catch (error) {
       window.location.reload();
@@ -258,7 +257,6 @@ const NutriBot = () => {
     async function getUserTopics() {
       let data;
       try {
-        console.info('Getting User Data for ID ' + userId);
         data = await getTopics(userId);
       } catch (error) {
         console.error(error);
@@ -294,7 +292,6 @@ const NutriBot = () => {
   useEffect(() => {
     async function getTopicChat() {
       let data;
-      console.info('Getting Topic Chat for ID ' + currentTopicId);
       try {
         data = await getChatHistory(userId, currentTopicId);
       } catch (error) {

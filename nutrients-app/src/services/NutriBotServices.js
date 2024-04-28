@@ -23,8 +23,6 @@ export const initTopicRequest = async (topic, years, userId, globalSearch) => {
     const response = await axios.post(url, body);
     return response;
   } catch (error) {
-    console.log('Error fetching the answer');
-    console.log(error);
     throw error;
   }
 };
