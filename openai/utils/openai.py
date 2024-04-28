@@ -1,13 +1,25 @@
-import os
+import os, datetime
 from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
 from langchain.text_splitter import CharacterTextSplitter
 from langchain.chains import RetrievalQA
-from langchain_openai import OpenAI
+from langchain_openai import ChatOpenAI
+from utils.common import get_content_arquivos
+from langchain_core.prompts.prompt import PromptTemplate
+
 
 load_dotenv()
 os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
+
+PROMPT_TEMPLATE = """
+Se tu não sabes a resposta, apenas diz que não sabes.
+Não tentes inventar uma resposta.
+{context}
+
+Pergunta: {question}
+Resposta:
+"""
 
 
 class SingleOpenAi:
@@ -24,7 +36,7 @@ class SingleOpenAi:
         """
         self.topic = topic
         self.files = files
-        self.texts = [value for _, value in files.items()]
+        self.texts = get_content_arquivos(files)
         self.qa_chain = None
         self.historic = []
         self.__init_openai()
@@ -43,12 +55,20 @@ class SingleOpenAi:
             embedding=OpenAIEmbeddings(),
         )
         vectordb.persist()
+        prompt = PromptTemplate(
+            template=PROMPT_TEMPLATE,
+            input_variables=[
+                "context",
+                "question",
+            ],
+        )
 
         # Execute the question
         self.qa_chain = RetrievalQA.from_chain_type(
-            llm=OpenAI(),
+            llm=ChatOpenAI(temperature=0, model_name="gpt-3.5-turbo"),
             retriever=vectordb.as_retriever(search_kwargs={"k": 7}),
             return_source_documents=True,
+            chain_type_kwargs={"prompt": prompt},
         )
 
     def question(self, question: str) -> str:
@@ -61,7 +81,13 @@ class SingleOpenAi:
             str: OpenAI answer to the question.
         """
         result = self.qa_chain.invoke({"query": question})
-        self.historic.append({"question": question, "answer_obj": result})
+        self.historic.append(
+            {
+                "question": question,
+                "answer_obj": result["result"],
+                "date": datetime.datetime.now(),
+            }
+        )
         return result["result"]
 
     def get_historic(self) -> list[dict]:
@@ -78,4 +104,4 @@ class SingleOpenAi:
         Returns:
             tuple: Files url.
         """
-        return tuple(self.files.keys())
+        return self.files

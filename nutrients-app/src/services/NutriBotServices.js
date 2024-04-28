@@ -21,9 +21,10 @@ export const initTopicRequest = async (topic, years, userId, globalSearch) => {
   };
   try {
     const response = await axios.post(url, body);
-    return response.data;
+    return response;
   } catch (error) {
-    console.error('Error starting topic:', error);
+    console.log('Error fetching the answer');
+    console.log(error);
     throw error;
   }
 };
@@ -38,18 +39,16 @@ export const initTopicRequest = async (topic, years, userId, globalSearch) => {
 export const getAnswer = async (userId, topicId, question) => {
   const url = API_BASE_URL + config.endpoints.qa;
   const body = {
-    userId: userId,
-    topicId: topicId,
-    question: question,
+    params: {
+      userId: userId,
+      topicId: topicId,
+      question: question,
+    },
   };
   try {
-    console.log('Start Answer Request');
     const response = await axios.get(url, body);
-    console.log('Get Answer Response:');
-    console.log(response);
     return response.data;
   } catch (error) {
-    console.error('Error fetching the answer:', error);
     throw error;
   }
 };
@@ -65,31 +64,28 @@ export const getTopics = async (userId) => {
     const response = await axios.get(url);
     return response.data;
   } catch (error) {
-    console.error('Error fetching the answer:', error);
     throw error;
   }
 };
 
 /**
- * Method to retrieve the details used for the topic OpenAI Singleton construction.
+ * Method to retrieve the documents used for the topic OpenAI Singleton construction.
  * @param {Number} userId User ID.
  * @param {Number} topicId Topic ID.
- * @returns Topic details, including the files used for its analysis.
+ * @returns Topic documents.
  */
-export const getTopicDetails = async (userId, topicId) => {
-  const url = API_BASE_URL + config.endpoints.topicDetails;
+export const getTopicDocuments = async (userId, topicId) => {
+  const url = API_BASE_URL + config.endpoints.topicDocuments;
   const body = {
-    userId: userId,
-    topicId: topicId,
+    params: {
+      userId: userId,
+      topicId: topicId,
+    },
   };
   try {
-    console.log('Start Topic Details Request');
     const response = await axios.get(url, body);
-    console.log('Get Topic Details Response:');
-    console.log(response);
     return response.data;
   } catch (error) {
-    console.error('Error fetching the topic details:', error);
     throw error;
   }
 };
@@ -106,7 +102,23 @@ export const getChatHistory = async (userId, topicId) => {
     const response = await axios.get(url);
     return response.data;
   } catch (error) {
-    console.error('Error fetching the answer:', error);
+    throw error;
+  }
+};
+
+/**
+ * Method to verify if an user is valid.
+ * @param {Number} userId User ID.
+ */
+export const verifyUser = async (userId) => {
+  const url = API_BASE_URL + config.endpoints.userValidation + '/' + userId;
+  try {
+    await axios.post(url);
+  } catch (error) {
+    if (error.response.status === 410) {
+      localStorage.removeItem('userId');
+      window.location.reload();
+    }
     throw error;
   }
 };

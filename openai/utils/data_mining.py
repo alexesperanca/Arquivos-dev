@@ -1,7 +1,6 @@
 import json
 from urllib.request import urlopen
 import urllib.parse
-from utils.common import get_content_arquivos
 
 
 def website_data(
@@ -26,7 +25,7 @@ def website_data(
     website = "" if global_search else yaml_data["articles_url"]
     keyword = format_keyword(keyword)
     files = response_api(yaml_data["api_url_text"], keyword, website, ret_max, years)
-    return get_content_arquivos(files)
+    return files
 
 
 def response_api(
@@ -42,7 +41,7 @@ def response_api(
         years (list): Years to specify the analysis from.
 
     Returns:
-        str: File directory saved.
+        dict: API files.
     """
     try:
         # Construct the general url
@@ -61,11 +60,7 @@ def response_api(
         url_divided = url.split(keyword)
         new_url = url_divided[0] + query + url_divided[1]
         response = urlopen(new_url)
-
-    # Read Response Data to dictionary
-    data_json = json.loads(response.read().decode("utf-8"))
-    final_data = json.dumps(data_json, indent=4)
-    return str(final_data)
+    return json.loads(response.read().decode("utf-8"))
 
 
 def format_keyword(keyword: str) -> str:

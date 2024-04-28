@@ -1,2 +1,4 @@
 api_url_text: "http://arquivo.pt/textsearch"
 articles_url: "https://revistas.rcaap.pt/"
+startChatMessage: "Eu sou o teu assistente NutriBot, em que posso ajudar?"
+noApiData: "Sem dados obtidos da API Arquivo. Por favor tente outro tópico ou mude os parâmetros inseridos."

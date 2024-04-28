@@ -51,7 +51,7 @@ class User:
         Returns:
             dict: Return the topic string inputted and the OpenAI object contructed.
         """
-        return self.chat_history[topic_id]
+        return self.chat_history.get(topic_id, None)
 
     def add_new_topic(self, topic: str, files: dict, years: list):
         """Creation of a new topic from the user.

@@ -36,7 +36,6 @@ const LinkList = (props) => {
             }
 
             resultArray[chunkIndex].push(item);
-
             return resultArray;
           }, [])
         );

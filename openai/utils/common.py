@@ -16,23 +16,22 @@ def get_new_user_id(user_ids: list) -> int:
     return max_id + 1
 
 
-def get_content_arquivos(response: str) -> dict:
+def get_content_arquivos(response: dict) -> dict:
     """Get the content of all the files returned from the Arquivos API response.
 
     Args:
-        response (str): Arquivos API response.
+        response (dict): Arquivos API response.
 
     Returns:
-        dict: Dictionary with each website and text content.
+        list: List of text content.
     """
-    response_dict = json.loads(response)
-    res = {}
-    for value in response_dict["response_items"]:
+    res = []
+    for value in response["response_items"]:
         content = requests.get(value["linkToExtractedText"])
         time.sleep(0.2)
         text_content = str(content.content.decode("utf-8"))
-        res[(value["title"], value["linkToArchive"])] = text_content
+        res.append(text_content)
 
-    if len(res.keys()) == 0:
+    if len(res) == 0:
         raise ValueError("No data obtained from the Arquivo API.")
     return res
