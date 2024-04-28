@@ -1,5 +1,5 @@
 {
-  "apiUrl": "http://localhost:8080/openai/",
+  "apiUrl": "https://arquivos-openai-service.vercel.app/",
   "endpoints": {
     "initTopic": "topic/init",
     "qa": "qa",
