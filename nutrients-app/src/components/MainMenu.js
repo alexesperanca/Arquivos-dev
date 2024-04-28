@@ -36,7 +36,7 @@ const MainMenu = () => {
           className={styles.menu}
           selectedKeys={[useLocation().pathname]}
           items={items} />
-        <img src='logo-small.png' style={{height:'100%'}}/>
+        <img src='logo-small.png' style={{height:'100px'}}/>
       </Flex>
     </>
   );
