@@ -1,6 +1,14 @@
 import axios from 'axios';
-import config from '../json/config.json';
 
+let config;
+await fetch('data/nutribot/config.json')
+  .then((response) => response.json())
+  .then((json) => {
+    config = json;
+  })
+  .catch((error) => {
+    console.log('fetch data failed', error);
+  });
 const API_BASE_URL = config.apiUrl;
 
 /**

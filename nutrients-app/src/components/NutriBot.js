@@ -28,7 +28,6 @@ import {
 } from 'antd';
 import React, { useState, useEffect, useRef } from 'react';
 import { PlusCircleOutlined, SendOutlined, CloseCircleOutlined } from '@ant-design/icons';
-import textData from '../json/text.json';
 import dayjs from 'dayjs';
 import { MessageList } from 'react-chat-elements';
 import ImageCarousel from './ImageCarousel';
@@ -40,6 +39,39 @@ const { RangePicker } = DatePicker;
 const { Sider, Content, Header } = Layout;
 const { TextArea } = Input;
 
+let formModalTitle,
+  insertTextPlaceholder,
+  noApiDataMessage,
+  removeTopicText,
+  topicLabel,
+  globalSearchLabel,
+  rangePickerLabel,
+  cancelButtonLabel,
+  startButtonLabel,
+  pleaseInsertLabel,
+  seeExtractedPagesLabel,
+  confirmRemoveTopicLabel,
+  confirmButtonLabel;
+await fetch('data/nutribot/text.json')
+  .then((response) => response.json())
+  .then((json) => {
+    ({ formModalTitle, insertTextPlaceholder, noApiDataMessage, removeTopicText } = json.pages.NutriBot.text);
+    ({
+      topicLabel,
+      globalSearchLabel,
+      rangePickerLabel,
+      cancelButtonLabel,
+      startButtonLabel,
+      pleaseInsertLabel,
+      seeExtractedPagesLabel,
+      confirmRemoveTopicLabel,
+      confirmButtonLabel,
+    } = json.pages.NutriBot.label);
+  })
+  .catch((error) => {
+    console.log('fetch data failed', error);
+  });
+
 const NutriBot = () => {
   const [topics, setTopics] = useState([]);
   const [currentTopicId, setCurrentTopic] = useState(0);
@@ -50,24 +82,7 @@ const NutriBot = () => {
   const [isSubmitButtonDisabled, setSubmitButtonDisabled] = useState(true);
   const [messageApi, contextHolder] = message.useMessage();
   const messagesEndRef = useRef(null);
-
-  // ----------------------------------
-  // -------- Define Variable ---------
-  // ----------------------------------
-
   let messageListReferance = React.createRef();
-  const { formModalTitle, insertTextPlaceholder, noApiDataMessage, removeTopicText } = textData.pages.NutriBot.text;
-  const {
-    topicLabel,
-    globalSearchLabel,
-    rangePickerLabel,
-    cancelButtonLabel,
-    startButtonLabel,
-    pleaseInsertLabel,
-    seeExtractedPagesLabel,
-    confirmRemoveTopicLabel,
-    confirmButtonLabel,
-  } = textData.pages.NutriBot.label;
 
   // ----------------------------------
   // ---------- Verify User -----------
