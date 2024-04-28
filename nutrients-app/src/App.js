@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import MainMenu from './components/MainMenu';
 import { Layout, Affix, ConfigProvider } from 'antd';
 import navigation from './json/navigation.json';
@@ -17,6 +17,7 @@ const components = {
 };
 
 function App() {
+  
   const getRoutes = (entries = navigation) => {
     let routes = [];
 
@@ -40,7 +41,7 @@ function App() {
         token: {
           colorPrimary: '#fff',
           colorBorderSecondary: '#ffe7d6',
-          colorBgContainer: '#05460d',
+          colorBgContainer: 'transparent',
           fontFamily: 'Helvetica',
           colorBgLayout: 'transparent',
           colorText: '#fff',
@@ -53,11 +54,10 @@ function App() {
         components: {
           Menu: {
             popupBg: '#05460d',
-            itemPaddingInline: '30px',
-            groupTitleFontSize: 
+            itemPaddingInline: '0px 30px',
           },
           Collapse: {
-            headerBg: '#05460d'
+            headerBg: 'transparent'
           }
         }
       }}>

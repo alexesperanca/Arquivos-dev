@@ -4,7 +4,8 @@
         "key": "/",
         "component": "Home",
         "parent": true,
-        "route": true
+        "route": true,
+        "bgColor": "#05460d"
     },
     {
         "label": "Nutrientes",
@@ -18,7 +19,8 @@
                 "customWikiPt": "Ácido fólico",
                 "customWikiEn": "Folate",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Cálcio",
@@ -26,7 +28,8 @@
                 "customWikiPt": "Cálcio",
                 "customWikiEn": "Calcium",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Ferro",
@@ -34,7 +37,8 @@
                 "customWikiPt": "Ferro",
                 "customWikiEn": "Iron",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Iodo",
@@ -42,7 +46,8 @@
                 "customWikiPt": "Iodo",
                 "customWikiEn": "Iodine",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Magnésio",
@@ -50,7 +55,8 @@
                 "customWikiPt": "Magnésio",
                 "customWikiEn": "Magnesium",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Selênio",
@@ -58,7 +64,8 @@
                 "customWikiPt": "Selênio",
                 "customWikiEn": "Selenium",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Vitamina A",
@@ -66,7 +73,8 @@
                 "customWikiPt": "Vitamina A",
                 "customWikiEn": "Vitamin A",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Vitamina B12",
@@ -74,7 +82,8 @@
                 "customWikiPt": "Vitamina B12",
                 "customWikiEn": "Vitamin B12",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Vitamina C",
@@ -82,7 +91,8 @@
                 "customWikiPt": "Vitamina C",
                 "customWikiEn": "Vitamin C",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Vitamina D",
@@ -90,7 +100,8 @@
                 "customWikiPt": "Vitamina D",
                 "customWikiEn": "Vitamin D",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Vitamina E",
@@ -98,7 +109,8 @@
                 "customWikiPt": "Vitamina E",
                 "customWikiEn": "Vitamin E",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             },
             {
                 "label": "Zinco",
@@ -106,7 +118,8 @@
                 "customWikiPt": "Zinco",
                 "customWikiEn": "Zinc",
                 "component": "Nutrient",
-                "route": true
+                "route": true,
+                "bgColor": "#775a25"
             }
         ]
     },
@@ -122,7 +135,8 @@
                 "customWikiPt": "Anemia",
                 "customWikiEn": "Anemia",
                 "component": "Disease",
-                "route": true
+                "route": true,
+                "bgColor": "#bc6553"
             },
             {
                 "label": "Beribéri",
@@ -130,7 +144,8 @@
                 "customWikiPt": "Beribéri",
                 "customWikiEn": "Thiamine deficiency",
                 "component": "Disease",
-                "route": true
+                "route": true,
+                "bgColor": "#bc6553"
             },
             {
                 "label": "Bócio",
@@ -138,7 +153,8 @@
                 "customWikiPt": "Bócio",
                 "customWikiEn": "Goiter",
                 "component": "Disease",
-                "route": true
+                "route": true,
+                "bgColor": "#bc6553"
             },
             {
                 "label": "Cancro",
@@ -146,7 +162,8 @@
                 "customWikiPt": "Câncer",
                 "customWikiEn": "Cancer",
                 "component": "Disease",
-                "route": true
+                "route": true,
+                "bgColor": "#bc6553"
             },
             {
                 "label": "Escorbuto",
@@ -154,7 +171,8 @@
                 "customWikiPt": "Escorbuto",
                 "customWikiEn": "Scurvy",
                 "component": "Disease",
-                "route": true
+                "route": true,
+                "bgColor": "#bc6553"
             },
             {
                 "label": "Pelagra",
@@ -162,7 +180,8 @@
                 "customWikiPt": "Pelagra",
                 "customWikiEn": "Pellagra",
                 "component": "Disease",
-                "route": true
+                "route": true,
+                "bgColor": "#bc6553"
             },
             {
                 "label": "Raquitismo",
@@ -170,7 +189,8 @@
                 "customWikiPt": "Raquitismo",
                 "customWikiEn": "Rickets",
                 "component": "Disease",
-                "route": true
+                "route": true,
+                "bgColor": "#bc6553"
             },
             {
                 "label": "Xeroftalmia",
@@ -178,7 +198,8 @@
                 "customWikiPt": "Xeroftalmia",
                 "customWikiEn": "Xerophthalmia",
                 "component": "Disease",
-                "route": true
+                "route": true,
+                "bgColor": "#bc6553"
             }
         ]
     },
@@ -187,6 +208,7 @@
         "key": "/nutribot",
         "component": "NutriBot",
         "parent": true,
-        "route": true
+        "route": true,
+        "bgColor": "#875174"
     }
 ]
