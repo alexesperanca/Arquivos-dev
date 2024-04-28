@@ -237,10 +237,6 @@ const NutriBot = () => {
     setIsRemoveTopicButtonDisabled(false);
     setIsDocumentsButtonDisabled(false);
     setConfirmLoading(false);
-    // FIXME: Set Form values to initial not working
-    setTopicValue('');
-    setYearsRangeArray([]);
-    setGlobalSearch(false);
   };
 
   const onSwitcherChange = (checked) => {
@@ -265,7 +261,9 @@ const NutriBot = () => {
         console.info('Getting User Data for ID ' + userId);
         data = await getTopics(userId);
       } catch (error) {
-        // TODO: define exception for service error
+        console.error(error);
+        showFormModal();
+        return;
       }
       if (!data.length) {
         showFormModal();
@@ -300,7 +298,7 @@ const NutriBot = () => {
       try {
         data = await getChatHistory(userId, currentTopicId);
       } catch (error) {
-        // TODO: define exception for service error
+        console.error(error);
       }
       setMessages(data);
     }
