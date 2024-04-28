@@ -38,12 +38,28 @@ function App() {
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: '#ab8d79',
-          colorPrimaryBg: '#6b705c',
+          colorPrimary: '#fff',
           colorBorderSecondary: '#ffe7d6',
-          colorBgElevated: '#ececec',
-          fontFamily: 'Bahnschrift',
+          colorBgContainer: '#05460d',
+          fontFamily: 'Helvetica',
+          colorBgLayout: 'transparent',
+          colorText: '#fff',
+          fontWeightStrong: '100',
+          colorTextDescription: '#fff',
+          colorTextLightSolid: '##fff',
+          lineWidth: '0',
+          colorPrimaryTextActive: '#fff',
         },
+        components: {
+          Menu: {
+            popupBg: '#05460d',
+            itemPaddingInline: '30px',
+            groupTitleFontSize: 
+          },
+          Collapse: {
+            headerBg: '#05460d'
+          }
+        }
       }}>
       <Router>
         <Layout>

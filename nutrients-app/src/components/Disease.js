@@ -18,7 +18,7 @@ const Disease = (props) => {
   };
 
   return (
-    <div style={{ padding: '2em', backgroundColor: 'white' }}>
+    <div style={{ padding: '2em'}}>
       <Title label={props.label}></Title>
 
       <Row justify="space-between">
@@ -26,8 +26,7 @@ const Disease = (props) => {
           <Description
             style={{ marginBottom: '1em', fontSize: '18px' }}
             label={props.customWikiPt}
-            customWikiEn={props.customWikiEn}
-            className="bg-alt-1"></Description>
+            customWikiEn={props.customWikiEn}></Description>
         </Col>
         <Col span={16}>
           <Collapse

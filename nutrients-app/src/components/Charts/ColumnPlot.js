@@ -16,7 +16,7 @@ const ColumnPlot = (props) => {
     padding: 'auto',
     xField: 'xField',
     yField: 'yField',
-    color: '#ab8d79',
+    color: '#fff',
     tooltip: {
       items: [
         { field: 'xField', alias: props.xFieldLabel },

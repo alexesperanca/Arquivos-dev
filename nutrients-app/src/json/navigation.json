@@ -1,7 +1,7 @@
 [
     {
         "label": "NutriArquivo",
-        "key": "/home",
+        "key": "/",
         "component": "Home",
         "parent": true,
         "route": true

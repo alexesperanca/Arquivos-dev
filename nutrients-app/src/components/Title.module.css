@@ -1,15 +1,8 @@
 .title {
-    color: #9d6a37 !important;
-    text-transform: uppercase;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
-.title:after {
-    content: '';
-    border-top: 2px solid;
-    margin: -10px 0 0 20px;
-    flex: 1 0 20px;
+    border: solid white;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 0;
+    border-right-width: 0;
 }

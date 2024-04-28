@@ -53,7 +53,7 @@ const Description = (props) => {
       style={props.style}
       className={props.className}
       tabList={tabList}
-      tabBarExtraContent={<span style={{ color: 'blue' }}>Fonte: Wikipedia</span>}
+      //tabBarExtraContent={<span style={{ color: 'blue' }}>Fonte: Wikipedia</span>}
       activeTabKey={activeTabKey}
       onTabChange={onLgTabChange}>
       {isLoading ? (

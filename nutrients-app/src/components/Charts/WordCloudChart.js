@@ -16,7 +16,7 @@ const WordCloudChart = (props) => {
     data,
     wordField: 'word',
     weightField: 'value',
-    color: '#ab8d79',
+    color: '#fff',
     wordStyle: {
       fontFamily: 'Verdana',
       fontSize: [24, 80],
