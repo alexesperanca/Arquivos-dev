@@ -13,7 +13,7 @@ const Home = () => {
         </div>
         <Flex gap={'large'}>
           <Col span={12} style={{textAlign: 'justify'}}>
-            <Text style={{ fontSize: '24px'}}>
+            <Text style={{ fontSize: '24px', paddingRight: '20px'}}>
               Os micronutrientes, geralmente subdivididos em vitaminas e minerais, são moléculas absolutamente
               essenciais ao funcionamento dos organismos vivos. Apesar do nome indicar micro, a sua função e importância
               nada têm de pequenas. O nome advém das quantidades necessárias serem menores que os ditos macronutrientes.
@@ -21,7 +21,7 @@ const Home = () => {
               consequências drásticas como doenças severas ou, em casos extremos, à morte.
             </Text>
           </Col>
-          <Col span={12} style={{textAlign: 'justify'}}>
+          <Col span={12} style={{textAlign: 'justify', paddingLeft: '20px'}}>
             <Text style={{ fontSize: '24px' }}>
               O projeto NutriArquivo surgiu de uma parceria entre um investigador em biologia molecular envolvido
               na área da nutrição e de (bio)informáticos com o intuito de esmiuçar o Arquivo.pt de forma a trazer

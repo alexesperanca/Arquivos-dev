@@ -15,7 +15,7 @@
         "children": [
             {
                 "label": "Ácido Fólico",
-                "key": "/ácido-fólico",
+                "key": "/acido-folico",
                 "customWikiPt": "Ácido fólico",
                 "customWikiEn": "Folate",
                 "component": "Nutrient",
@@ -60,7 +60,7 @@
             },
             {
                 "label": "Selênio",
-                "key": "/selênio",
+                "key": "/selenio",
                 "customWikiPt": "Selênio",
                 "customWikiEn": "Selenium",
                 "component": "Nutrient",

@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Flex, Menu } from 'antd';
+import { ConfigProvider, Flex, Menu } from 'antd';
 import styles from "./MainMenu.module.css"
 import navigation from '../json/navigation.json';
 
@@ -29,8 +29,17 @@ const MainMenu = () => {
   const items = getItems(navigation);
 
   return (
-    <>
-      <Flex justify='space-between' align='center'>
+    <ConfigProvider
+    theme={{
+      components: {
+        Menu: {
+          popupBg: document.body.style.backgroundColor,
+          itemActiveBg: document.body.style.backgroundColor,
+          itemSelectedBg: 'inherit',
+        },
+      }
+    }}>
+      <Flex justify='space-between' align='center' className={styles.container} style={{backgroundColor: document.body.style.backgroundColor}}>
         <Menu
           mode="horizontal"
           className={styles.menu}
@@ -38,7 +47,7 @@ const MainMenu = () => {
           items={items} />
         <img src='logo-small.png' style={{height:'100px'}}/>
       </Flex>
-    </>
+    </ConfigProvider>
   );
 };
 

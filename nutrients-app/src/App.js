@@ -41,9 +41,9 @@ function App() {
         token: {
           colorPrimary: '#fff',
           colorBorderSecondary: '#ffe7d6',
-          colorBgContainer: 'transparent',
+          colorBgContainer: 'inherit',
           fontFamily: 'Helvetica',
-          colorBgLayout: 'transparent',
+          colorBgLayout: 'inherit',
           colorText: '#fff',
           fontWeightStrong: '100',
           colorTextDescription: '#fff',
@@ -53,11 +53,11 @@ function App() {
         },
         components: {
           Menu: {
-            popupBg: '#05460d',
+            popupBg: document.body.style.backgroundColor,
             itemPaddingInline: '0px 30px',
           },
           Collapse: {
-            headerBg: 'transparent'
+            headerBg: 'inherit'
           }
         }
       }}>

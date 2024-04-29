@@ -8,6 +8,7 @@ const DiagramNode = (props) => {
   const Icon = icons[props.icon];
   console.log(Icon);
   return (
+    <>
     <Card className={styles.node}>
       <Card.Meta
         title={
@@ -15,8 +16,11 @@ const DiagramNode = (props) => {
             {props.title} 
           </span>
         }
-        description={<span className={styles['node-description']}>{props.description}</span>}></Card.Meta>
+        description={<span className={styles['node-description']}>{props.description}</span>}>
+        </Card.Meta>
+        <p className={styles.dot}>&#x25CF;</p>
     </Card>
+    </>
   );
 };
 
