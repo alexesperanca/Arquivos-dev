@@ -57,7 +57,7 @@ function App() {
         components: {
           Menu: {
             popupBg: document.body.style.backgroundColor,
-            itemPaddingInline: '0px 30px',
+            itemPaddingInline: '0px 50px',
           },
           Collapse: {
             headerBg: 'inherit'
