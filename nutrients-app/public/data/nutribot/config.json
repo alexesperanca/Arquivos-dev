@@ -1,0 +1,13 @@
+{
+  "apiUrl": "https://arquivos-openai-service.vercel.app/openai/",
+  "endpoints": {
+    "initTopic": "topic/init",
+    "qa": "qa",
+    "topicDocuments": "topic/documents",
+    "topics": "topic/all",
+    "chatHistory": "topic/chat",
+    "userValidation": "user/validation",
+    "removeTopic": "topic/remove",
+    "logoutUser": "logout"
+  }
+}

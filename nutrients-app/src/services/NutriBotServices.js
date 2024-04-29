@@ -1,6 +1,14 @@
 import axios from 'axios';
-import config from '../json/config.json';
 
+let config;
+await fetch('data/nutribot/config.json')
+  .then((response) => response.json())
+  .then((json) => {
+    config = json;
+  })
+  .catch((error) => {
+    console.log('fetch data failed', error);
+  });
 const API_BASE_URL = config.apiUrl;
 
 /**
@@ -21,9 +29,8 @@ export const initTopicRequest = async (topic, years, userId, globalSearch) => {
   };
   try {
     const response = await axios.post(url, body);
-    return response.data;
+    return response;
   } catch (error) {
-    console.error('Error starting topic:', error);
     throw error;
   }
 };
@@ -38,18 +45,16 @@ export const initTopicRequest = async (topic, years, userId, globalSearch) => {
 export const getAnswer = async (userId, topicId, question) => {
   const url = API_BASE_URL + config.endpoints.qa;
   const body = {
-    userId: userId,
-    topicId: topicId,
-    question: question,
+    params: {
+      userId: userId,
+      topicId: topicId,
+      question: question,
+    },
   };
   try {
-    console.log('Start Answer Request');
     const response = await axios.get(url, body);
-    console.log('Get Answer Response:');
-    console.log(response);
     return response.data;
   } catch (error) {
-    console.error('Error fetching the answer:', error);
     throw error;
   }
 };
@@ -65,31 +70,28 @@ export const getTopics = async (userId) => {
     const response = await axios.get(url);
     return response.data;
   } catch (error) {
-    console.error('Error fetching the answer:', error);
     throw error;
   }
 };
 
 /**
- * Method to retrieve the details used for the topic OpenAI Singleton construction.
+ * Method to retrieve the documents used for the topic OpenAI Singleton construction.
  * @param {Number} userId User ID.
  * @param {Number} topicId Topic ID.
- * @returns Topic details, including the files used for its analysis.
+ * @returns Topic documents.
  */
-export const getTopicDetails = async (userId, topicId) => {
-  const url = API_BASE_URL + config.endpoints.topicDetails;
+export const getTopicDocuments = async (userId, topicId) => {
+  const url = API_BASE_URL + config.endpoints.topicDocuments;
   const body = {
-    userId: userId,
-    topicId: topicId,
+    params: {
+      userId: userId,
+      topicId: topicId,
+    },
   };
   try {
-    console.log('Start Topic Details Request');
     const response = await axios.get(url, body);
-    console.log('Get Topic Details Response:');
-    console.log(response);
     return response.data;
   } catch (error) {
-    console.error('Error fetching the topic details:', error);
     throw error;
   }
 };
@@ -106,7 +108,52 @@ export const getChatHistory = async (userId, topicId) => {
     const response = await axios.get(url);
     return response.data;
   } catch (error) {
-    console.error('Error fetching the answer:', error);
+    throw error;
+  }
+};
+
+/**
+ * Method to verify if an user is valid.
+ * @param {Number} userId User ID.
+ */
+export const verifyUser = async (userId) => {
+  const url = API_BASE_URL + config.endpoints.userValidation + '/' + userId;
+  try {
+    await axios.post(url);
+  } catch (error) {
+    if (error.response.status === 410) {
+      localStorage.removeItem('userId');
+      window.location.reload();
+    }
+    throw error;
+  }
+};
+
+/**
+ * Method to remove a topic from the user database.
+ * @param {Number} userId User ID.
+ * @param {Number} topicId Topic ID.
+ */
+export const removeTopic = async (userId, topicId) => {
+  const url = API_BASE_URL + config.endpoints.removeTopic + '?userId=' + userId + '&topicId=' + topicId;
+  try {
+    await axios.post(url);
+  } catch (error) {
+    throw error;
+  }
+};
+
+/**
+ * Method to remove a topic from the user database.
+ * @param {Number} userId User ID.
+ */
+export const logout = async (userId) => {
+  const url = API_BASE_URL + config.endpoints.logoutUser + '/' + userId;
+  try {
+    await axios.post(url);
+    localStorage.removeItem('userId');
+    window.location.reload();
+  } catch (error) {
     throw error;
   }
 };

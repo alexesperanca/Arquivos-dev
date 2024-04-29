@@ -6,7 +6,6 @@ import diagram from '../json/diagram.json';
 const { Text } = Typography;
 
 const Home = () => {
-  //FIXME: Missing border coloring
   return (
     <>
         <div className={styles['title-container']}>

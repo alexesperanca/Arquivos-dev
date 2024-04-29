@@ -1,0 +1,23 @@
+{
+  "pages": {
+    "NutriBot": {
+      "text": {
+        "modalTitle": "Novo Tópico",
+        "insertTextPlaceholder": "Insira o seu texto",
+        "noApiDataMessage": "Sem dados obtidos da API Arquivo. Por favor tente outro tópico ou mude os parâmetros inseridos.",
+        "removeTopicText": "Esta ação irá remover o tópico criado. Tem a certeza que quer continuar?"
+      },
+      "label": {
+        "topicLabel": "Tópico",
+        "globalSearchLabel": "Pesquisa Geral",
+        "rangePickerLabel": "Anos",
+        "cancelButtonLabel": "Cancelar",
+        "startButtonLabel": "Iniciar",
+        "pleaseInsertLabel": "Por favor insira um valor!",
+        "seeExtractedPagesLabel": "Documentos",
+        "confirmRemoveTopicLabel": "Remover Tópico",
+        "confirmButtonLabel": "Confirmar"
+      }
+    }
+  }
+}

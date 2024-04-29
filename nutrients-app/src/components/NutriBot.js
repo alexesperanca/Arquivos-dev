@@ -1,41 +1,206 @@
-import styles from './Home.module.css';
-import { initTopicRequest, getTopics, getAnswer, getChatHistory } from '../services/NutriBotServices';
-import { Layout, Menu, Input, Button, Modal, Form, DatePicker, Switch, Typography } from 'antd';
+import styles from './NutriBot.module.css';
+import 'react-chat-elements/dist/main.css';
+import {
+  initTopicRequest,
+  getTopics,
+  getAnswer,
+  getChatHistory,
+  verifyUser,
+  getTopicDocuments,
+  removeTopic,
+} from '../services/NutriBotServices';
+import { TinyColor } from '@ctrl/tinycolor';
+import {
+  Layout,
+  Menu,
+  Input,
+  Button,
+  Modal,
+  Form,
+  DatePicker,
+  Switch,
+  Typography,
+  message,
+  ConfigProvider,
+  Empty,
+  Spin,
+  Tooltip,
+} from 'antd';
 import React, { useState, useEffect, useRef } from 'react';
-import { PlusCircleOutlined } from '@ant-design/icons';
-import textData from '../json/text.json';
+import { PlusCircleOutlined, SendOutlined, CloseCircleOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
+import { MessageList } from 'react-chat-elements';
+import ImageCarousel from './ImageCarousel';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 dayjs.extend(customParseFormat);
 
 const { Title } = Typography;
 const { RangePicker } = DatePicker;
-const { Sider, Content } = Layout;
+const { Sider, Content, Header } = Layout;
 const { TextArea } = Input;
+
+let formModalTitle,
+  insertTextPlaceholder,
+  noApiDataMessage,
+  removeTopicText,
+  topicLabel,
+  globalSearchLabel,
+  rangePickerLabel,
+  cancelButtonLabel,
+  startButtonLabel,
+  pleaseInsertLabel,
+  seeExtractedPagesLabel,
+  confirmRemoveTopicLabel,
+  confirmButtonLabel;
+await fetch('data/nutribot/text.json')
+  .then((response) => response.json())
+  .then((json) => {
+    ({ formModalTitle, insertTextPlaceholder, noApiDataMessage, removeTopicText } = json.pages.NutriBot.text);
+    ({
+      topicLabel,
+      globalSearchLabel,
+      rangePickerLabel,
+      cancelButtonLabel,
+      startButtonLabel,
+      pleaseInsertLabel,
+      seeExtractedPagesLabel,
+      confirmRemoveTopicLabel,
+      confirmButtonLabel,
+    } = json.pages.NutriBot.label);
+  })
+  .catch((error) => {
+    console.log('fetch data failed', error);
+  });
 
 const NutriBot = () => {
   const [topics, setTopics] = useState([]);
-  const [currentTopicId, setCurrentTopic] = useState(null);
+  const [currentTopicId, setCurrentTopic] = useState(0);
   const [messages, setMessages] = useState([]);
   const [inputMessage, setInputMessage] = useState('');
   const [inputDateRange, setInputDateRange] = useState([]);
   const [inputTopicTitle, setInputTopicTitle] = useState('');
+  const [isSubmitButtonDisabled, setSubmitButtonDisabled] = useState(true);
+  const [messageApi, contextHolder] = message.useMessage();
   const messagesEndRef = useRef(null);
+  let messageListReferance = React.createRef();
 
   // ----------------------------------
-  // -------- Define Variable ---------
+  // ---------- Verify User -----------
   // ----------------------------------
 
-  const { modalTitle, insertTextPlaceholder, startChatMessage } = textData.pages.NutriBot.text;
-  const { topicLabel, globalSearchLabel, rangePickerLabel, cancelButtonLabel, startButtonLabel, pleaseInsertLabel } =
-    textData.pages.NutriBot.label;
+  let userId = ['undefined', null, 'null'].includes(localStorage.getItem('userId'))
+    ? 0
+    : localStorage.getItem('userId');
+
+  useEffect(() => {
+    const verifyUserExists = async () => {
+      try {
+        await verifyUser(userId);
+      } catch (error) {
+        console.error('Error verifying the user:', error);
+      }
+    };
+    verifyUserExists();
+  }, [userId]);
+
+  // ----------------------------------
+  // ----------- Documents ------------
+  // ----------------------------------
+
+  const [openDocumentsModal, setOpenDocumentsModal] = useState(false);
+  const [isDocumentsLoading, setIsDocumentsLoading] = useState(false);
+  const [isDocumentsButtonDisabled, setIsDocumentsButtonDisabled] = useState(true);
+  const [documents, setDocuments] = useState([]);
+
+  /**
+   * Method to load the documents obtained to construct the OpenAI to the respective topic.
+   */
+  const showDocumentsModal = () => {
+    setIsDocumentsLoading(true);
+    setOpenDocumentsModal(true);
+    getTopicDocuments(userId, currentTopicId).then((data) => {
+      let keyNum = 1;
+      data.map((obj) => {
+        obj.title = keyNum;
+        keyNum++;
+        return obj;
+      });
+      setDocuments(
+        data.reduce((resultArray, item, index) => {
+          const chunkIndex = Math.floor(index / 5);
+
+          if (!resultArray[chunkIndex]) {
+            resultArray[chunkIndex] = [];
+          }
+
+          resultArray[chunkIndex].push(item);
+          return resultArray;
+        }, [])
+      );
+      setIsDocumentsLoading(false);
+    });
+  };
+
+  const handleDocumentModalCancel = () => {
+    setOpenDocumentsModal(false);
+  };
+
+  // ----------------------------------
+  // ---------- Remove Topic ----------
+  // ----------------------------------
+
+  const [openRemoveTopicModal, setOpenRemoveTopicModal] = useState(false);
+  const [isRemoveTopicButtonDisabled, setIsRemoveTopicButtonDisabled] = useState(true);
+
+  /**
+   * Method to load the documents obtained to construct the OpenAI to the respective topic.
+   */
+  const showRemoveTopicModal = () => {
+    setOpenRemoveTopicModal(true);
+  };
+
+  const handleRemoveTopicModalCancel = () => {
+    setOpenRemoveTopicModal(false);
+  };
+
+  /**
+   * Method to confirm the removal of a topic.
+   */
+  const confirmRemoveTopicAction = () => {
+    setSubmitButtonDisabled(true);
+    setIsRemoveTopicButtonDisabled(true);
+    setIsDocumentsButtonDisabled(true);
+    removeTopic(userId, currentTopicId).then(() => {
+      const newTopics = topics.filter((obj) => {
+        return obj.id !== currentTopicId;
+      });
+      setTopics(newTopics);
+
+      if (!newTopics.length) {
+        setCurrentTopic(0);
+        setInputTopicTitle('');
+        setInputDateRange([]);
+        showFormModal();
+        return;
+      }
+
+      const selectedTopic = newTopics[newTopics.length - 1];
+      setCurrentTopic(selectedTopic.id);
+      setInputTopicTitle(selectedTopic.label);
+      setInputDateRange(selectedTopic.years);
+      setSubmitButtonDisabled(false);
+      setIsRemoveTopicButtonDisabled(false);
+      setIsDocumentsButtonDisabled(false);
+    });
+    handleRemoveTopicModalCancel();
+  };
 
   // ----------------------------------
   // -------- Modal/Form Func ---------
   // ----------------------------------
 
   const dateFormat = 'YYYY';
-  const [open, setOpen] = useState(false);
+  const [openFormModal, setOpenFormModal] = useState(false);
   const [confirmLoading, setConfirmLoading] = useState(false);
   const [topicValue, setTopicValue] = useState('');
   const [yearsRangeArray, setYearsRangeArray] = useState([]);
@@ -48,30 +213,43 @@ const NutriBot = () => {
     },
   };
 
-  const showModal = () => {
-    setOpen(true);
+  const showFormModal = () => {
+    setOpenFormModal(true);
   };
 
-  const handleCancel = () => {
-    setOpen(false);
+  const handleFormModalCancel = () => {
+    setOpenFormModal(false);
   };
 
+  /**
+   * Method to initialize a new topic with the inputted data on the form layout.
+   */
   const initTopic = async () => {
     setConfirmLoading(true);
-    let userId = localStorage.getItem('userId');
-    userId = userId === 'undefined' ? null : userId;
-    let data;
+    let response;
     try {
-      data = await initTopicRequest(topicValue, yearsRangeArray, userId, globalSearchBool);
+      response = await initTopicRequest(topicValue, yearsRangeArray, userId, globalSearchBool);
     } catch (error) {
-      // TODO: Define an action to execute when this provides an error.
+      window.location.reload();
     }
-    const newTopics = [...topics, { id: data.topicId, label: topicValue }];
-    if (!userId) localStorage.setItem('userId', data.userId);
-    setTopics(newTopics);
-    setCurrentTopic(data.topicId);
-    setInputTopicTitle(topicValue);
-    setOpen(false);
+
+    if (response.status === 200) {
+      const data = response.data;
+      const newTopics = [...topics, { id: data.topicId, label: topicValue, years: yearsRangeArray }];
+      if (!userId) {
+        userId = data.userId;
+        localStorage.setItem('userId', data.userId);
+      }
+      setTopics(newTopics);
+      setCurrentTopic(data.topicId);
+      setInputTopicTitle(topicValue);
+      setInputDateRange(yearsRangeArray);
+      setOpenFormModal(false);
+    } else if (response.status === 204) apiErrorMessage();
+
+    setSubmitButtonDisabled(false);
+    setIsRemoveTopicButtonDisabled(false);
+    setIsDocumentsButtonDisabled(false);
     setConfirmLoading(false);
   };
 
@@ -84,7 +262,7 @@ const NutriBot = () => {
   };
 
   // ----------------------------------
-  // ------------ Others --------------
+  // -------- Effect Functions --------
   // ----------------------------------
 
   /**
@@ -94,90 +272,129 @@ const NutriBot = () => {
     async function getUserTopics() {
       let data;
       try {
-        console.info('Getting User Data for ID ' + localStorage.getItem('userId'));
-        data = await getTopics(localStorage.getItem('userId'));
+        data = await getTopics(userId);
       } catch (error) {
-        // TODO: define exception for service error
-      }
-      setTopics(data);
-      if (!data.length) {
-        showModal();
+        console.error(error);
+        showFormModal();
         return;
       }
-      setCurrentTopic(data[0].id);
-      setInputTopicTitle(data[0].label);
+      if (!data.length) {
+        showFormModal();
+        return;
+      }
+      setTopics(data);
+      const selectedTopic = data[data.length - 1];
+      setCurrentTopic(selectedTopic.id);
+      setInputTopicTitle(selectedTopic.label);
+      setInputDateRange(selectedTopic.years);
+      setSubmitButtonDisabled(false);
+      setIsRemoveTopicButtonDisabled(false);
+      setIsDocumentsButtonDisabled(false);
     }
     getUserTopics();
-  }, []);
+  }, [userId]);
 
+  /**
+   * Method to scroll to the bottom of the chat container every time messages update.
+   */
   useEffect(() => {
-    // Scroll to the bottom of the chat container every time messages update
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
+  /**
+   * Method to get the chat history everytime that the topic is changed.
+   */
   useEffect(() => {
-    async function getTopicContent() {
-      let userId = localStorage.getItem('userId');
-      userId = userId ? userId : 0;
-      const topicId = currentTopicId ? currentTopicId : 0;
+    async function getTopicChat() {
       let data;
-      console.info('Getting Topic Content for ID ' + topicId);
       try {
-        data = await getChatHistory(userId, topicId);
+        data = await getChatHistory(userId, currentTopicId);
       } catch (error) {
-        // TODO: define exception for service error
+        console.error(error);
       }
-      setMessages([{ text: startChatMessage, sender: 'bot' }, ...data.chat]);
-      setInputDateRange(data.years);
+      setMessages(data);
     }
-    getTopicContent();
-  }, [currentTopicId, startChatMessage]);
+    getTopicChat();
+  }, [currentTopicId, userId]);
 
+  // ----------------------------------
+  // ------------ Others --------------
+  // ----------------------------------
+
+  /**
+   * Method to execute the update of the input values when a new topic is selected.
+   * @param {object} e Click Event.
+   */
   const handleTopicListClick = (e) => {
-    setCurrentTopic(e.key);
-    setInputTopicTitle(
-      topics.find((obj) => {
-        return obj.id.toString() === e.key;
-      }).label
-    );
-    // Fetch messages for the selected topic here
+    const topicEntry = topics.find((obj) => {
+      return obj.id.toString() === e.key;
+    });
+    setCurrentTopic(topicEntry.id);
+    setInputTopicTitle(topicEntry.label);
+    setInputDateRange(topicEntry.years);
+    setSubmitButtonDisabled(false);
   };
 
+  /**
+   * Method to update the input message variable when a new input is given to the text area.
+   * @param {object} e Click Event.
+   */
   const handleInputChange = (e) => {
     setInputMessage(e.target.value);
   };
+
+  const gradientColors = ['#fc6076', '#ff9a44', '#ef9d43', '#e75516'];
+  const getHoverColors = (colors) => colors.map((color) => new TinyColor(color).lighten(5).toString());
+  const getActiveColors = (colors) => colors.map((color) => new TinyColor(color).darken(5).toString());
 
   /**
    * Method to handle the question inputted by the user and request the API the response.
    */
   const handleSubmit = async () => {
     if (inputMessage) {
-      setMessages([...messages, { text: inputMessage, sender: 'user' }]);
+      setSubmitButtonDisabled(true);
+      const userMessageObj = {
+        text: inputMessage,
+        position: 'right',
+        type: 'text',
+        date: new Date(),
+        title: 'Utilizador',
+      };
+      setMessages([...messages, userMessageObj]);
       setInputMessage('');
       let answer;
       try {
-        answer = await getAnswer(inputMessage);
+        const data = await getAnswer(userId, currentTopicId, inputMessage);
+        answer = data.answer;
       } catch (error) {
         answer = 'Impossível obter uma resposta, por favor tente mais tarde.';
       }
-      setMessages([...messages, { text: answer, sender: 'bot' }]);
+      setMessages([
+        ...messages,
+        userMessageObj,
+        { text: answer, position: 'left', type: 'text', date: new Date(), title: 'NutriBot' },
+      ]);
+      setSubmitButtonDisabled(false);
     }
   };
 
-  const renderMessages = () => {
-    return [...messages].map((message, index) => (
-      <div key={index} className={`${styles.message} ${message.sender === 'user' ? styles.user : styles.bot}`}>
-        {message.text}
-      </div>
-    ));
+  const apiErrorMessage = () => {
+    messageApi.open({
+      type: 'error',
+      content: noApiDataMessage,
+    });
   };
 
   return (
     <>
-      <Layout style={{ height: '95vh' }}>
+      <Layout style={{ height: window.innerHeight - 50 }}>
+        {contextHolder}
         <Sider theme="light" collapsed="true">
-          {/* FIXME: When entering a new topic it is not being underlined in the menu */}
-          <Menu mode="inline" selectedKeys={[currentTopicId]} onClick={handleTopicListClick}>
+          <Menu
+            mode="inline"
+            selectedKeys={[currentTopicId]}
+            onClick={handleTopicListClick}
+            style={{ maxHeight: '95%', overflow: 'scroll' }}>
             {topics.map((topicObj) => (
               <Menu.Item key={topicObj.id}>{topicObj.label}</Menu.Item>
             ))}
@@ -185,24 +402,63 @@ const NutriBot = () => {
           <Button
             type="dashed"
             size="large"
-            onClick={showModal}
+            onClick={showFormModal}
             icon={<PlusCircleOutlined />}
             style={{ width: '100%' }}></Button>
         </Sider>
         <Layout style={{ display: 'flex', flexDirection: 'column' }}>
-          <Content
+          <Header
             style={{
-              flex: 1,
+              flex: 0.15,
               padding: '24px',
               backgroundColor: 'white',
               overflow: 'auto',
               display: 'flex',
             }}>
-            <div>
-              <Title level={2}>{inputTopicTitle}</Title>
-              <Title level={5}>{!inputDateRange.length ? '' : `${inputDateRange[0]} - ${inputDateRange[1]}`}</Title>
-            </div>
-          </Content>
+            <Layout style={{ display: 'flex', flexDirection: 'row' }}>
+              <Sider theme="light">
+                <div>
+                  <Title level={2}>{inputTopicTitle}</Title>
+                  <Title level={5}>{!inputDateRange.length ? '' : `${inputDateRange[0]} - ${inputDateRange[1]}`}</Title>
+                </div>
+              </Sider>
+              <Content
+                style={{
+                  backgroundColor: 'white',
+                }}></Content>
+              <Sider theme="light">
+                <Tooltip title={confirmRemoveTopicLabel}>
+                  <Button
+                    type="primary"
+                    danger
+                    onClick={showRemoveTopicModal}
+                    icon={<CloseCircleOutlined />}
+                    disabled={isRemoveTopicButtonDisabled}
+                    style={{ position: 'absolute', right: '0%', bottom: '90%' }}></Button>
+                </Tooltip>
+                <ConfigProvider
+                  theme={{
+                    components: {
+                      Button: {
+                        colorPrimary: `linear-gradient(90deg,  ${gradientColors.join(', ')})`,
+                        colorPrimaryHover: `linear-gradient(90deg, ${getHoverColors(gradientColors).join(', ')})`,
+                        colorPrimaryActive: `linear-gradient(90deg, ${getActiveColors(gradientColors).join(', ')})`,
+                        lineWidth: 0,
+                      },
+                    },
+                  }}>
+                  <Button
+                    type="primary"
+                    size="large"
+                    style={{ position: 'absolute', left: '40%', top: '20%' }}
+                    onClick={showDocumentsModal}
+                    disabled={isDocumentsButtonDisabled}>
+                    {seeExtractedPagesLabel}
+                  </Button>
+                </ConfigProvider>
+              </Sider>
+            </Layout>
+          </Header>
           <Content
             style={{
               flex: 1,
@@ -212,27 +468,35 @@ const NutriBot = () => {
               display: 'flex',
               flexDirection: 'column-reverse',
             }}>
-            <div className={styles['chat-container']} ref={messagesEndRef}>
-              {renderMessages()}
-            </div>
+            <MessageList
+              referance={messageListReferance}
+              className="message-list"
+              lockable={true}
+              toBottomHeight={'100%'}
+              dataSource={messages}
+            />
           </Content>
           <div className={styles['input-container']} style={{ padding: '24px', backgroundColor: 'white' }}>
             <TextArea rows={4} value={inputMessage} onChange={handleInputChange} placeholder={insertTextPlaceholder} />
-            <Button type="primary" onClick={handleSubmit}>
-              Enviar
-            </Button>
+            <Button
+              type="primary"
+              onClick={handleSubmit}
+              disabled={isSubmitButtonDisabled}
+              icon={<SendOutlined />}
+              style={{ height: '100%' }}
+              size="large"></Button>
           </div>
         </Layout>
       </Layout>
       <Modal
-        title={modalTitle}
-        open={open}
+        title={formModalTitle}
+        open={openFormModal}
         onOk={initTopic}
         confirmLoading={confirmLoading}
-        onCancel={handleCancel}
+        onCancel={handleFormModalCancel}
         centered
         footer={[
-          <Button key="back" onClick={handleCancel}>
+          <Button key="back" onClick={handleFormModalCancel}>
             {cancelButtonLabel}
           </Button>,
           <Button key="submit" type="primary" loading={confirmLoading} onClick={initTopic}>
@@ -262,6 +526,37 @@ const NutriBot = () => {
             <Switch onChange={onSwitcherChange} />
           </Form.Item>
         </Form>
+      </Modal>
+      <Modal
+        title={seeExtractedPagesLabel}
+        open={openDocumentsModal}
+        centered
+        onCancel={handleDocumentModalCancel}
+        width={'85%'}
+        footer="">
+        <div style={{ padding: '24px' }}>
+          {isDocumentsLoading && <Spin />}
+          {!isDocumentsLoading && documents.length === 0 && <Empty />}
+          {!isDocumentsLoading && documents.length > 0 && <ImageCarousel images={documents} />}
+        </div>
+      </Modal>
+      <Modal
+        title={confirmRemoveTopicLabel}
+        open={openRemoveTopicModal}
+        centered
+        onCancel={handleRemoveTopicModalCancel}
+        width={'40%'}
+        footer={[
+          <Button key="back" onClick={handleRemoveTopicModalCancel}>
+            {cancelButtonLabel}
+          </Button>,
+          <Button key="submit" type="primary" loading={confirmLoading} onClick={confirmRemoveTopicAction}>
+            {confirmButtonLabel}
+          </Button>,
+        ]}>
+        <Title style={{ paddingBottom: '10px' }} level={5}>
+          {removeTopicText}
+        </Title>
       </Modal>
     </>
   );
