@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import MainMenu from './components/MainMenu';
-import { Layout, Affix, ConfigProvider } from 'antd';
+import { Layout, Affix, ConfigProvider, theme } from 'antd';
 import navigation from './json/navigation.json';
 import Nutrient from './components/Nutrients/Nutrient';
 import Disease from './components/Disease';
@@ -25,7 +25,7 @@ function App() {
       if (entry.route) {
         const Component = components[entry.component];
         routes.push(
-          <Route path={entry.key} key={entry.key} element={<Component key={`${entry.key}`} {...entry}></Component>} />
+          <Route path={entry.key} key={entry.key} element={<Component key={`${entry.key}`} path={entry.key} {...entry}></Component>} />
         );
       }
       if (entry.children) {
@@ -34,10 +34,12 @@ function App() {
     }
     return routes;
   };
+  
 
   return (
     <ConfigProvider
       theme={{
+        algorithm: theme.darkAlgorithm,
         token: {
           colorPrimary: '#fff',
           colorBorderSecondary: '#ffe7d6',
@@ -50,6 +52,7 @@ function App() {
           colorTextLightSolid: '##fff',
           lineWidth: '0',
           colorPrimaryTextActive: '#fff',
+          colorIcon: '#fff',
         },
         components: {
           Menu: {

@@ -4,6 +4,8 @@ import styles from "./MainMenu.module.css"
 import navigation from '../json/navigation.json';
 
 const MainMenu = () => {
+  const key = useLocation().pathname;
+
   const getLink = (route, label, color) => {
     return (
       <Link key={route} to={route} onClick={changeBgColor.bind(this, color)}>
@@ -13,17 +15,22 @@ const MainMenu = () => {
   };
 
   const changeBgColor = color => {
-    console.log(color);
     document.body.style.backgroundColor = color;
   }
 
   const getItems = (items) => {
-    return items.map((entry) => ({
-      key: `${entry.key}`,
-      ...(entry.route ? { label: getLink(entry.key, entry.label, entry.bgColor) } : { label: entry.label }),
-      ...(entry.children && { children: getItems(entry.children) }),
-      ...(entry.parent ? { style: { fontWeight: 'normal', fontSize: '1.25em' } } : { style: { fontWeight: 'normal', fontSize:'1em' } }),
-    }));
+
+    return items.map((entry) => { 
+      if(key === entry.key) {
+        changeBgColor(entry.bgColor);
+      }
+      return {
+        key: `${entry.key}`,
+        ...(entry.route ? { label: getLink(entry.key, entry.label, entry.bgColor) } : { label: entry.label }),
+        ...(entry.children && { children: getItems(entry.children) }),
+        ...(entry.parent ? { style: { fontWeight: 'normal', fontSize: '1.25em' } } : { style: { fontWeight: 'normal', fontSize:'1em' } }),
+      }
+    });
   };
 
   const items = getItems(navigation);
@@ -44,7 +51,8 @@ const MainMenu = () => {
           mode="horizontal"
           className={styles.menu}
           selectedKeys={[useLocation().pathname]}
-          items={items} />
+          items={items}
+          onSelect={changeBgColor.bind(this)}/>
         <img src='logo-small.png' style={{height:'100px'}}/>
       </Flex>
     </ConfigProvider>

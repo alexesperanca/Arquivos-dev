@@ -1,0 +1,13 @@
+.description {
+    padding: 0 !important;
+    border: solid white;
+    border-top-width: 1px;
+    border-left-width: 0px;
+    border-right-width: 0px;
+    border-bottom-width: 0px;
+    border-radius: 0;
+}
+
+.description > * {
+    padding: 5px 0 !important;
+}

@@ -18,16 +18,20 @@ const Nutrient = (props) => {
   const usePublicoOnChangeHandler = () => {
     setUsePublico(!usePublico);
   };
+
+  const image = `/images/${props.path.split('/')[1]}.png`;
+
   return (
-    <div style={{ padding: '2em'}}>
-      <Title label={props.label}></Title>
+    <div>
+      <Title label={props.label} isHome={false}></Title>
 
       <Row justify='space-between'>
         <Col span={7}>
           <Description
-            style={{ marginBottom: '1em', fontSize: '18px' }}
+            style={{ marginBottom: '1em', fontSize: '18px', padding: 0 }}
             label={props.customWikiPt}
             customWikiEn={props.customWikiEn}></Description>
+            <img src={image}></img>
         </Col>
         <Col span={16}>
           <Collapse

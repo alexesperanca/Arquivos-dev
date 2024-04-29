@@ -411,7 +411,7 @@ const NutriBot = () => {
             style={{
               flex: 0.15,
               padding: '24px',
-              backgroundColor: 'white',
+              backgroundColor: document.body.style.backgroundColor,
               overflow: 'auto',
               display: 'flex',
             }}>
@@ -424,7 +424,7 @@ const NutriBot = () => {
               </Sider>
               <Content
                 style={{
-                  backgroundColor: 'white',
+                  backgroundColor: document.body.style.backgroundColor,
                 }}></Content>
               <Sider theme="light">
                 <Tooltip title={confirmRemoveTopicLabel}>
@@ -437,7 +437,7 @@ const NutriBot = () => {
                     style={{ position: 'absolute', right: '0%', bottom: '90%' }}></Button>
                 </Tooltip>
                 <ConfigProvider
-                  theme={{
+                  token={{
                     components: {
                       Button: {
                         colorPrimary: `linear-gradient(90deg,  ${gradientColors.join(', ')})`,
@@ -463,7 +463,7 @@ const NutriBot = () => {
             style={{
               flex: 1,
               padding: '24px',
-              backgroundColor: 'white',
+              backgroundColor: document.body.style.backgroundColor,
               overflow: 'auto',
               display: 'flex',
               flexDirection: 'column-reverse',
@@ -476,7 +476,7 @@ const NutriBot = () => {
               dataSource={messages}
             />
           </Content>
-          <div className={styles['input-container']} style={{ padding: '24px', backgroundColor: 'white' }}>
+          <div className={styles['input-container']} style={{ padding: '24px' }}>
             <TextArea rows={4} value={inputMessage} onChange={handleInputChange} placeholder={insertTextPlaceholder} />
             <Button
               type="primary"

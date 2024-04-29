@@ -8,7 +8,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   padding: 50px;
-  background: #05460d;
+  background-color: #05460d;
+  width: unset !important;
 }
 
 code {
@@ -26,4 +27,30 @@ code {
 
 .bg-alt-2 {
   background: #fef9f6;
+}
+
+.ant-collapse {
+  border: solid white;
+  border-top-width: 1px;
+  border-left-width: 0;
+  border-right-width: 0;
+  border-bottom-width: 1px;
+  border-radius: 0;
+}
+
+.ant-collapse-header-text {
+  text-transform: uppercase;
+  font-size: 18px
+}
+
+.ant-collapse-header {
+  padding-left: 0 !important;
+}
+
+.ant-collapse-arrow {
+  font-size: 20px !important;
+}
+
+.ant-typography-expand {
+  color: #fff !important;
 }

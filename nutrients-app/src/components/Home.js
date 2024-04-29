@@ -11,7 +11,7 @@ const Home = () => {
         <div className={styles['title-container']}>
           <img src='nutriarquivo.svg'/>
         </div>
-        <Flex gap={'large'}>
+        <Flex>
           <Col span={12} style={{textAlign: 'justify'}}>
             <Text style={{ fontSize: '24px', paddingRight: '20px'}}>
               Os micronutrientes, geralmente subdivididos em vitaminas e minerais, são moléculas absolutamente

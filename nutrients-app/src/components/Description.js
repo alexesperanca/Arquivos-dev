@@ -1,6 +1,8 @@
 import { Card, Skeleton, Typography } from 'antd';
 import { useState, useEffect } from 'react';
 
+import styles from './Description.module.css';
+
 const { Paragraph } = Typography;
 
 const Description = (props) => {
@@ -51,7 +53,7 @@ const Description = (props) => {
   return (
     <Card
       style={props.style}
-      className={props.className}
+      className={styles.description}
       tabList={tabList}
       //tabBarExtraContent={<span style={{ color: 'blue' }}>Fonte: Wikipedia</span>}
       activeTabKey={activeTabKey}

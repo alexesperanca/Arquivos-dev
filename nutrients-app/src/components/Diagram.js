@@ -18,6 +18,7 @@ const Diagram = (props) => {
                     title={node.title}
                     description={node.description}
                     icon={node.icon}
+                    isHome={true}
                   />
                 </Col>
               </>

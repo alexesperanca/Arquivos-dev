@@ -18,8 +18,8 @@ const Disease = (props) => {
   };
 
   return (
-    <div style={{ padding: '2em'}}>
-      <Title label={props.label}></Title>
+    <div>
+      <Title label={props.label} isHome={false}></Title>
 
       <Row justify="space-between">
         <Col span={7}>
