@@ -54,3 +54,7 @@ code {
 .ant-typography-expand {
   color: #fff !important;
 }
+
+.ant-collapse-expand-icon {
+  margin-left: 0 !important;
+}
