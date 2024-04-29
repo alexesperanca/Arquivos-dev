@@ -387,14 +387,14 @@ const NutriBot = () => {
 
   return (
     <>
-      <Layout style={{ height: window.innerHeight - 50 }}>
+      <Layout style={{ height: window.innerHeight - 210 }}>
         {contextHolder}
         <Sider theme="light" collapsed="true">
           <Menu
             mode="inline"
             selectedKeys={[currentTopicId]}
             onClick={handleTopicListClick}
-            style={{ maxHeight: '95%', overflow: 'scroll' }}>
+            style={{ maxHeight: '95%', overflow: 'auto' }}>
             {topics.map((topicObj) => (
               <Menu.Item key={topicObj.id}>{topicObj.label}</Menu.Item>
             ))}
