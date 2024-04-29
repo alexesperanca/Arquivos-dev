@@ -11,3 +11,7 @@
 .description > * {
     padding: 5px 0 !important;
 }
+
+.justify {
+    text-align: justify;
+}

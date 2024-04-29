@@ -61,7 +61,7 @@ const Description = (props) => {
       {isLoading ? (
         <Skeleton></Skeleton>
       ) : (
-        <Paragraph style={props.style} ellipsis={{ rows: 13, expandable: true, symbol: 'Ler mais...' }}>
+        <Paragraph style={props.style} className={styles.justify} ellipsis={{ rows: 13, expandable: true, symbol: 'Ler mais...' }}>
           {' '}
           {description}
         </Paragraph>
