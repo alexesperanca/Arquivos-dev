@@ -1,7 +1,7 @@
 import os, datetime
 from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_community.vectorstores import FAISS
 from langchain.text_splitter import CharacterTextSplitter
 from langchain.chains import RetrievalQA
 from langchain_openai import ChatOpenAI
@@ -50,11 +50,10 @@ class SingleOpenAi:
         for text in self.texts:
             text_list = text_list + text_splitter.split_text(text)
 
-        vectordb = Chroma.from_texts(
+        vectordb = FAISS.from_texts(
             text_list,
             embedding=OpenAIEmbeddings(),
         )
-        vectordb.persist()
         prompt = PromptTemplate(
             template=PROMPT_TEMPLATE,
             input_variables=[
