@@ -1,4 +1,4 @@
-import { Card, Col, Flex, Typography } from 'antd';
+import { Col, Flex, Typography } from 'antd';
 import styles from './Home.module.css';
 import Diagram from './Diagram';
 import diagram from '../json/diagram.json';
@@ -8,40 +8,33 @@ const { Text } = Typography;
 const Home = () => {
   return (
     <>
-        <div className={styles['title-container']}>
-          <img src='nutriarquivo.svg'/>
-        </div>
-        <Flex>
-          <Col span={12} style={{textAlign: 'justify'}}>
-            <Text style={{ fontSize: '24px', paddingRight: '20px'}}>
-              Os micronutrientes, geralmente subdivididos em vitaminas e minerais, são moléculas absolutamente
-              essenciais ao funcionamento dos organismos vivos. Apesar do nome indicar micro, a sua função e importância
-              nada têm de pequenas. O nome advém das quantidades necessárias serem menores que os ditos macronutrientes.
-              A deficiência de cada micronutriente, não podendo ser substituído por nenhum outro elemento, leva a
-              consequências drásticas como doenças severas ou, em casos extremos, à morte.
-            </Text>
-          </Col>
-          <Col span={12} style={{textAlign: 'justify', paddingLeft: '20px'}}>
-            <Text style={{ fontSize: '24px' }}>
-              O projeto NutriArquivo surgiu de uma parceria entre um investigador em biologia molecular envolvido
-              na área da nutrição e de (bio)informáticos com o intuito de esmiuçar o Arquivo.pt de forma a trazer
-              informação sobre micronutrientes de uma forma acessível a todos. A missão será, desta forma, informar de
-              maneira intuitiva o público em geral sobre os micronutrientes, doenças associadas, bem como correlações
-              com fenómenos sociais e culturais. Não se pretende substituir o aconselhamento por especialistas de saúde,
-              mas sim ajudar as mentes mais curiosas a explorar o fascinante e complexo tema da nutrição. Temos como
-              mote, uma sociedade mais informada será uma sociedade certamente mais consciente e saudável.
-            </Text>
-          </Col>
-        </Flex>
-        {diagram.map((parent) => {
-          return (
-            <Diagram
-              key={parent.title}
-              title={parent.title}
-              nodes={parent.nodes}
-              order={parent.order}></Diagram>
-          );
-        })}
+      <div className={styles['title-container']}>
+        <img src="nutriarquivo.svg" />
+      </div>
+      <Flex>
+        <Col span={12} style={{ textAlign: 'justify' }}>
+          <Text style={{ fontSize: '22px', paddingRight: '60px' }}>
+            Os micronutrientes, são moléculas essenciais ao funcionamento dos organismos vivos e geralmente estão
+            subdivididos em vitaminas e minerais. Apesar do prefixo “micro” a sua função e importância são muito
+            grandes, devendo-se a designação apenas ao facto de serem substâncias necessárias em menores quantidades do
+            que os ditos macronutrientes (hidrato de carbono, proteínas, gorduras etc.). Cada micronutiente é único e
+            não pode ser substituído por nenhum outro elemento por isso deficiências de qualquer um deles pode ter
+            consequências drásticas no organismo, podendo mesmo levar à morte em situações extremas.
+          </Text>
+        </Col>
+        <Col span={12} style={{ textAlign: 'justify', paddingLeft: '60px' }}>
+          <Text style={{ fontSize: '22px' }}>
+            O Nutriarquivo surgiu de uma parceria entre um biólogo molecular, envolvido na área da nutrição, e dois
+            (bio)informáticos que quiseram examinar o Arquivo.pt para perceber o que ele poderia revelar sobre
+            Micronutrientes e a sua associação a diferentes doenças, áreas geográficas e fenómenos sociais e culturais,
+            ao longo dos anos. O projecto pretende promover a curiosidade e a exploração do fascinante e complexo mundo
+            da nutrição, tendo como mote que uma sociedade mais informada é uma sociedade mais consciente e saudável.
+          </Text>
+        </Col>
+      </Flex>
+      {diagram.map((parent) => {
+        return <Diagram key={parent.title} title={parent.title} nodes={parent.nodes} order={parent.order}></Diagram>;
+      })}
     </>
   );
 };

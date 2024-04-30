@@ -19,5 +19,9 @@
         "confirmButtonLabel": "Confirmar"
       }
     }
+  },
+  "images": {
+    "botAvatar": "data/nutribot/botAvatar.png",
+    "userAvatar": "data/nutribot/userAvatar.png"
   }
 }

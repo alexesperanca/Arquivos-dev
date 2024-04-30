@@ -51,7 +51,9 @@ let formModalTitle,
   pleaseInsertLabel,
   seeExtractedPagesLabel,
   confirmRemoveTopicLabel,
-  confirmButtonLabel;
+  confirmButtonLabel,
+  botAvatar,
+  userAvatar;
 await fetch('data/nutribot/text.json')
   .then((response) => response.json())
   .then((json) => {
@@ -67,6 +69,7 @@ await fetch('data/nutribot/text.json')
       confirmRemoveTopicLabel,
       confirmButtonLabel,
     } = json.pages.NutriBot.label);
+    ({ botAvatar, userAvatar } = json.images);
   })
   .catch((error) => {
     console.log('fetch data failed', error);
@@ -358,7 +361,7 @@ const NutriBot = () => {
         position: 'right',
         type: 'text',
         date: new Date(),
-        title: 'Utilizador',
+        avatar: userAvatar,
       };
       setMessages([...messages, userMessageObj]);
       setInputMessage('');
@@ -372,7 +375,13 @@ const NutriBot = () => {
       setMessages([
         ...messages,
         userMessageObj,
-        { text: answer, position: 'left', type: 'text', date: new Date(), title: 'NutriBot' },
+        {
+          text: answer,
+          position: 'left',
+          type: 'text',
+          date: new Date(),
+          avatar: botAvatar,
+        },
       ]);
       setSubmitButtonDisabled(false);
     }

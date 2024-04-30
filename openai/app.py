@@ -117,7 +117,7 @@ def get_chat_history():
             "text": yaml_data["startChatMessage"],
             "position": "left",
             "type": "text",
-            "title": "NutriBot",
+            "avatar": yaml_data["botAvatarImgPath"],
         }
     ]
     for entry in topic_history:
@@ -127,7 +127,7 @@ def get_chat_history():
                 "position": "right",
                 "type": "text",
                 "date": entry["date"],
-                "title": "Utilizador",
+                "avatar": yaml_data["userAvatarImgPath"],
             }
         )
         chat_messages.append(
@@ -136,7 +136,7 @@ def get_chat_history():
                 "position": "left",
                 "type": "text",
                 "date": entry["date"],
-                "title": "NutriBot",
+                "avatar": yaml_data["botAvatarImgPath"],
             }
         )
     return make_response(chat_messages, 200)

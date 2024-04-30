@@ -136,7 +136,7 @@
                 "customWikiEn": "Anemia",
                 "component": "Disease",
                 "route": true,
-                "bgColor": "#bc6553"
+                "bgColor": "#875174"
             },
             {
                 "label": "Beribéri",
@@ -145,7 +145,7 @@
                 "customWikiEn": "Thiamine deficiency",
                 "component": "Disease",
                 "route": true,
-                "bgColor": "#bc6553"
+                "bgColor": "#875174"
             },
             {
                 "label": "Bócio",
@@ -154,7 +154,7 @@
                 "customWikiEn": "Goiter",
                 "component": "Disease",
                 "route": true,
-                "bgColor": "#bc6553"
+                "bgColor": "#875174"
             },
             {
                 "label": "Cancro",
@@ -163,7 +163,7 @@
                 "customWikiEn": "Cancer",
                 "component": "Disease",
                 "route": true,
-                "bgColor": "#bc6553"
+                "bgColor": "#875174"
             },
             {
                 "label": "Escorbuto",
@@ -172,7 +172,7 @@
                 "customWikiEn": "Scurvy",
                 "component": "Disease",
                 "route": true,
-                "bgColor": "#bc6553"
+                "bgColor": "#875174"
             },
             {
                 "label": "Pelagra",
@@ -181,7 +181,7 @@
                 "customWikiEn": "Pellagra",
                 "component": "Disease",
                 "route": true,
-                "bgColor": "#bc6553"
+                "bgColor": "#875174"
             },
             {
                 "label": "Raquitismo",
@@ -190,7 +190,7 @@
                 "customWikiEn": "Rickets",
                 "component": "Disease",
                 "route": true,
-                "bgColor": "#bc6553"
+                "bgColor": "#875174"
             },
             {
                 "label": "Xeroftalmia",
@@ -199,7 +199,7 @@
                 "customWikiEn": "Xerophthalmia",
                 "component": "Disease",
                 "route": true,
-                "bgColor": "#bc6553"
+                "bgColor": "#875174"
             }
         ]
     },
@@ -209,6 +209,6 @@
         "component": "NutriBot",
         "parent": true,
         "route": true,
-        "bgColor": "#875174"
+        "bgColor": "#bc6553"
     }
 ]

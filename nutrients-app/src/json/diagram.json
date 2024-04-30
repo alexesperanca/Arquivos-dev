@@ -5,32 +5,32 @@
         "nodes": [
             {
                 "title": "Data Mining",
-                "description": "Algoritmo python para pesquisa de revistas científicas sobre nutrientes e doenças através da Arquivos.PT API.",
+                "description": "Desenvolvimento de um algoritmo em Python para pesquisar revistas científicas sobre nutrientes e doenças usando o Arquivo.pt.",
                 "icon": "SearchOutlined"
             },
             {
                 "title": "Keywords",
-                "description": "Identificação de diversas keywords relevantes para o contexto da pesquisa efetuada.",
+                "description": "Identificação de palavras-chave relevantes para o contexto da pesquisa.",
                 "icon": "TagOutlined"
             },
             {
                 "title": "Data Analysis",
-                "description": "Análise do conteúdo e keywords dos websites para correlacionar os dados de acordo com os parâmetros atribuidos.",
+                "description": "Análise do conteúdo e palavras-chave dos websites para correlacionar os dados de acordo com os parâmetros estabelecidos.",
                 "icon": "DatabaseOutlined"
             },
             {
                 "title": "Normalização",
-                "description": "Normalização dos dados obtidos para reduzir a saliência de determinados parâmetros de pesquisa.",
+                "description": "Normalização dos dados obtidos para reduzir a proeminência de alguns parâmetros de pesquisa.",
                 "icon": "DatabaseOutlined"
             },
             {
                 "title": "Relativização",
-                "description": "Relativização de determinados resultados para facilitar a interpretação dos dados obtidos.",
+                "description": "Ponderação de determinados resultados para facilitar a interpretação dos dados.",
                 "icon": "TagOutlined"
             },
             {
                 "title": "Website",
-                "description": "Construção do website com a biblioteca React, agrupando os resultados para consulta ao público.",
+                "description": "Construção do website, utilizando a biblioteca React, para apresentação dos resultados ao público.",
                 "icon": "SearchOutlined"
             }
         ]

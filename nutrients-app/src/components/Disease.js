@@ -17,6 +17,8 @@ const Disease = (props) => {
     setUsePublico(!usePublico);
   };
 
+  const image = `/images/${props.path.split('/')[1]}.png`;
+
   return (
     <div>
       <Title label={props.label} isHome={false}></Title>
@@ -27,6 +29,7 @@ const Disease = (props) => {
             style={{ marginBottom: '1em', fontSize: '18px' }}
             label={props.customWikiPt}
             customWikiEn={props.customWikiEn}></Description>
+            <img src={image}></img>
         </Col>
         <Col span={16}>
           <Collapse
@@ -80,11 +83,10 @@ const Disease = (props) => {
                   shape="round"
                   size="small"
                   onClick={usePublicoOnChangeHandler}
-                  icon={<FilterFilled />}
                   style={{ backgroundColor: usePublico ? 'red' : '#E0E0E0' }}>
-                  <span style={{ color: usePublico ? 'white' : 'black', fontFamily: 'Verdana' }}>
+                  <span style={{ color: usePublico ? 'white' : 'red', fontFamily: 'Merriweather' }}>
                     <Tooltip title="Filtrar pelo jornal Público">
-                      <span>Público</span>
+                      <span>P</span>
                     </Tooltip>
                   </span>
                 </Button>

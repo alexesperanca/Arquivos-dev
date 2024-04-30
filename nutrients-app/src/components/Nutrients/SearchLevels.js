@@ -24,13 +24,15 @@ const SearchLevels = (props) => {
 
   const tabItems = [
     {
-      key: '1',
+      key: '3',
       label: (
-        <Tooltip title="Revistas Científicas">
-          <span>Nível 1</span>
+        <Tooltip title="Sem Filtro de Pesquisa">
+          <span>Nível 3</span>
         </Tooltip>
       ),
-      children: <LinePlot data={data[props.label.toLowerCase()] ? data[props.label.toLowerCase()]['1'] : []}></LinePlot>,
+      children: (
+        <LinePlot data={data[props.label.toLowerCase()] ? data[props.label.toLowerCase()]['3'] : []}></LinePlot>
+      ),
     },
     {
       key: '2',
@@ -39,20 +41,24 @@ const SearchLevels = (props) => {
           <span>Nível 2</span>
         </Tooltip>
       ),
-      children: <LinePlot data={data[props.label.toLowerCase()] ? data[props.label.toLowerCase()]['2'] : []}></LinePlot>,
+      children: (
+        <LinePlot data={data[props.label.toLowerCase()] ? data[props.label.toLowerCase()]['2'] : []}></LinePlot>
+      ),
     },
     {
-      key: '3',
+      key: '1',
       label: (
-        <Tooltip title="Sem Filtro de Pesquisa">
-          <span>Nível 3</span>
+        <Tooltip title="Revistas Científicas">
+          <span>Nível 1</span>
         </Tooltip>
       ),
-      children: <LinePlot data={data[props.label.toLowerCase()] ? data[props.label.toLowerCase()]['3'] : []}></LinePlot>,
+      children: (
+        <LinePlot data={data[props.label.toLowerCase()] ? data[props.label.toLowerCase()]['1'] : []}></LinePlot>
+      ),
     },
   ];
 
-  return <Tabs defaultActiveKey="1" items={tabItems}></Tabs>;
+  return <Tabs defaultActiveKey="3" items={tabItems}></Tabs>;
 };
 
 export default SearchLevels;
