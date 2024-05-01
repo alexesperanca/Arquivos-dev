@@ -34,7 +34,7 @@ const NutrientDistricts = (props) => {
       key: '1',
       label: (
         <span>
-          Correlação Geral <PushpinOutlined />
+          Portugal <PushpinOutlined />
         </span>
       ),
       children: (
@@ -47,7 +47,7 @@ const NutrientDistricts = (props) => {
       key: '2',
       label: (
         <span>
-          Correlação Geral <LineChartOutlined />
+          Cronologia <LineChartOutlined />
         </span>
       ),
       children: (
@@ -60,7 +60,7 @@ const NutrientDistricts = (props) => {
       key: '3',
       label: (
         <span>
-          Correlação de Deficiência <LineChartOutlined />
+          Deficiência Nutricional <LineChartOutlined />
         </span>
       ),
       children: (
@@ -73,7 +73,7 @@ const NutrientDistricts = (props) => {
       key: '4',
       label: (
         <span>
-          Correlação de Excesso <LineChartOutlined />
+          Excesso Nutricional <LineChartOutlined />
         </span>
       ),
       children: (

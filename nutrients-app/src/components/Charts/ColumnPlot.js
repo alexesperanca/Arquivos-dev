@@ -16,7 +16,7 @@ const ColumnPlot = (props) => {
     padding: 'auto',
     xField: 'xField',
     yField: 'yField',
-    color: '#fff',
+    color: 'white',
     tooltip: {
       items: [
         { field: 'xField', alias: props.xFieldLabel },
@@ -34,9 +34,9 @@ const ColumnPlot = (props) => {
   };
 
   return (
-      <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
-        <Column {...config} />
-      </div>
+    <div style={{ width: '100%', height: '20em', margin: 'auto' }}>
+      <Column {...config} />
+    </div>
   );
 };
 

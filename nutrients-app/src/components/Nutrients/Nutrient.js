@@ -30,7 +30,7 @@ const Nutrient = (props) => {
             style={{ marginBottom: '1em', fontSize: '18px', padding: 0 }}
             label={props.customWikiPt}
             customWikiEn={props.customWikiEn}></Description>
-          <img src={image}></img>
+          <img src={image} style={{ height: '200px', width: '200px' }}></img>
         </Col>
         <Col span={16}>
           <Collapse collapsible="header" size="large" style={{ marginBottom: 10 }}>
@@ -82,10 +82,12 @@ const Nutrient = (props) => {
                   shape="round"
                   size="small"
                   onClick={usePublicoOnChangeHandler}
-                  style={{ backgroundColor: usePublico ? 'red' : '#E0E0E0' }}>
+                  style={{ backgroundColor: usePublico ? 'red' : 'white' }}>
                   <span style={{ color: usePublico ? 'white' : 'red', fontFamily: 'Merriweather' }}>
                     <Tooltip title="Filtrar pelo jornal Público">
-                      <span>P</span>
+                      <span>
+                        <b>P</b>
+                      </span>
                     </Tooltip>
                   </span>
                 </Button>

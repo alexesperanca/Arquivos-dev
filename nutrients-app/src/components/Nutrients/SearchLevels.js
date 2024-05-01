@@ -24,10 +24,10 @@ const SearchLevels = (props) => {
 
   const tabItems = [
     {
-      key: '3',
+      key: '1',
       label: (
         <Tooltip title="Sem Filtro de Pesquisa">
-          <span>Nível 3</span>
+          <span>Nível 1</span>
         </Tooltip>
       ),
       children: (
@@ -46,10 +46,10 @@ const SearchLevels = (props) => {
       ),
     },
     {
-      key: '1',
+      key: '3',
       label: (
         <Tooltip title="Revistas Científicas">
-          <span>Nível 1</span>
+          <span>Nível 3</span>
         </Tooltip>
       ),
       children: (
@@ -58,7 +58,7 @@ const SearchLevels = (props) => {
     },
   ];
 
-  return <Tabs defaultActiveKey="3" items={tabItems}></Tabs>;
+  return <Tabs defaultActiveKey="1" items={tabItems}></Tabs>;
 };
 
 export default SearchLevels;

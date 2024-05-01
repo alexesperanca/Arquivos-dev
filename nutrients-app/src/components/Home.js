@@ -1,7 +1,9 @@
 import { Col, Flex, Typography } from 'antd';
 import styles from './Home.module.css';
 import Diagram from './Diagram';
+import Contacts from './Contacts';
 import diagram from '../json/diagram.json';
+import contacts from '../json/contacts.json';
 
 const { Text } = Typography;
 
@@ -24,9 +26,9 @@ const Home = () => {
         </Col>
         <Col span={12} style={{ textAlign: 'justify', paddingLeft: '60px' }}>
           <Text style={{ fontSize: '22px' }}>
-            O Nutriarquivo surgiu de uma parceria entre um biólogo molecular, envolvido na área da nutrição, e dois
-            (bio)informáticos que quiseram examinar o Arquivo.pt para perceber o que ele poderia revelar sobre
-            Micronutrientes e a sua associação a diferentes doenças, áreas geográficas e fenómenos sociais e culturais,
+            O NutriArquivo surgiu de uma parceria entre um biólogo molecular, envolvido na área da nutrição, e dois
+            (bio)informáticos que quiseram examinar o Arquivo.pt para perceber o que este poderia revelar sobre
+            micronutrientes e a sua associação a diferentes doenças, áreas geográficas e fenómenos sociais e culturais,
             ao longo dos anos. O projecto pretende promover a curiosidade e a exploração do fascinante e complexo mundo
             da nutrição, tendo como mote que uma sociedade mais informada é uma sociedade mais consciente e saudável.
           </Text>
@@ -34,6 +36,9 @@ const Home = () => {
       </Flex>
       {diagram.map((parent) => {
         return <Diagram key={parent.title} title={parent.title} nodes={parent.nodes} order={parent.order}></Diagram>;
+      })}
+      {contacts.map((parent) => {
+        return <Contacts key={parent.title} title={parent.title} nodes={parent.nodes} order={parent.order}></Contacts>;
       })}
     </>
   );

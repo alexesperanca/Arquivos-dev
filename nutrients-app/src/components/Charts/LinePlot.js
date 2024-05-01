@@ -6,7 +6,6 @@ import { ContextMenuTrigger, ContextMenu, ContextMenuItem } from 'rctx-contextme
 const LinePlot = (props) => {
   const chartRef = useRef(null);
 
-  console.log(chartRef);
   let data = [];
 
   if (!props.hasSeries) {
@@ -34,7 +33,8 @@ const LinePlot = (props) => {
     padding: 'auto',
     xField: 'year',
     yField: 'value',
-    color: !props.hasSeries ? '#fff' : 'null',
+    // color: !props.hasSeries ? '#fff' : 'null',
+    color: 'white',
     ...(props.hasSeries && { seriesField: 'series' }),
     xAxis: {
       // type: 'timeCat',
@@ -87,7 +87,6 @@ const LinePlot = (props) => {
         <Line
           {...config}
           onReady={(plot) => {
-            console.log(plot);
             chartRef.current = plot;
           }}
         />

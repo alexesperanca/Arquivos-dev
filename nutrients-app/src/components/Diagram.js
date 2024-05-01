@@ -2,7 +2,6 @@ import { LeftOutlined, RightOutlined } from '@ant-design/icons';
 import { Card, Col, Row, Flex } from 'antd';
 import DiagramNode from './DiagramNode';
 import Title from './Title';
-import styles from './Diagram.module.css';
 
 const Diagram = (props) => {
   return (

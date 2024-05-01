@@ -83,10 +83,10 @@ const Disease = (props) => {
                   shape="round"
                   size="small"
                   onClick={usePublicoOnChangeHandler}
-                  style={{ backgroundColor: usePublico ? 'red' : '#E0E0E0' }}>
+                  style={{ backgroundColor: usePublico ? 'red' : 'white' }}>
                   <span style={{ color: usePublico ? 'white' : 'red', fontFamily: 'Merriweather' }}>
                     <Tooltip title="Filtrar pelo jornal Público">
-                      <span>P</span>
+                      <span><b>P</b></span>
                     </Tooltip>
                   </span>
                 </Button>
