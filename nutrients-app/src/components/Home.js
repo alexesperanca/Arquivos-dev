@@ -1,9 +1,10 @@
-import { Col, Flex, Typography } from 'antd';
+import { Col, Flex, Typography, Card } from 'antd';
 import styles from './Home.module.css';
 import Diagram from './Diagram';
 import Contacts from './Contacts';
 import diagram from '../json/diagram.json';
 import contacts from '../json/contacts.json';
+import Title from './Title';
 
 const { Text } = Typography;
 
@@ -40,6 +41,26 @@ const Home = () => {
       {contacts.map((parent) => {
         return <Contacts key={parent.title} title={parent.title} nodes={parent.nodes} order={parent.order}></Contacts>;
       })}
+      <Card style={{ marginBottom: '1em' }} size="small">
+        <Title label="Contactos"></Title>
+        <Col span={8}>
+          <Flex>
+            <img
+              style={{ height: '25%', width: '25%', objectFit: 'contain', marginRight: '10px' }}
+              src="images\Nutriarquivo_Contacto_Icon.png"
+              alt="E-mail"
+            />
+            <Typography.Title level={4}>nutriarquivos-publico@hotmail.com</Typography.Title>
+          </Flex>
+        </Col>
+        <Col span={8}>
+          <img
+            src="images\BIOPOLIS_CIBIO_LOGO_BRANCO.png"
+            style={{ height: '50%', width: '50%', objectFit: 'contain' }}
+            alt="BIOPOLIS & CIBIO_LOGO_BRANCO"
+          />
+        </Col>
+      </Card>
     </>
   );
 };

@@ -1,0 +1,11 @@
+.node {
+    text-align: center;
+    border-radius: 25px;
+    height: 50%;
+    border: 0;
+}
+
+.node-title {
+    font-size: 24px;
+    font-weight: 600;
+}

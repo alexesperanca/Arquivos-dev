@@ -1,32 +1,37 @@
 [
     {
-        "title": "Contactos",
+        "title": "Equipa",
         "order": "right",
         "nodes": [
             {
                 "name": "Alexandre Esperança",
-                "role": "Software Developer",
-                "link": "https://www.linkedin.com/in/alexandre-esperan%C3%A7a-88340b236/"
+                "role": "Desenvolvedor de software",
+                "link": "https://www.linkedin.com/in/alexandre-esperan%C3%A7a-88340b236/",
+                "coordinator": false
             },
             {
                 "name": "Joana Barros",
                 "role": "Comunicadora científica",
-                "link": "https://www.viveraciencia.org/pt/"
+                "link": "https://www.viveraciencia.org/pt/",
+                "coordinator": false
             },
             {
                 "name": "José Cardoso",
                 "role": "Ilustrador",
-                "link": "http://rubbermirror.com/"
+                "link": "http://rubbermirror.com/",
+                "coordinator": false
             },
             {
-                "name": "Pedro Humberto Castro (Coordenador)",
+                "name": "Pedro Humberto Castro",
                 "role": "Investigador em Biologia Molecular",
-                "link": "https://cibio.up.pt/en/people/details/pedro-humberto-castro/"
+                "link": "https://cibio.up.pt/en/people/details/pedro-humberto-castro/",
+                "coordinator": true
             },
             {
                 "name": "Ricardo Magalhães",
-                "role": "Software Developer",
-                "link": "https://www.linkedin.com/in/ricmagalhaes/"
+                "role": "Desenvolvedor de software",
+                "link": "https://www.linkedin.com/in/ricmagalhaes/",
+                "coordinator": false
             }
         ]
     }
