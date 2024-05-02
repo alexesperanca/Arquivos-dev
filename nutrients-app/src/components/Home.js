@@ -1,4 +1,4 @@
-import { Col, Flex, Typography, Card } from 'antd';
+import { Col, Flex, Typography, Card, Row } from 'antd';
 import styles from './Home.module.css';
 import Diagram from './Diagram';
 import Contacts from './Contacts';
@@ -15,7 +15,10 @@ const Home = () => {
         <img src="nutriarquivo.svg" />
       </div>
       <Flex>
-        <Col span={12} style={{ textAlign: 'justify' }}>
+        <Col
+          span={12}
+          style={{ textAlign: 'justify' }}
+        >
           <Text style={{ fontSize: '22px', paddingRight: '60px' }}>
             Os micronutrientes, são moléculas essenciais ao funcionamento dos organismos vivos e geralmente estão
             subdivididos em vitaminas e minerais. Apesar do prefixo “micro” a sua função e importância são muito
@@ -25,7 +28,10 @@ const Home = () => {
             consequências drásticas no organismo, podendo mesmo levar à morte em situações extremas.
           </Text>
         </Col>
-        <Col span={12} style={{ textAlign: 'justify', paddingLeft: '60px' }}>
+        <Col
+          span={12}
+          style={{ textAlign: 'justify', paddingLeft: '60px' }}
+        >
           <Text style={{ fontSize: '22px' }}>
             O NutriArquivo surgiu de uma parceria entre um biólogo molecular, envolvido na área da nutrição, e dois
             (bio)informáticos que quiseram examinar o Arquivo.pt para perceber o que este poderia revelar sobre
@@ -36,30 +42,56 @@ const Home = () => {
         </Col>
       </Flex>
       {diagram.map((parent) => {
-        return <Diagram key={parent.title} title={parent.title} nodes={parent.nodes} order={parent.order}></Diagram>;
+        return (
+          <Diagram
+            key={parent.title}
+            title={parent.title}
+            nodes={parent.nodes}
+            order={parent.order}
+          ></Diagram>
+        );
       })}
       {contacts.map((parent) => {
-        return <Contacts key={parent.title} title={parent.title} nodes={parent.nodes} order={parent.order}></Contacts>;
+        return (
+          <Contacts
+            key={parent.title}
+            title={parent.title}
+            nodes={parent.nodes}
+            order={parent.order}
+          ></Contacts>
+        );
       })}
-      <Card style={{ marginBottom: '1em' }} size="small">
+      <Card
+        style={{ marginBottom: '1em' }}
+        size="small"
+      >
         <Title label="Contactos"></Title>
-        <Col span={8}>
-          <Flex>
-            <img
-              style={{ height: '25%', width: '25%', objectFit: 'contain', marginRight: '10px' }}
-              src="images\Nutriarquivo_Contacto_Icon.png"
-              alt="E-mail"
-            />
-            <Typography.Title level={4}>nutriarquivos-publico@hotmail.com</Typography.Title>
-          </Flex>
-        </Col>
-        <Col span={8}>
+        <Flex justify="space-between" align='center'>
+          <div>
+            <Flex>
+              <img
+                style={{
+                  height: '2em',
+                  objectFit: 'contain',
+                  marginRight: '10px',
+                }}
+                src="images\Nutriarquivo_Contacto_Icon.png"
+                alt="E-mail"
+              />
+              <Typography.Title
+                level={4}
+                style={{ margin: 0 }}
+              >
+                nutriarquivos-publico@hotmail.com
+              </Typography.Title>
+            </Flex>
+          </div>
           <img
             src="images\BIOPOLIS_CIBIO_LOGO_BRANCO.png"
-            style={{ height: '50%', width: '50%', objectFit: 'contain' }}
+            style={{ height: '4em', objectFit: 'contain' }}
             alt="BIOPOLIS & CIBIO_LOGO_BRANCO"
           />
-        </Col>
+        </Flex>
       </Card>
     </>
   );
