@@ -31,6 +31,20 @@ const ColumnPlot = (props) => {
         alias: 'Valor',
       },
     },
+    xAxis: {
+      label: {
+        style: {
+          fill: 'white',
+        },
+      },
+    },
+    yAxis: {
+      label: {
+        style: {
+          fill: 'white',
+        },
+      },
+    },
   };
 
   return (

@@ -33,13 +33,8 @@ const LinePlot = (props) => {
     padding: 'auto',
     xField: 'year',
     yField: 'value',
-    // color: !props.hasSeries ? '#fff' : 'null',
-    color: 'white',
+    ...(!props.hasSeries && { color: '#fff' }),
     ...(props.hasSeries && { seriesField: 'series' }),
-    xAxis: {
-      // type: 'timeCat',
-      tickCount: 5,
-    },
     tooltip: {
       customContent: (title, items) => {
         items.sort((a, b) => b.value - a.value);
@@ -59,6 +54,27 @@ const LinePlot = (props) => {
         return content;
       },
     },
+    xAxis: {
+      label: {
+        style: {
+          fill: 'white',
+        },
+      },
+    },
+    yAxis: {
+      label: {
+        style: {
+          fill: 'white',
+        },
+      },
+    },
+    legend: {
+      itemName: {
+        style: {
+          fill: 'white',
+        },
+      },
+    },
   };
 
   const handleSelectAll = (event) => {
@@ -74,7 +90,7 @@ const LinePlot = (props) => {
   const handleUnselectAll = (event) => {
     event.preventDefault();
     const plot = chartRef.current;
-    
+
     if (plot) {
       plot.chart.filter('series', (_, _2) => false);
       plot.chart.render(true);
