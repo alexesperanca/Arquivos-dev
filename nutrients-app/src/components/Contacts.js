@@ -4,7 +4,7 @@ import Title from './Title';
 
 const Contacts = (props) => {
   return (
-    <Card style={{ marginBottom: '1em' }} size="small">
+    <>
       <Title label={props.title} image="images\Nutriarquivo_Grupo_Icon.png"></Title>
       <Row>
         {props.nodes.map((node, _) => {
@@ -23,7 +23,7 @@ const Contacts = (props) => {
           );
         })}
       </Row>
-    </Card>
+    </>
   );
 };
 

@@ -61,12 +61,12 @@ const Home = () => {
           ></Contacts>
         );
       })}
-      <Card
-        style={{ marginBottom: '1em' }}
-        size="small"
-      >
+      <div>
         <Title label="Contactos"></Title>
-        <Flex justify="space-between" align='center'>
+        <Flex
+          justify="space-between"
+          align="center"
+        >
           <div>
             <Flex>
               <img
@@ -92,7 +92,7 @@ const Home = () => {
             alt="BIOPOLIS & CIBIO_LOGO_BRANCO"
           />
         </Flex>
-      </Card>
+      </div>
     </>
   );
 };

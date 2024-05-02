@@ -5,7 +5,7 @@ import Title from './Title';
 
 const Diagram = (props) => {
   return (
-    <Card style={{ marginBottom: '1em' }} size='small'>
+    <>
       <Title label={props.title}></Title>
       <Row>
         <Flex>
@@ -25,7 +25,7 @@ const Diagram = (props) => {
           })}
         </Flex>
       </Row>
-    </Card>
+    </>
   );
 };
 
