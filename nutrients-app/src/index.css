@@ -58,3 +58,11 @@ code {
 .ant-collapse-expand-icon {
   margin-left: 0 !important;
 }
+
+.rce-mbox-text {
+  color: #000;
+}
+
+.rce-avatar {
+  object-fit: contain;
+}
