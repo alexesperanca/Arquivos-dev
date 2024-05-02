@@ -66,3 +66,21 @@ code {
 .rce-avatar {
   object-fit: contain;
 }
+
+
+*::-webkit-scrollbar {
+  width: .3125rem;
+}
+
+*::-webkit-scrollbar-track {
+  background: none;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #B5C7D1;
+  border-radius: .1875rem;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #000;
+}

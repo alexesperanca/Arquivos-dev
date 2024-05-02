@@ -25,6 +25,10 @@ import {
   Empty,
   Spin,
   Tooltip,
+  Space,
+  Flex,
+  Row,
+  theme 
 } from 'antd';
 import React, { useState, useEffect, useRef } from 'react';
 import { PlusCircleOutlined, SendOutlined, CloseCircleOutlined } from '@ant-design/icons';
@@ -395,17 +399,42 @@ const NutriBot = () => {
   };
 
   return (
-    <>
+    <ConfigProvider
+      theme={{
+        components: {
+          Input: {
+            activeBg: 'rgba(255, 255, 255, 0.12)',
+          },
+          Button: {
+            defaultActiveBg: 'rgba(255, 255, 255, 0.12)',
+          },
+          Menu: {
+            itemActiveBg: '#fff',
+            itemSelectedBg: '#fff',
+          },
+        },
+      }}
+    >
       <Layout style={{ height: window.innerHeight - 210 }}>
         {contextHolder}
-        <Sider theme="light" collapsed="true">
+        <Sider
+          theme="light"
+          collapsed="true"
+          style={{ borderRight: '1px solid #fff', paddingRight: '10px' }}
+        >
           <Menu
             mode="inline"
             selectedKeys={[currentTopicId]}
             onClick={handleTopicListClick}
-            style={{ maxHeight: '95%', overflow: 'auto' }}>
+            style={{ maxHeight: '95%', overflow: 'auto' }}
+          >
             {topics.map((topicObj) => (
-              <Menu.Item key={topicObj.id}>{topicObj.label}</Menu.Item>
+              <Menu.Item
+                key={topicObj.id}
+                style={{ border: 'rgba(255, 255, 255, 0.5) solid 1px' }}
+              >
+                {topicObj.label}
+              </Menu.Item>
             ))}
           </Menu>
           <Button
@@ -413,38 +442,29 @@ const NutriBot = () => {
             size="large"
             onClick={showFormModal}
             icon={<PlusCircleOutlined />}
-            style={{ width: '100%' }}></Button>
+            style={{ width: '100%' }}
+          ></Button>
         </Sider>
-        <Layout style={{ display: 'flex', flexDirection: 'column' }}>
-          <Header
-            style={{
-              flex: 0.15,
-              padding: '24px',
-              backgroundColor: document.body.style.backgroundColor,
-              overflow: 'auto',
-              display: 'flex',
-            }}>
-            <Layout style={{ display: 'flex', flexDirection: 'row' }}>
-              <Sider theme="light">
-                <div>
-                  <Title level={2}>{inputTopicTitle}</Title>
-                  <Title level={5}>{!inputDateRange.length ? '' : `${inputDateRange[0]} - ${inputDateRange[1]}`}</Title>
-                </div>
-              </Sider>
-              <Content
-                style={{
-                  backgroundColor: document.body.style.backgroundColor,
-                }}></Content>
-              <Sider theme="light">
+        <Layout>
+          <Flex justify='space-between'>
+            <div style={{paddingLeft: '24px'}}>
+              <Title level={2}>{inputTopicTitle}</Title>
+              <Title level={5}>{!inputDateRange.length ? '' : `${inputDateRange[0]} - ${inputDateRange[1]}`}</Title>
+            </div>
+            <div style={{paddingTop: '24px'}}>
+              <Row>
                 <Tooltip title={confirmRemoveTopicLabel}>
                   <Button
                     type="primary"
                     danger
                     onClick={showRemoveTopicModal}
                     icon={<CloseCircleOutlined />}
+                    style={{marginBottom: '10px', marginLeft: 'auto'}}
                     disabled={isRemoveTopicButtonDisabled}
-                    style={{ position: 'absolute', right: '0%', bottom: '90%' }}></Button>
+                  ></Button>
                 </Tooltip>
+              </Row>
+              <Row>
                 <ConfigProvider
                   token={{
                     components: {
@@ -455,19 +475,22 @@ const NutriBot = () => {
                         lineWidth: 0,
                       },
                     },
-                  }}>
+                  }}
+                >
                   <Button
                     type="primary"
                     size="large"
-                    style={{ position: 'absolute', left: '40%', top: '20%' }}
                     onClick={showDocumentsModal}
-                    disabled={isDocumentsButtonDisabled}>
+                    disabled={isDocumentsButtonDisabled}
+                    style={{color: '#000'}}
+                  >
                     {seeExtractedPagesLabel}
                   </Button>
                 </ConfigProvider>
-              </Sider>
-            </Layout>
-          </Header>
+              </Row>
+            </div>
+          </Flex>
+
           <Content
             style={{
               flex: 1,
@@ -476,24 +499,37 @@ const NutriBot = () => {
               overflow: 'auto',
               display: 'flex',
               flexDirection: 'column-reverse',
-            }}>
+            }}
+          >
             <MessageList
               referance={messageListReferance}
-              className="message-list"
+              className={styles['message-list']}
               lockable={true}
               toBottomHeight={'100%'}
               dataSource={messages}
             />
           </Content>
-          <div className={styles['input-container']} style={{ padding: '24px' }}>
-            <TextArea rows={4} value={inputMessage} onChange={handleInputChange} placeholder={insertTextPlaceholder} />
-            <Button
-              type="primary"
-              onClick={handleSubmit}
-              disabled={isSubmitButtonDisabled}
-              icon={<SendOutlined />}
-              style={{ height: '100%' }}
-              size="large"></Button>
+          <div
+            className={styles['input-container']}
+            style={{ padding: '24px', paddingBottom: 0 }}
+          >
+            <Space.Compact style={{ width: '100%' }}>
+              <TextArea
+                rows={4}
+                value={inputMessage}
+                onChange={handleInputChange}
+                placeholder={insertTextPlaceholder}
+                variant="filled"
+                autoSize={{ minRows: 3, maxRows: 5 }}
+              />
+              <Button
+                onClick={handleSubmit}
+                disabled={isSubmitButtonDisabled}
+                icon={<SendOutlined style={{ fontSize: '1.5em' }} />}
+                size="large"
+                style={{ height: 'auto' }}
+              ></Button>
+            </Space.Compact>
           </div>
         </Layout>
       </Layout>
@@ -505,21 +541,42 @@ const NutriBot = () => {
         onCancel={handleFormModalCancel}
         centered
         footer={[
-          <Button key="back" onClick={handleFormModalCancel}>
+          <Button
+            key="back"
+            onClick={handleFormModalCancel}
+          >
             {cancelButtonLabel}
           </Button>,
-          <Button key="submit" type="primary" loading={confirmLoading} onClick={initTopic}>
+          <Button
+            key="submit"
+            type="primary"
+            loading={confirmLoading}
+            onClick={initTopic}
+          >
             {startButtonLabel}
           </Button>,
-        ]}>
-        <Form {...formItemLayout} variant="filled">
-          <Form.Item label={topicLabel} name={topicLabel} rules={[{ required: true, message: insertTextPlaceholder }]}>
-            <TextArea value={topicValue} onChange={(e) => setTopicValue(e.target.value)} autoSize />
+        ]}
+      >
+        <Form
+          {...formItemLayout}
+          variant="filled"
+        >
+          <Form.Item
+            label={topicLabel}
+            name={topicLabel}
+            rules={[{ required: true, message: insertTextPlaceholder }]}
+          >
+            <TextArea
+              value={topicValue}
+              onChange={(e) => setTopicValue(e.target.value)}
+              autoSize
+            />
           </Form.Item>
           <Form.Item
             label={rangePickerLabel}
             name={rangePickerLabel}
-            rules={[{ required: true, message: pleaseInsertLabel }]}>
+            rules={[{ required: true, message: pleaseInsertLabel }]}
+          >
             <RangePicker
               picker="year"
               id={{
@@ -531,7 +588,10 @@ const NutriBot = () => {
               maxDate={dayjs(new Date().getFullYear().toString(), dateFormat)}
             />
           </Form.Item>
-          <Form.Item label={globalSearchLabel} valuePropName="checked">
+          <Form.Item
+            label={globalSearchLabel}
+            valuePropName="checked"
+          >
             <Switch onChange={onSwitcherChange} />
           </Form.Item>
         </Form>
@@ -542,7 +602,8 @@ const NutriBot = () => {
         centered
         onCancel={handleDocumentModalCancel}
         width={'85%'}
-        footer="">
+        footer=""
+      >
         <div style={{ padding: '24px' }}>
           {isDocumentsLoading && <Spin />}
           {!isDocumentsLoading && documents.length === 0 && <Empty />}
@@ -556,18 +617,30 @@ const NutriBot = () => {
         onCancel={handleRemoveTopicModalCancel}
         width={'40%'}
         footer={[
-          <Button key="back" onClick={handleRemoveTopicModalCancel}>
+          <Button
+            key="back"
+            onClick={handleRemoveTopicModalCancel}
+          >
             {cancelButtonLabel}
           </Button>,
-          <Button key="submit" type="primary" loading={confirmLoading} onClick={confirmRemoveTopicAction}>
+          <Button
+            key="submit"
+            type="primary"
+            loading={confirmLoading}
+            onClick={confirmRemoveTopicAction}
+          >
             {confirmButtonLabel}
           </Button>,
-        ]}>
-        <Title style={{ paddingBottom: '10px' }} level={5}>
+        ]}
+      >
+        <Title
+          style={{ paddingBottom: '10px' }}
+          level={5}
+        >
           {removeTopicText}
         </Title>
       </Modal>
-    </>
+    </ConfigProvider>
   );
 };
 
