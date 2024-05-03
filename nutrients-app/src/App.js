@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import MainMenu from './components/MainMenu';
 import { Layout, Affix, ConfigProvider, theme } from 'antd';
 import navigation from './json/navigation.json';
@@ -17,7 +18,6 @@ const components = {
 };
 
 function App() {
-  
   const getRoutes = (entries = navigation) => {
     let routes = [];
 
@@ -25,16 +25,20 @@ function App() {
       if (entry.route) {
         const Component = components[entry.component];
         routes.push(
-          <Route path={entry.key} key={entry.key} element={<Component key={`${entry.key}`} path={entry.key} {...entry}></Component>} />
+          <Route
+            path={entry.key}
+            key={entry.key}
+            element={<Component key={`${entry.key}`} path={entry.key} {...entry}></Component>}
+          />
         );
       }
       if (entry.children) {
         routes = routes.concat(getRoutes(entry.children));
       }
     }
+    routes.push(<Route path="*" element={<Navigate replace to="/" />} />);
     return routes;
   };
-  
 
   return (
     <ConfigProvider
@@ -60,9 +64,9 @@ function App() {
             itemPaddingInline: '0px 50px',
           },
           Collapse: {
-            headerBg: 'inherit'
-          }
-        }
+            headerBg: 'inherit',
+          },
+        },
       }}>
       <Router>
         <Layout>
