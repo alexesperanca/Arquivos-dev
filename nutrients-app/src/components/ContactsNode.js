@@ -7,7 +7,7 @@ const ContactsNode = (props) => {
     // Coordinator needs to have the style hardcoded
     return props.coordinator ? (
       <Tooltip title="Coordenador">
-        <span style={{ fontSize: '24px', fontWeight: '600', color: '#E7387A' }}>{props.name}</span>
+        <span style={{ fontSize: '24px', fontWeight: '600' }}>{props.name}</span>
       </Tooltip>
     ) : (
       <span class={styles['node-title']}>{props.name}</span>
@@ -21,7 +21,7 @@ const ContactsNode = (props) => {
           title={<span class={styles['node-title']}></span>}
           description={
             <a href={props.link}>
-              <LinkOutlined title="Visitar Página" style={{ fontSize: '150%'}}/>
+              <LinkOutlined title="Visitar Página" style={{ fontSize: '150%', color: 'white'}}/>
             </a>
           }></Card.Meta>
       </Card>

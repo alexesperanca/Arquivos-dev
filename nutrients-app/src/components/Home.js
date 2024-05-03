@@ -23,7 +23,7 @@ const Home = () => {
             Os micronutrientes, são moléculas essenciais ao funcionamento dos organismos vivos e geralmente estão
             subdivididos em vitaminas e minerais. Apesar do prefixo “micro” a sua função e importância são muito
             grandes, devendo-se a designação apenas ao facto de serem substâncias necessárias em menores quantidades do
-            que os ditos macronutrientes (hidrato de carbono, proteínas, gorduras etc.). Cada micronutiente é único e
+            que os ditos macronutrientes (hidrato de carbono, proteínas, gorduras etc.). Cada micronutriente é único e
             não pode ser substituído por nenhum outro elemento por isso deficiências de qualquer um deles pode ter
             consequências drásticas no organismo, podendo mesmo levar à morte em situações extremas.
           </Text>

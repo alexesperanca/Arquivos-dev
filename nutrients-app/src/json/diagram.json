@@ -4,17 +4,17 @@
         "order": "right",
         "nodes": [
             {
-                "title": "Data Mining",
+                "title": "Recolha de Dados",
                 "description": "Desenvolvimento de um algoritmo em Python para pesquisar revistas científicas sobre nutrientes e doenças usando o Arquivo.pt.",
                 "icon": "SearchOutlined"
             },
             {
-                "title": "Keywords",
+                "title": "Palavras-chave",
                 "description": "Identificação de palavras-chave relevantes para o contexto da pesquisa.",
                 "icon": "TagOutlined"
             },
             {
-                "title": "Data Analysis",
+                "title": "Análise de Dados",
                 "description": "Análise do conteúdo e palavras-chave dos websites para correlacionar os dados de acordo com os parâmetros estabelecidos.",
                 "icon": "DatabaseOutlined"
             },
