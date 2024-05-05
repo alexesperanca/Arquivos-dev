@@ -1,5 +1,5 @@
 {
-  "apiUrl": "https://therickix.pythonanywhere.com/",
+  "apiUrl": "https://therickix.pythonanywhere.com/openai/",
   "endpoints": {
     "initTopic": "topic/init",
     "qa": "qa",
