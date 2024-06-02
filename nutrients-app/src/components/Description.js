@@ -27,7 +27,8 @@ const Description = (props) => {
   };
 
   const getDescriptionLg = (lg) => {
-    const keywordToSearch = lg === tabList[0].key ? props.label : props.customWikiEn;
+    let keywordToSearch = lg === tabList[0].key ? props.label : props.customWikiEn;
+    keywordToSearch = keywordToSearch === 'Vitamina E' ? 'Tocoferol' : keywordToSearch;
     fetch(
       `https://${lg}.wikipedia.org/w/api.php?format=json&action=query&origin=*&prop=extracts&indexpageids&exintro=1&explaintext=1&titles=${keywordToSearch}`,
       {

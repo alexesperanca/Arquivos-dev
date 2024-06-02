@@ -151,7 +151,7 @@
                 "label": "Bócio",
                 "key": "/bocio",
                 "customWikiPt": "Bócio",
-                "customWikiEn": "Goiter",
+                "customWikiEn": "Goitre",
                 "component": "Disease",
                 "route": true,
                 "bgColor": "#875174"

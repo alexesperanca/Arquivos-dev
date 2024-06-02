@@ -73,7 +73,7 @@
     "people": { "value": 467.2079207920792, "color": "#633c55" },
     "vitamin": { "value": 341.0990099009901, "color": "#633c55" },
     "beriberi": { "value": 304.84158415841586, "color": "#633c55" },
-    "vitaminas": { "value": 217.78217821782178, "color": "#633c55" },
+    "vitaminas": { "value": 217.78217821782178, "color": "white" },
     "life": { "value": 181.72277227722773, "color": "#633c55" },
     "disease": { "value": 157.75247524752476, "color": "#633c55" },
     "health": { "value": 157.67326732673268, "color": "#633c55" },
@@ -83,7 +83,7 @@
     "vitamins": { "value": 134.8019801980198, "color": "#633c55" },
     "news": { "value": 123.03960396039604, "color": "#633c55" },
     "body": { "value": 121.98019801980197, "color": "#633c55" },
-    "saúde": { "value": 121.74257425742574, "color": "#633c55" },
+    "saúde": { "value": 121.74257425742574, "color": "white" },
     "thiamin": { "value": 120.0, "color": "#633c55" },
     "water": { "value": 118.54455445544555, "color": "#633c55" },
     "family": { "value": 112.0, "color": "#633c55" },
@@ -101,7 +101,7 @@
     "blood": { "value": 73.78217821782178, "color": "#633c55" },
     "articles": { "value": 73.46534653465346, "color": "#633c55" },
     "national": { "value": 70.97029702970298, "color": "#633c55" },
-    "energia": { "value": 66.03960396039604, "color": "#633c55" }
+    "energia": { "value": 66.03960396039604, "color": "white" }
   },
   "pelagra": {
     "niacin": { "value": 910.6930693069307, "color": "#633c55" },
@@ -111,7 +111,7 @@
     "health": { "value": 366.26732673267327, "color": "#633c55" },
     "vitaminas": { "value": 357.88118811881185, "color": "white" },
     "people": { "value": 324.980198019802, "color": "#633c55" },
-    "alimentos": { "value": 302.019801980198, "color": "#633c55" },
+    "alimentos": { "value": 302.019801980198, "color": "white" },
     "power": { "value": 284.6732673267327, "color": "#633c55" },
     "doença": { "value": 269.009900990099, "color": "white" },
     "blog": { "value": 258.66336633663366, "color": "#633c55" },
