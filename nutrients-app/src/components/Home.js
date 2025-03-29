@@ -12,7 +12,11 @@ const Home = () => {
   return (
     <>
       <div className={styles['title-container']}>
-        <img src="nutriarquivo.svg" />
+        <img
+          src="nutriarquivo.svg"
+          style={{ maxWidth: '50%', maxHeight: '50%' }}
+          alt="NutriArquivo Logo"
+        />
       </div>
       <Flex>
         <Col

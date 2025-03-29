@@ -1,4 +1,4 @@
-import { Affix, Typography, Card, Collapse, Divider } from 'antd';
+import { Typography, Collapse } from 'antd';
 import styles from './Title.module.css';
 
 const { Panel } = Collapse;
