@@ -3,8 +3,8 @@ import 'react-chat-elements/dist/main.css';
 import { getAnswer } from '../services/NutriBotServices';
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageList } from 'react-chat-elements';
-import { Button, Input, Space, Layout } from 'antd';
-import { SendOutlined } from '@ant-design/icons';
+import { Button, Input, Space, Layout, Tooltip } from 'antd';
+import { DeleteOutlined, SendOutlined } from '@ant-design/icons';
 
 const { Content } = Layout;
 const { TextArea } = Input;
@@ -73,16 +73,53 @@ const NutriBot = () => {
     }
   };
 
+  const onKeyDownTextArea = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      handleSubmit();
+    }
+  };
+
+  const handleClearButtonPressed = () => {
+    setMessages([]);
+    setInputMessage('');
+  };
+
   return (
-    <Layout style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <Layout
+      style={{
+        height: '80vh',
+        display: 'flex',
+        flexDirection: 'column',
+        paddingLeft: '24px',
+        paddingRight: '24px',
+        paddingTop: '24px',
+      }}>
+      {messages.length > 0 ? (
+        <Tooltip title="Apagar">
+          <Button
+            onClick={handleClearButtonPressed}
+            disabled={isSubmitButtonDisabled}
+            icon={<DeleteOutlined style={{ fontSize: '1.5em' }} />}
+            size="large"
+            style={{
+              height: 'auto',
+              marginLeft: '8px',
+              borderRadius: '8px',
+              backgroundColor: 'rgb(0, 0, 0)',
+              border: 'none',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            }}
+          />
+        </Tooltip>
+      ) : null}
       <Content
         style={{
           flex: 1,
-          padding: '24px',
           backgroundColor: document.body.style.backgroundColor,
           overflowY: 'auto',
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: 'column-reverse',
         }}>
         <MessageList
           referance={messageListReferance}
@@ -95,8 +132,7 @@ const NutriBot = () => {
       <div
         className={styles['input-container']}
         style={{
-          padding: '24px',
-          paddingBottom: '3vh',
+          paddingTop: '24px',
           position: 'sticky',
           bottom: 0,
           backgroundColor: document.body.style.backgroundColor,
@@ -109,13 +145,31 @@ const NutriBot = () => {
             placeholder={insertTextPlaceholder}
             variant="filled"
             autoSize={{ minRows: 3, maxRows: 5 }}
+            style={{
+              borderRadius: '8px',
+              border: '1px solid #d9d9d9',
+              fontSize: '16px',
+              lineHeight: '1.5',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            }}
+            onKeyDown={onKeyDownTextArea}
           />
-          <Button
-            onClick={handleSubmit}
-            disabled={isSubmitButtonDisabled}
-            icon={<SendOutlined style={{ fontSize: '1.5em' }} />}
-            size="large"
-            style={{ height: 'auto' }}></Button>
+          <Tooltip title="Enviar">
+            <Button
+              onClick={handleSubmit}
+              disabled={isSubmitButtonDisabled}
+              icon={<SendOutlined style={{ fontSize: '1.5em' }} />}
+              size="large"
+              style={{
+                height: 'auto',
+                marginLeft: '8px',
+                borderRadius: '8px',
+                backgroundColor: 'rgb(253, 0, 126)',
+                border: 'none',
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+              }}
+            />
+          </Tooltip>
         </Space.Compact>
       </div>
     </Layout>
