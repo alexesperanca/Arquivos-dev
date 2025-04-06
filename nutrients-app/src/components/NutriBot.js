@@ -3,11 +3,12 @@ import 'react-chat-elements/dist/main.css';
 import { getAnswer } from '../services/NutriBotServices';
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageList } from 'react-chat-elements';
-import { Button, Input, Space, Layout, Tooltip } from 'antd';
+import { Button, Input, Space, Layout, Tooltip, Typography, Image } from 'antd';
 import { DeleteOutlined, SendOutlined } from '@ant-design/icons';
 
 const { Content } = Layout;
 const { TextArea } = Input;
+const { Title } = Typography;
 let insertTextPlaceholder, userAvatar, botAvatar;
 
 fetch('data/nutribot/text.json')
@@ -21,10 +22,17 @@ fetch('data/nutribot/text.json')
   });
 
 const NutriBot = () => {
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(() => {
+    const savedMessages = localStorage.getItem('botMessages');
+    return savedMessages ? JSON.parse(savedMessages) : [];
+  });
   const [inputMessage, setInputMessage] = useState('');
   const [isSubmitButtonDisabled, setSubmitButtonDisabled] = useState(false);
   let messageListReferance = React.createRef();
+
+  useEffect(() => {
+    localStorage.setItem('botMessages', JSON.stringify(messages));
+  }, [messages]);
 
   /**
    * Method to update the input message variable when a new input is given to the text area.
@@ -83,6 +91,7 @@ const NutriBot = () => {
   const handleClearButtonPressed = () => {
     setMessages([]);
     setInputMessage('');
+    localStorage.removeItem('nutriBotMessages');
   };
 
   return (
@@ -91,9 +100,6 @@ const NutriBot = () => {
         height: '80vh',
         display: 'flex',
         flexDirection: 'column',
-        paddingLeft: '24px',
-        paddingRight: '24px',
-        paddingTop: '24px',
       }}>
       {messages.length > 0 ? (
         <Tooltip title="Apagar">
@@ -112,7 +118,21 @@ const NutriBot = () => {
             }}
           />
         </Tooltip>
-      ) : null}
+      ) : (
+        <Layout
+          style={{
+            display: 'flex',
+            flexDirection: 'row',
+            justifyContent: 'center',
+            alignItems: 'center',
+            height: '100%',
+          }}>
+          <Image src={botAvatar} width={50} height={50} />
+          <Title level={4} style={{ marginLeft: '16px' }}>
+            Envie uma mensagem para falar com o NutriBot
+          </Title>
+        </Layout>
+      )}
       <Content
         style={{
           flex: 1,
