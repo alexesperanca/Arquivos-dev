@@ -12,10 +12,13 @@ yaml_data = yaml.safe_load(open("config.yaml", "r"))
 bot = SingleOpenAi()
 
 
-@app.get("/openai/qa")
+@app.get("/api/v1/openai/qa")
 @cross_origin()
 def openai():
     data = request.args.to_dict()
+    question = data.get("question", None)
+    if not question:
+        return make_response({"error": "Question parameter is required"}, 400)
     answer = bot.question(data["question"])
     return make_response(
         {"answer": answer},

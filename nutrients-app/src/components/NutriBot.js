@@ -1,7 +1,7 @@
 import styles from './NutriBot.module.css';
 import 'react-chat-elements/dist/main.css';
 import { getAnswer } from '../services/NutriBotServices';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MessageList } from 'react-chat-elements';
 import { Button, Input, Space, Layout, Tooltip, Typography, Image } from 'antd';
 import { DeleteOutlined, SendOutlined } from '@ant-design/icons';
@@ -10,6 +10,8 @@ const { Content } = Layout;
 const { TextArea } = Input;
 const { Title } = Typography;
 let insertTextPlaceholder, userAvatar, botAvatar;
+
+const defaultErrorAnswer = 'Impossível obter uma resposta, por favor tente mais tarde.';
 
 fetch('data/nutribot/text.json')
   .then((response) => response.json())
@@ -27,7 +29,7 @@ const NutriBot = () => {
     return savedMessages ? JSON.parse(savedMessages) : [];
   });
   const [inputMessage, setInputMessage] = useState('');
-  const [isSubmitButtonDisabled, setSubmitButtonDisabled] = useState(false);
+  const [isSubmitButtonDisabled, setIsSubmitButtonDisabled] = useState(false);
   let messageListReferance = React.createRef();
 
   useEffect(() => {
@@ -47,7 +49,7 @@ const NutriBot = () => {
    */
   const handleSubmit = async () => {
     if (inputMessage) {
-      setSubmitButtonDisabled(true);
+      setIsSubmitButtonDisabled(true);
       const userMessageObj = {
         text: inputMessage,
         position: 'right',
@@ -59,12 +61,11 @@ const NutriBot = () => {
       setInputMessage('');
       let answer;
       try {
-        //FIXME: Change to only inputMessage
-        // const data = await getAnswer(userId, currentTopicId, inputMessage);
-        // answer = data.answer;
-        answer = 'Teste do aço';
+        const data = await getAnswer(inputMessage);
+        answer = data.answer;
       } catch (error) {
-        answer = 'Impossível obter uma resposta, por favor tente mais tarde.';
+        console.error('Error fetching bot answer:', error);
+        answer = defaultErrorAnswer;
       }
       setMessages([
         ...messages,
@@ -77,7 +78,7 @@ const NutriBot = () => {
           avatar: botAvatar,
         },
       ]);
-      setSubmitButtonDisabled(false);
+      setIsSubmitButtonDisabled(false);
     }
   };
 

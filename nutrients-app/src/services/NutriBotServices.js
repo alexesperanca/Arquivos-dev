@@ -37,17 +37,13 @@ export const initTopicRequest = async (topic, years, userId, globalSearch) => {
 
 /**
  * Method to retrieve the OpenAI answer to the user question.
- * @param {Number} userId User ID.
- * @param {Number} topicId Topic ID.
  * @param {String} question Question for OpenAI prompt.
  * @returns Response with the OpenAI answer.
  */
-export const getAnswer = async (userId, topicId, question) => {
+export const getAnswer = async (question) => {
   const url = API_BASE_URL + config.endpoints.qa;
   const body = {
     params: {
-      userId: userId,
-      topicId: topicId,
       question: question,
     },
   };
@@ -55,6 +51,7 @@ export const getAnswer = async (userId, topicId, question) => {
     const response = await axios.get(url, body);
     return response.data;
   } catch (error) {
+    console.error("Error fetching bot answer:", error);
     throw error;
   }
 };
