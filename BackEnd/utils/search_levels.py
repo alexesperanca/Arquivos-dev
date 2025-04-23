@@ -49,7 +49,9 @@ def run_search_by_levels(*args) -> dict:
                 
             # Relativize the values obtained by the total number of searches
             print(year_dict)
-            final_year_dict = {key: (value/total_searches) * 100 for key, value in year_dict.items()}
+            final_year_dict = {}
+            if total_searches > 0:
+                final_year_dict = {key: (value/total_searches) * 100 for key, value in year_dict.items()}
             nutrient_dict[nutrient[0]] = final_year_dict
         res[level] = nutrient_dict
     return res

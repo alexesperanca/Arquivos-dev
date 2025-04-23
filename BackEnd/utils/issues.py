@@ -115,7 +115,7 @@ def run_issues(*args) -> dict:
 
 def get_recurrent_words(
     files: list, get_content_func: Callable, words_to_search: list = None, result_size: int = 40
-) -> list:
+) -> dict:
     """Method to obtain the most recurrent words of each file, filtering the stopwords and words under 4 characters length.
 
     Args:
@@ -125,7 +125,7 @@ def get_recurrent_words(
         result_size (int): Search specific words in the text. Defaults to None
 
     Returns:
-        list: List with the top 20 words most mentioned in the websites.
+        dict: Dictionary with the top 20 words most mentioned in the websites.
     """
     # Get the stopwords
     with open(JSON_STOPWORDS_PATH, "r", encoding="utf-8") as stopwords_file:

@@ -128,7 +128,12 @@ def response_api(
         query = "%s" % (urllib.parse.quote(keyword),)
         url_divided = url.split(keyword)
         new_url = url_divided[0] + query + url_divided[1]
-        response = urlopen(new_url)
+        try:
+            response = urlopen(new_url)
+        except Exception as error:
+            print("Error:", error)
+            time.sleep(480)
+            response = urlopen(new_url)
 
     # Read Response Data to dictionary
     data_json = json.loads(response.read().decode("utf-8"))
@@ -160,9 +165,11 @@ def save_file_data(data: dict, file_dir: str, write_type: str = "w"):
         write_type (str, optional): Writing type, must be writing or append. Defaults to "w".
     """
     assert write_type in ["w", "a"], "Writing type defined invalid."
-    file = open(file_dir, write_type)
-    file.write(str(data))
-    file.close()
+
+    # Ensure the directory exists
+    os.makedirs(os.path.dirname(file_dir), exist_ok=True)
+    with open(file_dir, write_type) as file:
+        file.write(str(data))
 
 
 def get_content(file: str) -> dict:
