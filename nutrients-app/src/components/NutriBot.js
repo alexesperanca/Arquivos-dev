@@ -141,6 +141,7 @@ const NutriBot = () => {
           overflowY: 'auto',
           display: 'flex',
           flexDirection: 'column-reverse',
+          paddingBottom: '24px',
         }}>
         <MessageList
           referance={messageListReferance}
@@ -154,7 +155,9 @@ const NutriBot = () => {
         className={styles['input-container']}
         style={{
           paddingTop: '24px',
-          position: 'sticky',
+          paddingBottom: '24px',
+          position: 'fixed',
+          width: '95%',
           bottom: 0,
           backgroundColor: document.body.style.backgroundColor,
         }}>
@@ -164,6 +167,7 @@ const NutriBot = () => {
             value={inputMessage}
             onChange={handleInputChange}
             placeholder={insertTextPlaceholder}
+            disabled={isSubmitButtonDisabled}
             variant="filled"
             autoSize={{ minRows: 3, maxRows: 5 }}
             style={{
