@@ -3,7 +3,7 @@ from flask import Flask, request, make_response
 from flask_cors import CORS, cross_origin
 from utils.openai import SingleOpenAi
 
-logging.basicConfig(filename="error.log", level=logging.ERROR)
+logging.basicConfig(level=logging.ERROR)
 app = Flask("Q&A Arquivos")
 cors = CORS(app)
 app.config["CORS_HEADERS"] = "Content-Type"
