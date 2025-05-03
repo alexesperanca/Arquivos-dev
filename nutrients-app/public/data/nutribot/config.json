@@ -1,5 +1,5 @@
 {
-  "apiUrl": "https://therickix.pythonanywhere.com/openai/",
+  "apiUrl": "https://arquivos-openai-service.vercel.app/",
   "endpoints": {
     "initTopic": "topic/init",
     "qa": "qa",
