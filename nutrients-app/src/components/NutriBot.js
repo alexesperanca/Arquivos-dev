@@ -1,7 +1,7 @@
 import styles from './NutriBot.module.css';
 import 'react-chat-elements/dist/main.css';
 import { getAnswer } from '../services/NutriBotServices';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, createRef } from 'react';
 import { MessageList } from 'react-chat-elements';
 import { Button, Input, Space, Layout, Tooltip, Typography, Image } from 'antd';
 import { DeleteOutlined, SendOutlined } from '@ant-design/icons';
@@ -30,7 +30,7 @@ const NutriBot = () => {
   });
   const [inputMessage, setInputMessage] = useState('');
   const [isSubmitButtonDisabled, setIsSubmitButtonDisabled] = useState(false);
-  let messageListReferance = React.createRef();
+  const messageListReferance = createRef();
 
   useEffect(() => {
     localStorage.setItem('botMessages', JSON.stringify(messages));
@@ -128,7 +128,7 @@ const NutriBot = () => {
             alignItems: 'center',
             height: '100%',
           }}>
-          <Image src={botAvatar} width={50} height={50} />
+          <Image src={botAvatar} width={40} height={50} />
           <Title level={4} style={{ marginLeft: '16px' }}>
             Envie uma mensagem para falar com o NutriBot
           </Title>
@@ -141,15 +141,10 @@ const NutriBot = () => {
           overflowY: 'auto',
           display: 'flex',
           flexDirection: 'column-reverse',
+          maxHeight: 'calc(100vh - 10vh)',
           paddingBottom: '10vh',
         }}>
-        <MessageList
-          referance={messageListReferance}
-          className={styles['message-list']}
-          lockable={true}
-          toBottomHeight={'100%'}
-          dataSource={messages}
-        />
+        <MessageList referance={messageListReferance} lockable={true} dataSource={messages} toBottomHeight="100%" />
       </Content>
       <div
         className={styles['input-container']}
@@ -183,13 +178,21 @@ const NutriBot = () => {
             <Button
               onClick={handleSubmit}
               disabled={isSubmitButtonDisabled}
-              icon={<SendOutlined style={{ fontSize: '1.5em' }} />}
+              icon={
+                isSubmitButtonDisabled ? (
+                  <span className={styles['loading-icon']} />
+                ) : (
+                  <SendOutlined style={{ fontSize: '1.5em' }} />
+                )
+              }
               size="large"
               style={{
                 height: 'auto',
                 marginLeft: '8px',
                 borderRadius: '8px',
-                backgroundColor: 'rgb(253, 0, 126)',
+                backgroundColor: isSubmitButtonDisabled
+                  ? 'rgba(253, 0, 126, 0.5)'
+                  : 'rgb(253, 0, 126)',
                 border: 'none',
                 boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
               }}

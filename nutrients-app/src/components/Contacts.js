@@ -1,4 +1,4 @@
-import { Card, Col, Row, Flex } from 'antd';
+import { Col, Row } from 'antd';
 import ContactsNode from './ContactsNode';
 import Title from './Title';
 

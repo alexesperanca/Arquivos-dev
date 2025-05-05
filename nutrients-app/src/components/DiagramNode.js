@@ -1,18 +1,22 @@
 import { Card } from 'antd';
 import styles from './DiagramNode.module.css';
 
-import * as icons from '@ant-design/icons';
-
 const DiagramNode = (props) => {
-  const Icon = icons[props.icon];
   return (
     <>
       <Card className={styles.node}>
         <Card.Meta
-          title={<span class={styles['node-title']}>{props.title}</span>}
-          description={<span className={styles['node-description']}>{props.description}</span>}></Card.Meta>
+          title={<span className={styles['node-title']}>{props.title}</span>}
+          description={
+            <span
+              className={styles['node-description']}
+              style={{ display: 'inline-block', maxWidth: '14vw' }}
+            >
+              {props.description}
+            </span>
+          }
+        ></Card.Meta>
       </Card>
-      <p className={styles.dot}>&#x25CF;</p>
     </>
   );
 };
