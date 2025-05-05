@@ -154,8 +154,8 @@ const NutriBot = () => {
       <div
         className={styles['input-container']}
         style={{
-          paddingTop: '24px',
-          paddingBottom: '24px',
+          paddingTop: '1vh',
+          paddingBottom: '1vh',
           position: 'fixed',
           width: '95%',
           bottom: 0,
