@@ -141,7 +141,7 @@ const NutriBot = () => {
           overflowY: 'auto',
           display: 'flex',
           flexDirection: 'column-reverse',
-          paddingBottom: '24px',
+          paddingBottom: '10vh',
         }}>
         <MessageList
           referance={messageListReferance}
