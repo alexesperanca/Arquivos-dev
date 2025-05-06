@@ -15,8 +15,8 @@ const Home = () => {
         <img src="nutriarquivo.svg" style={{ maxWidth: '50%', maxHeight: '50%' }} alt="NutriArquivo Logo" />
       </div>
       <Flex>
-        <Col span={12} style={{ textAlign: 'justify' }}>
-          <Text style={{ fontSize: '20px', paddingRight: '60px' }}>
+        <Col span={12} style={{ textAlign: 'justify', paddingRight: '40px' }}>
+          <Text style={{ fontSize: '20px' }}>
             Os micronutrientes, são moléculas essenciais ao funcionamento dos organismos vivos e geralmente estão
             subdivididos em vitaminas e minerais. Apesar do prefixo “micro” a sua função e importância são muito
             grandes, devendo-se a designação apenas ao facto de serem substâncias necessárias em menores quantidades do
@@ -25,9 +25,9 @@ const Home = () => {
             consequências drásticas no organismo, podendo mesmo levar à morte em situações extremas.
           </Text>
         </Col>
-        <Col span={12} style={{ textAlign: 'justify', paddingLeft: '60px' }}>
+        <Col span={12} style={{ textAlign: 'justify' }}>
           <Text style={{ fontSize: '20px' }}>
-            O NutriArquivo surgiu de uma parceria entre um biólogo molecular, envolvido na área da nutrição, e dois
+            O NutriArquivo surgiu de uma parceria entre um biólogo molecular, envolvido na área da nutrição, e
             (bio)informáticos que quiseram examinar o Arquivo.pt para perceber o que este poderia revelar sobre
             micronutrientes e a sua associação a diferentes doenças, áreas geográficas e fenómenos sociais e culturais,
             ao longo dos anos. O projecto pretende promover a curiosidade e a exploração do fascinante e complexo mundo

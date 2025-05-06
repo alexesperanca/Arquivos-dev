@@ -113,7 +113,7 @@ const NutriBot = () => {
               height: 'auto',
               marginLeft: '8px',
               borderRadius: '8px',
-              backgroundColor: 'rgb(0, 0, 0)',
+              backgroundColor: 'rgb(253, 0, 126)',
               border: 'none',
               boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
             }}

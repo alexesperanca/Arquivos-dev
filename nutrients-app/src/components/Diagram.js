@@ -1,4 +1,4 @@
-import { Col, Row, Flex } from 'antd';
+import { Col, Row } from 'antd';
 import DiagramNode from './DiagramNode';
 import Title from './Title';
 
@@ -10,7 +10,7 @@ const Diagram = (props) => {
         {props.nodes.map((node, _) => {
           return (
             <>
-              <Col flex="auto">
+              <Col span={4}>
                 <DiagramNode title={node.title} description={node.description} icon={node.icon} isHome={true} />
               </Col>
             </>
