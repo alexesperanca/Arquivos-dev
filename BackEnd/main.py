@@ -365,32 +365,32 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # main()
     import json, pprint
     from unidecode import unidecode
     
-    # for filename in ["any_correlation_values", "deficiency_correlation_values", "excess_correlation_values"]:
-    #     with open(f"data\output\correlation\{filename}.json", "r") as file:
-    #         data = json.load(file)
+    for filename in ["any_correlation_values", "deficiency_correlation_values", "excess_correlation_values"]:
+        with open(rf"data\output\correlation\{filename}.json", "r") as file:
+            data = json.load(file)
         
-    #     res = {}
-    #     for nut, regions in data.items():
-    #         new_data = {}
-    #         for year in regions[list(regions.keys())[0]]:
-    #             year_data = {}
-    #             for region in regions.keys():
-    #                 year_data[region] = regions[region][year]
-    #             new_data[year] = year_data
-    #         res[nut] = new_data
+        res = {}
+        for nut, regions in data.items():
+            new_data = {}
+            for year in regions[list(regions.keys())[0]]:
+                year_data = {}
+                for region in regions.keys():
+                    year_data[region] = regions[region][year]
+                new_data[year] = year_data
+            res[nut] = new_data
         
-    #     for nut, nut_dict in res.items():
-    #         for year, year_dict in nut_dict.items():
-    #             values = list(year_dict.values())
-    #             tenth = 10 ** (len(str(int(max(values)))))
-    #             for region, value in year_dict.items():
-    #                 year_dict[region] = value/tenth
+        for nut, nut_dict in res.items():
+            for year, year_dict in nut_dict.items():
+                total = sum(year_dict.values())
+                if total > 0:
+                    for region, value in year_dict.items():
+                        year_dict[region] = value / total
         
-    #     manage_files.save_dict_to_json(res, f"./correlation/new_{filename}_v02")
+        manage_files.save_dict_to_json(res, rf"./correlation/new_{filename}_v02.json")
     
     # # -----------------------------------------------------------------------------------------------------------
     

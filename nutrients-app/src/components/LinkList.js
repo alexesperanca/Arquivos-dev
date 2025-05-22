@@ -1,12 +1,5 @@
-import {
-  LeftCircleFilled,
-  LeftCircleOutlined,
-  LeftOutlined,
-  RightCircleOutlined,
-  RightOutlined,
-} from '@ant-design/icons';
-import { Carousel, Col, Empty, Image, Row, Skeleton, Spin, Tooltip } from 'antd';
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { Empty, Spin } from 'antd';
+import { useEffect, useRef, useState } from 'react';
 import ImageCarousel from './ImageCarousel';
 
 const LinkList = (props) => {
@@ -21,8 +14,8 @@ const LinkList = (props) => {
   const asyncFetch = () => {
     setIsLoading(true);
     setLinks([]);
-    let fetchUrl = `https://arquivo.pt/textsearch?q=${props.label}&prettyPrint=true&dedupValue=1&dedupField=site`;
-    if (props.usePublico) fetchUrl += `&siteSearch=http://www.publico.pt`;
+    let fetchUrl = `https://arquivo.pt/textsearch?q=${props.label}&prettyPrint=true&dedupField=site`;
+    props.usePublico ? (fetchUrl += '&dedupValue=10&siteSearch=http://www.publico.pt') : (fetchUrl += '&dedupValue=1');
 
     fetch(fetchUrl)
       .then((response) => response.json())
